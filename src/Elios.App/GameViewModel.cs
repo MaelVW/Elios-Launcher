@@ -151,11 +151,9 @@ public sealed class GameViewModel : ObservableObject
             bi.CacheOption = BitmapCacheOption.OnLoad;
             bi.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
             bi.EndInit();
-            if (bi.IsDownloading) return bi;
-            // Graustufen: die Bilder fügen sich in das Schwarz-Weiss von Elios.
-            var gray = new FormatConvertedBitmap(bi, PixelFormats.Gray8, null, 0);
-            gray.Freeze();
-            return gray;
+            // Spielbilder bleiben farbig: man soll sehen, wie ein Spiel aussieht.
+            if (bi.CanFreeze && !bi.IsDownloading) bi.Freeze();
+            return bi;
         }
         catch { return null; }
     }

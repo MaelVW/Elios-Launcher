@@ -17,8 +17,9 @@ Ein Spiele-Launcher für Maels eigene Spiele. Spieler installieren **einmal Elio
 - **Bibliothek:** nur die geholten Spiele. Grosses Bild, Spielen, Aktualisieren, Ordner, Deinstallieren, Zusätze (z.B. Sprachmodelle) einzeln laden oder entfernen.
 - **Abläufe statt Knopfdruck:** Installieren, Aktualisieren, Deinstallieren und Zusätze laufen als Dialog mit Stufen (I Vorbereiten, II Herunterladen, III Prüfen, IV Entpacken, V Vollendet). Vorher sieht man, was mitkommt, wie gross es ist und wie viel Platz frei ist; währenddessen Tempo und Restzeit; ein Ablauf kann im Hintergrund weiterlaufen.
 - **Desktop-Verknüpfung pro Spiel:** Beim Installieren fragt Elios, ob eine Verknüpfung angelegt werden soll (Häkchen im Dialog, in der Kommandozeile eine Rückfrage). Beim Deinstallieren verschwindet sie wieder.
+- **Beta-Test:** Jedes Spiel hat in der Bibliothek einen Bereich, um sich für Testversionen anzumelden. Noch ohne Funktion (Knopf «Anmelden» gesperrt, «bald»).
 - **Gemeinschaft:** Diskussionen, Werke der Spieler und Gefährten sind vorbereitet, aber noch «versiegelt» (nichts ist online). Neuigkeiten kommen aus dem Katalog.
-- **Gestaltung:** Schwarz-Weiss wie ein Kupferstich, passend zum Icon: Antiqua für Titel, Garamond für Text, Schreibmaschinenschrift für technische Angaben, Spielbilder in Graustufen, Eckmarken wie auf einer Druckplatte, fast eckige Knöpfe. Nur Zerstörerisches ist gedämpft rot.
+- **Gestaltung:** Schwarz-Weiss wie ein Kupferstich, passend zum Icon: Antiqua für Titel, Garamond für Text, Schreibmaschinenschrift für technische Angaben, Eckmarken wie auf einer Druckplatte, fast eckige Knöpfe. Nur die Spielbilder sind farbig, damit man sieht, wie ein Spiel aussieht. Nur Zerstörerisches ist gedämpft rot.
 
 Das Icon (ein «biblisch akkurater» Seraph: sechs Flügel, zwei Ringe voller Augen, ein Auge in der Mitte) zeichnet `tools\make-icon.ps1`; es lässt sich dort anpassen.
 
