@@ -193,7 +193,7 @@ Bilder fürs README: `.\tools\screenshot.ps1 docs\bilder\name.png` (nimmt das El
 
 ## Code signing policy
 
-Elios soll kostenlos über die SignPath Foundation signiert werden (Antrag in Vorbereitung, Stand: [docs/signierung.md](docs/signierung.md)). Bis dahin sind die Dateien unsigniert, und Windows zeigt beim ersten Start des Setups eine SmartScreen-Warnung («Weitere Informationen» → «Trotzdem ausführen»).
+Elios soll kostenlos über die SignPath Foundation signiert werden (beantragt am 14.12.2026, Stand: [docs/signierung.md](docs/signierung.md)). Bis dahin sind die Dateien unsigniert, und Windows zeigt beim ersten Start des Setups eine SmartScreen-Warnung («Weitere Informationen» → «Trotzdem ausführen»).
 
 Sobald die Signierung aktiv ist, gilt:
 

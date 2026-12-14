@@ -13,9 +13,9 @@ aus diesem öffentlichen Repo baut, und erst, nachdem Mael jede Signierung freig
    - PATH-Änderung nur als ausdrücklich gewählte Option, Deinstallation über «Apps» ✓
    - Abschnitt «Code signing policy» im README und in den Release-Notizen ✓
    - Produktname «Elios Launcher» und dieselbe Version in allen eigenen Dateien ✓ (Directory.Build.props)
-3. **Mael:** Zwei-Faktor-Anmeldung auf GitHub einschalten (Pflicht für alle Teammitglieder, auch später bei SignPath).
-4. **Mael:** erstes Release `v0.1.0` (unsigniert) setzen. SignPath signiert nur Projekte, die schon veröffentlicht sind.
-5. **Mael:** Antrag stellen auf <https://signpath.org> unter «Apply» (Text unten). SignPath prüft den Ruf des Projekts von Hand; Dauer und Zusage offen.
+3. Zwei-Faktor-Anmeldung auf GitHub ist aktiv ✓ (auch bei SignPath einschalten, sobald das Konto besteht).
+4. Erstes Release `v0.1.0` (unsigniert) ist veröffentlicht ✓
+5. Antrag auf <https://signpath.org/apply> gestellt am 14.12.2026 ✓. SignPath prüft den Ruf des Projekts von Hand; Dauer und Zusage offen.
 6. Nach der Zusage: SignPath-Projekt einrichten (Organisation, Projekt `elios-launcher`, Signier-Richtlinie `release-signing`, Artefakt-Konfiguration für die exe/dll im zip und das Setup), in GitHub das Secret `SIGNPATH_API_TOKEN` anlegen, Workflow um `signpath/github-action-submit-signing-request` ergänzen, «Code signing policy» im README auf «aktiv» stellen.
 7. Jedes Release bei SignPath freigeben.
 
