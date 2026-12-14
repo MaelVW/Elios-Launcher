@@ -55,7 +55,17 @@ dotnet build Elios.slnx
 - Fenster: `src\Elios.App\bin\Debug\net11.0-windows\EliosLauncher.exe`
 - Kommandozeile: `src\Elios.Cli\bin\Debug\net11.0\elios.exe`
 
-Zum Weitergeben (eigenständig, Spieler brauchen kein .NET):
+**Setup für Spieler** (Inno Setup 6, ohne Adminrechte):
+
+```powershell
+.\tools\make-setup.ps1
+```
+
+Ergibt `dist\EliosSetup-<version>.exe`. Es installiert nach `%LOCALAPPDATA%\Programs\Elios`, legt einen Startmenü-Eintrag an, auf Wunsch eine Desktop-Verknüpfung und `elios` im PATH, und erscheint unter «Apps» zum Deinstallieren. Beim Deinstallieren bleiben Einstellungen, Konto und installierte Spiele in `%LOCALAPPDATA%\Elios`. Ein Release auf GitHub (Tag `v…`) enthält Setup und zip automatisch.
+
+![Setup](docs/bilder/setup.png)
+
+Nur den Programmordner bauen (eigenständig, Spieler brauchen kein .NET):
 
 ```powershell
 .\tools\publish.ps1
@@ -189,7 +199,6 @@ Solange `EliosLauncher.exe` und `elios.exe` nicht signiert sind, zeigt Windows b
 
 ## Noch offen
 
-- **Setup für Elios selbst** (Startmenü-Eintrag, `elios` im PATH, Eintrag unter «Apps»): z.B. mit Inno Setup oder als MSIX. Bis dahin: zip entpacken und `EliosLauncher.exe` starten.
 - **Signierung** über SignPath (Antrag offen, siehe oben).
 - **Selbst-Update von Elios**: später gleich wie bei Spielen (Katalog-Eintrag `launcher`, neue Version laden, prüfen, beim nächsten Start austauschen).
 - **Katalog signieren** (z.B. Ed25519-Schlüssel fest in Elios): Dann könnte auch ein gehackter Webspace keine fremden Pakete unterschieben. Heute schützt HTTPS den Katalog, SHA-256 die Pakete.

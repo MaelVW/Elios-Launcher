@@ -30,11 +30,19 @@ jobs:
         shell: pwsh
         run: ./tools/publish.ps1
 
+      - name: Setup bauen
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue) -and -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          ./tools/make-setup.ps1 -OhnePublish
+
       - name: Paket hochladen
         uses: actions/upload-artifact@v4
         with:
           name: Elios-win-x64
-          path: dist/Elios-*-win-x64.zip
+          path: |
+            dist/Elios-*-win-x64.zip
+            dist/EliosSetup-*.exe
           if-no-files-found: error
 
       - name: Release
@@ -44,4 +52,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $zip = (Get-Item dist/Elios-*-win-x64.zip).FullName
-          gh release create "${{ github.ref_name }}" $zip --title "Elios Launcher ${{ github.ref_name }}" --notes "Noch unsigniert, Windows zeigt beim ersten Start eine SmartScreen-Warnung."
+          $setup = (Get-Item dist/EliosSetup-*.exe).FullName
+          gh release create "${{ github.ref_name }}" $setup $zip --title "Elios Launcher ${{ github.ref_name }}" --notes "Noch unsigniert, Windows zeigt beim ersten Start eine SmartScreen-Warnung."
