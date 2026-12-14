@@ -183,14 +183,46 @@ public sealed class AccountViewModel : ObservableObject
             var svg = data.StartsWith("data:") && comma > 0
                 ? (data[..comma].Contains("base64") ? System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(data[(comma + 1)..])) : Uri.UnescapeDataString(data[(comma + 1)..]))
                 : data;
-            var size = double.Parse(Regex.Match(svg, "viewBox=\"0 0 ([\\d.]+)").Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
-            var paths = Regex.Matches(svg, "<path[^>]*>").Select(m => m.Value).ToList();
-            var dark = paths.FirstOrDefault(p => p.Contains("stroke=")) ?? paths.LastOrDefault() ?? "";
-            qrStroked = dark.Contains("stroke=");
-            var g = Geometry.Parse(Regex.Match(dark, "\\sd=\"([^\"]+)\"").Groups[1].Value);
-            g.Freeze();
-            QrSize = size;
-            QrGeometry = g;
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            double D(string v) => double.TryParse(v, System.Globalization.NumberStyles.Float, inv, out var d) ? d : 0;
+            var rects = Regex.Matches(svg, "<rect\\b([^>]*)>");
+            if (rects.Count > 0)
+            {
+                // Supabase zeichnet jedes dunkle Feld als eigenes Quadrat (<rect ... style="fill:black">).
+                var g = new StreamGeometry();
+                double size = 0;
+                using (var ctx = g.Open())
+                {
+                    foreach (Match m in rects)
+                    {
+                        var attrs = m.Groups[1].Value;
+                        string Attr(string n) => Regex.Match(attrs, $"(?<![-\\w]){n}=\"([^\"]*)\"").Groups[1].Value;
+                        double x = D(Attr("x")), y = D(Attr("y")), w = D(Attr("width")), h = D(Attr("height"));
+                        size = Math.Max(size, Math.Max(x + w, y + h));
+                        var fill = Regex.Match(Attr("style") + ";fill:" + Attr("fill"), "fill:\\s*([^;]+)").Groups[1].Value.Trim().ToLowerInvariant();
+                        if (fill is "white" or "#fff" or "#ffffff" or "none" or "transparent" || w <= 0 || h <= 0) continue;
+                        ctx.BeginFigure(new System.Windows.Point(x, y), true, true);
+                        ctx.LineTo(new System.Windows.Point(x + w, y), false, false);
+                        ctx.LineTo(new System.Windows.Point(x + w, y + h), false, false);
+                        ctx.LineTo(new System.Windows.Point(x, y + h), false, false);
+                    }
+                }
+                g.Freeze();
+                qrStroked = false;
+                QrSize = size;
+                QrGeometry = size > 0 ? g : null;
+            }
+            else
+            {
+                // Andere Server: dunkle Felder als Pfad
+                var paths = Regex.Matches(svg, "<path[^>]*>").Select(m => m.Value).ToList();
+                var dark = paths.FirstOrDefault(p => p.Contains("stroke=")) ?? paths.LastOrDefault() ?? "";
+                qrStroked = dark.Contains("stroke=");
+                var g = Geometry.Parse(Regex.Match(dark, "\\sd=\"([^\"]+)\"").Groups[1].Value);
+                g.Freeze();
+                QrSize = D(Regex.Match(svg, "viewBox=\"[\\d.]+ [\\d.]+ ([\\d.]+)").Groups[1].Value);
+                QrGeometry = g;
+            }
         }
         catch { QrGeometry = null; }
         Raise(nameof(QrStroke)); Raise(nameof(QrFill)); Raise(nameof(HasQr));
