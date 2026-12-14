@@ -14,9 +14,9 @@ namespace Elios.Core;
 public sealed class AccountClient(Settings settings)
 {
     /// <summary>Standard-Server, solange in den Einstellungen nichts anderes steht. Wird nach dem Einrichten gesetzt.</summary>
-    public const string DefaultServer = "";
+    public const string DefaultServer = "https://cbeqghtmaxcxaerhziwx.supabase.co";
     /// <summary>Öffentlicher Schlüssel (anon/publishable) des Servers. Er ist für Programme gedacht und kein Geheimnis.</summary>
-    public const string DefaultKey = "";
+    public const string DefaultKey = "sb_publishable_00lJBkBlYelbUaSyOjITHw_UGmYUg0j";
 
     readonly string url = (string.IsNullOrWhiteSpace(settings.AccountServer) ? DefaultServer : settings.AccountServer!).TrimEnd('/');
     readonly string key = string.IsNullOrWhiteSpace(settings.AccountKey) ? DefaultKey : settings.AccountKey!;
@@ -224,7 +224,8 @@ public sealed class AccountClient(Settings settings)
         if (!Configured) throw new EliosException("Konten sind in dieser Elios-Version noch nicht eingerichtet.");
         var req = new HttpRequestMessage(method, url + path);
         req.Headers.Add("apikey", key);
-        req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token ?? key);
+        // Ohne Anmeldung nur der öffentliche Schlüssel (er ist kein Token und gehört nicht in Authorization).
+        if (token != null) req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         req.Headers.Remove("User-Agent");
         req.Headers.TryAddWithoutValidation("User-Agent", Agent);
         return req;
