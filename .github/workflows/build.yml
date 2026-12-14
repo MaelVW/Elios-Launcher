@@ -1,0 +1,45 @@
+# Baut Elios bei jedem Push auf main und bei jedem Tag v*.
+# Bei Tags entsteht zusätzlich ein GitHub Release mit dem zip.
+# Signieren mit SignPath kommt dazu, sobald der Antrag angenommen ist (siehe docs/signierung.md).
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Bauen
+        run: dotnet build Elios.slnx -c Release
+
+      - name: Paket für die Weitergabe
+        shell: pwsh
+        run: ./tools/publish.ps1
+
+      - name: Paket hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Elios-win-x64
+          path: dist/Elios-*-win-x64.zip
+          if-no-files-found: error
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" (Get-Item dist/Elios-*-win-x64.zip).FullName --title "Elios Launcher ${{ github.ref_name }}" --notes "Noch unsigniert: Windows zeigt beim ersten Start eine SmartScreen-Warnung."

@@ -179,20 +179,18 @@ Bilder fürs README: `.\tools\screenshot.ps1 docs\bilder\name.png` (nimmt das El
 
 ## Code-Signierung (die eine Warnung für Elios selbst)
 
-*Noch offen, wird mit Mael separat besprochen.*
+Solange `EliosLauncher.exe` und `elios.exe` nicht signiert sind, zeigt Windows beim ersten Start des heruntergeladenen Elios «Der Computer wurde durch Windows geschützt» (weiter über «Weitere Informationen» → «Trotzdem ausführen»).
 
-Solange `EliosLauncher.exe` und `elios.exe` nicht signiert sind, zeigt Windows beim ersten Start des heruntergeladenen Elios «Der Computer wurde durch Windows geschützt» (weiter über «Weitere Informationen» → «Trotzdem ausführen»). Möglichkeiten, nichts davon ist gekauft:
-
-- **Azure Artifact Signing** (früher «Trusted Signing»): Microsofts Signierdienst, rund 10 USD pro Monat, sehr bequem in einem Build-Skript. Stand 2025 nur für Firmen in einigen Ländern und Einzelpersonen in USA/Kanada; ob das für die Schweiz inzwischen geht, vorher prüfen.
-- **Klassisches Code-Signing-Zertifikat** (OV) einer Zertifizierungsstelle, etwa 100 bis 400 CHF pro Jahr, heute nur noch mit Hardware-Token oder Cloud-Schlüssel. Auch signierte Programme brauchen anfangs etwas «Ruf» bei SmartScreen, die Warnung verschwindet aber viel schneller und Smart App Control lässt sie zu.
-- **SignPath Foundation**: kostenloses Signieren für Open-Source-Projekte (nur wenn der Code öffentlich ist).
-- **Microsoft Store**: Für Einzelpersonen ist das Konto inzwischen gratis, Store-Apps signiert Microsoft. Für einen Launcher, der andere Programme lädt, gelten aber Store-Regeln; das müsste man genauer anschauen.
-
-Wichtig: Signieren ist nötig für **Elios selbst**. Die Spiele kommen dank Elios ohne Warnung an; signiert man sie trotzdem, laufen sie auch auf PCs mit Smart App Control.
+**Entscheid:** Elios ist Open Source (MIT) und soll kostenlos über die **SignPath Foundation** signiert werden. Stand und Antragstext: [docs/signierung.md](docs/signierung.md).
 
 ## Noch offen
 
 - **Setup für Elios selbst** (Startmenü-Eintrag, `elios` im PATH, Eintrag unter «Apps»): z.B. mit Inno Setup oder als MSIX. Bis dahin: zip entpacken und `EliosLauncher.exe` starten.
+- **Signierung** über SignPath (Antrag offen, siehe oben).
 - **Selbst-Update von Elios**: später gleich wie bei Spielen (Katalog-Eintrag `launcher`, neue Version laden, prüfen, beim nächsten Start austauschen).
 - **Katalog signieren** (z.B. Ed25519-Schlüssel fest in Elios): Dann könnte auch ein gehackter Webspace keine fremden Pakete unterschieben. Heute schützt HTTPS den Katalog, SHA-256 die Pakete.
 - Delta-Updates (nur geänderte Dateien laden), Programm-Icon, Spielzeit-Statistik.
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE). Die Spiele haben ihre eigenen Lizenzen.
