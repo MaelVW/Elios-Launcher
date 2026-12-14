@@ -314,6 +314,44 @@
         </Setter>
     </Style>
 
+    <!-- Auswahl-Chips (z.B. Spiele-Filter) -->
+    <Style x:Key="Chip" TargetType="ListBoxItem">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{StaticResource Fg}"/>
+        <Setter Property="AutomationProperties.Name" Value="{Binding Title}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="b" Margin="0,0,8,8" Padding="12,6" CornerRadius="2" BorderThickness="1" BorderBrush="{StaticResource LineStrong}" Background="Transparent">
+                        <TextBlock Text="{Binding Title, Converter={StaticResource Track}}" FontFamily="{StaticResource Serif}" FontSize="11"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Paper}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="{StaticResource Paper}"/>
+                            <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Paper}"/>
+                            <Setter Property="Foreground" Value="#0A0A0A"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ChipList" TargetType="ListBox">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="ItemContainerStyle" Value="{StaticResource Chip}"/>
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Eingaben -->
     <Style TargetType="TextBox">
         <Setter Property="Background" Value="#C00A0A0A"/>

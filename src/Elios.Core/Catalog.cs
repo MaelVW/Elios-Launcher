@@ -49,6 +49,14 @@ public sealed class GameEntry
     public string? Notes { get; set; }
     public PackageInfo Package { get; set; } = new();
     public List<ExtraEntry> Extras { get; set; } = [];
+    /// <summary>Nur bei eigenem Installer (Pakettyp setup/script): wohin der Installer das Spiel legt, z.B. %LOCALAPPDATA%\Programs\Spiel.</summary>
+    public string? InstallPath { get; set; }
+    /// <summary>Argumente für den Installer (z.B. /SILENT bei Inno Setup).</summary>
+    public string? SetupArguments { get; set; }
+    /// <summary>Deinstallationsprogramm relativ zu InstallPath (z.B. unins000.exe), optional.</summary>
+    public string? Uninstaller { get; set; }
+    /// <summary>Mods: Ordner im Spiel und Anleitung. Fehlt = keine Mod-Unterstützung.</summary>
+    public ModdingInfo? Modding { get; set; }
 
     public ExtraEntry? FindExtra(string query) => Lookup.Find(Extras, query, x => x.Id, x => x.Title);
 
@@ -59,7 +67,14 @@ public sealed class GameEntry
         if (string.IsNullOrWhiteSpace(Title)) throw new EliosException($"Katalog: {who} hat keinen Titel.");
         if (string.IsNullOrWhiteSpace(Version)) throw new EliosException($"Katalog: {who} hat keine Version.");
         if (!Paths.IsSafeRelative(Exe)) throw new EliosException($"Katalog: {who} hat einen ungültigen exe-Pfad '{Exe}'.");
-        if (Package.IsFile) throw new EliosException($"Katalog: das Hauptpaket von {who} muss ein zip sein.");
+        if (Package.IsFile) throw new EliosException($"Katalog: das Hauptpaket von {who} muss ein zip, setup oder script sein.");
+        if (Package.IsExternal)
+        {
+            if (string.IsNullOrWhiteSpace(InstallPath)) throw new EliosException($"Katalog: {who} braucht installPath (Ziel des Installers).");
+            if (Extras.Count > 0) throw new EliosException($"Katalog: {who}: Extras gehen nur bei zip-Paketen.");
+            if (Uninstaller != null && !Paths.IsSafeRelative(Uninstaller)) throw new EliosException($"Katalog: {who}: ungültiger uninstaller.");
+        }
+        if (Modding != null && !Paths.IsSafeRelative(Modding.Folder)) throw new EliosException($"Katalog: {who}: ungültiger Mod-Ordner.");
         Package.Validate(who);
         var ids = new HashSet<string>();
         foreach (var x in Extras)
@@ -88,7 +103,8 @@ public sealed class ExtraEntry
 
 public sealed class PackageInfo
 {
-    /// <summary>"zip" (wird entpackt) oder "file" (einzelne Datei, landet unter <see cref="Target"/>).</summary>
+    /// <summary>"zip" (wird entpackt), "file" (einzelne Datei unter <see cref="Target"/>), "setup" (eigener Installer, .exe)
+    /// oder "script" (PowerShell-Installationsskript). Bei setup/script installiert das Spiel sich selbst.</summary>
     public string Type { get; set; } = "zip";
     public string? Url { get; set; }
     /// <summary>Optional: Datei in Teilen (z.B. wegen 2-GB-Grenze von GitHub Releases). Die Teile werden aneinandergehängt.</summary>
@@ -101,11 +117,13 @@ public sealed class PackageInfo
     public long InstalledSize { get; set; }
 
     [JsonIgnore] public bool IsFile => Type.Equals("file", StringComparison.OrdinalIgnoreCase);
+    [JsonIgnore] public bool IsScript => Type.Equals("script", StringComparison.OrdinalIgnoreCase);
+    [JsonIgnore] public bool IsExternal => IsScript || Type.Equals("setup", StringComparison.OrdinalIgnoreCase);
     [JsonIgnore] public long DiskNeed => IsFile ? Size : Size + (InstalledSize > 0 ? InstalledSize : Size * 3);
 
     internal void Validate(string who)
     {
-        if (!Type.Equals("zip", StringComparison.OrdinalIgnoreCase) && !IsFile)
+        if (!Type.Equals("zip", StringComparison.OrdinalIgnoreCase) && !IsFile && !IsExternal)
             throw new EliosException($"Katalog: {who}: unbekannter Pakettyp '{Type}'.");
         bool hasParts = Parts is { Count: > 0 };
         if (string.IsNullOrWhiteSpace(Url) && !hasParts) throw new EliosException($"Katalog: {who}: Paket ohne url.");
@@ -114,6 +132,14 @@ public sealed class PackageInfo
         if (!Regex.IsMatch(Sha256, "^[0-9a-fA-F]{64}$")) throw new EliosException($"Katalog: {who}: sha256 fehlt oder ist ungültig.");
         if (IsFile && !Paths.IsSafeRelative(Target)) throw new EliosException($"Katalog: {who}: ungültiges Ziel '{Target}'.");
     }
+}
+
+public sealed class ModdingInfo
+{
+    /// <summary>Ordner im Spielordner, aus dem das Spiel Mods lädt.</summary>
+    public string Folder { get; set; } = "mods";
+    /// <summary>Anleitung für Modder (Adresse).</summary>
+    public string? Docs { get; set; }
 }
 
 public sealed class PackagePart

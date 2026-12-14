@@ -20,7 +20,9 @@ Ein Spiele-Launcher für Maels eigene Spiele. Spieler installieren **einmal Elio
 - **Beta-Test:** Jedes Spiel hat in der Bibliothek einen Bereich, um sich für Testversionen anzumelden. Noch ohne Funktion (Knopf «Anmelden» gesperrt, «bald»).
 - **Konto (Pflicht):** Ohne Anmeldung lässt sich Elios nicht nutzen; nach den Nutzungsbedingungen kommt die Anmeldung. Bereits angemeldete Geräte funktionieren auch offline. Konto-Seite über den Knopf oben rechts: Anzeigename, Profilbild, Zwei-Faktor mit Authenticator-App (freiwillig, mit QR-Code), Liste der Geräte mit einzeln abmelden, Konto löschen. Läuft über Supabase (Server in Frankfurt); die Datenbank-Einrichtung steht in [server/supabase.sql](server/supabase.sql). Supabase ist Open Source und kann später auf einem eigenen Server laufen: dann ändert sich nur die Adresse.
 - **Nutzungsbedingungen:** Beim ersten Start (und bei jeder neuen Fassung) muss man sie akzeptieren; in der Kommandozeile `elios terms` und `elios terms accept`. Texte als Entwurf in [legal/](legal/), vor dem Release prüfen lassen. Unten im Fenster: Copyright, Version, Links zu Nutzungsbedingungen, Datenschutz, Quellcode und Kontakt.
-- **Gemeinschaft:** Diskussionen, Werke der Spieler und Gefährten sind vorbereitet, aber noch «versiegelt» (nichts ist online). Neuigkeiten kommen aus dem Katalog.
+- **Gemeinschaft:** Diskussionen (Themen pro Spiel mit Antworten), Werke der Spieler (Bilder teilen), Gefährten (Freunde suchen, Anfragen annehmen, sehen wer gerade was spielt) und Neuigkeiten aus dem Katalog. Läuft über Supabase, Einrichtung in [server/gemeinschaft.sql](server/gemeinschaft.sql). Beta-Anmeldung ist in der Datenbank vorbereitet, im Fenster noch gesperrt.
+- **Modding:** eigener Reiter. Mods als zip installieren, ein- und ausschalten, entfernen, neue Mods mit Vorlage anlegen. Spiele brauchen dafür `modding` im Katalog, siehe [docs/modding.md](docs/modding.md).
+- **Spiele mit eigenem Installer:** Pakettyp `setup` (z.B. Inno-Setup-exe) oder `script` (PowerShell). Elios lädt und prüft den Installer, startet ihn und startet danach das Spiel; den Ordner löscht Elios bei solchen Spielen nie selbst.
 - **Gestaltung:** Schwarz-Weiss wie ein Kupferstich, passend zum Icon: Antiqua für Titel, Garamond für Text, Schreibmaschinenschrift für technische Angaben, Eckmarken wie auf einer Druckplatte, fast eckige Knöpfe. Nur die Spielbilder sind farbig, damit man sieht, wie ein Spiel aussieht. Nur Zerstörerisches ist gedämpft rot.
 
 Das Icon (ein «biblisch akkurater» Seraph: sechs Flügel, zwei Ringe voller Augen, ein Auge in der Mitte) zeichnet `tools\make-icon.ps1`; es lässt sich dort anpassen.
@@ -103,7 +105,7 @@ elios hash <datei> [--ziel pfad] [--teile MB --aus ordner]
 
 ## Katalog
 
-Der Katalog ist eine JSON-Datei, z.B. `https://…/katalog.json`. Relative Adressen gelten ab dem Ort des Katalogs. Vorlage für Lost in Space: [katalog/lost-in-space.beispiel.json](katalog/lost-in-space.beispiel.json).
+Der öffentliche Katalog liegt in diesem Repo: [katalog/katalog.json](katalog/katalog.json) (Standard in Elios, über `raw.githubusercontent.com`). Darin: The Evolutionary Warpath (zip aus seinem Release), Floppy Hub (Inno-Setup) und KI-Nexus (Installationsskript). Lost in Space fehlt noch, bis es ein Release mit Paketen hat. Der Katalog ist eine JSON-Datei, z.B. `https://…/katalog.json`. Relative Adressen gelten ab dem Ort des Katalogs. Vorlage für Lost in Space: [katalog/lost-in-space.beispiel.json](katalog/lost-in-space.beispiel.json).
 
 ```jsonc
 {

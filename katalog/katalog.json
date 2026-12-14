@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "name": "Xiruprojekts",
+  "games": [
+    {
+      "id": "evo-warpath",
+      "title": "The Evolutionary Warpath",
+      "developer": "Mael",
+      "description": "Ein Ego-Actionspiel für Windows: Kämpfe dich durch eine Welt, in der sich die Gegner mit dir weiterentwickeln.\n\nDas Spiel wird direkt aus seiner GitHub-Veröffentlichung geladen und von Elios eingerichtet.",
+      "tags": ["Action", "Ego-Perspektive"],
+      "version": "1.0",
+      "released": "2026",
+      "exe": "Evo-WarPath.exe",
+      "package": {
+        "type": "zip",
+        "url": "https://github.com/MaelVW/Evo-WarPath/releases/download/v1.0/Spiel.zip",
+        "size": 150869100,
+        "sha256": "839262a5ae1304cb04ef25b2a1bdf84df8d830b2fbf163fbce317b8070ffa094",
+        "installedSize": 363476426
+      }
+    },
+    {
+      "id": "floppy-hub",
+      "title": "Floppy Hub",
+      "developer": "Mael",
+      "description": "Aus Disketten wird eine physische Steam-Bibliothek: Floppy Hub verbindet echte Disketten mit deinen Spielen.\n\nFloppy Hub bringt einen eigenen Installer mit. Elios lädt ihn, prüft ihn und startet ihn; im Assistenten wählst du die Variante.",
+      "tags": ["Werkzeug", "Retro"],
+      "version": "3.2.0",
+      "exe": "FloppyHub.exe",
+      "installPath": "%LOCALAPPDATA%\\Programs\\FloppyHub",
+      "setupArguments": "/CURRENTUSER",
+      "uninstaller": "unins000.exe",
+      "package": {
+        "type": "setup",
+        "url": "https://github.com/MaelVW/Floppy/releases/download/v3.2.0/FloppyHubSetup-3.2.0.exe",
+        "size": 56026054,
+        "sha256": "2994fad8c7f436e14ae7180885f1c6c7d97173d66a86fa3938ad4c6e4c4bb12c"
+      }
+    },
+    {
+      "id": "ki-nexus",
+      "title": "KI-Nexus",
+      "developer": "Mael",
+      "description": "Eine Desktop-App für lokale KI: mit eigenen Modellen chatten, Modelle verwalten und eigene KIs bauen. Alles läuft auf dem eigenen Rechner, ohne Cloud.\n\nKI-Nexus richtet sich mit seinem eigenen Installationsskript ein (nach %USERPROFILE%\\KI-Nexus) und baut sich beim ersten Start selbst.",
+      "tags": ["App", "Lokale KI"],
+      "version": "1.22.0",
+      "exe": "Start-KI-Nexus.bat",
+      "installPath": "%USERPROFILE%\\KI-Nexus",
+      "setupArguments": "-Tag v1.22.0 -NoStart -NoPopup",
+      "package": {
+        "type": "script",
+        "url": "https://raw.githubusercontent.com/MaelVW/KI-Nexus/v1.22.0/scripts/install.ps1",
+        "size": 16519,
+        "sha256": "b4876ae6b837fde4711c36daa15bea5d71cdf33c57c221be225981fd07852595"
+      }
+    }
+  ]
+}

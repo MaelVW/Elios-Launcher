@@ -54,6 +54,7 @@ function Dummy($pkg, $version, $notes) {
         description = "Ein winziges Testspiel für den Launcher. Es schreibt beim Start die Datei letzter-start.txt in seinen Ordner und beendet sich nach vier Sekunden.`n`nDamit lassen sich Installieren, Starten, Updates (eigene Dateien bleiben erhalten) und Deinstallieren prüfen."
         tags = @('Test', 'Konsole'); version = $version; released = '2026-12-14'
         exe = 'DummyGame.exe'; notes = $notes; package = $pkg
+        modding = [ordered]@{ folder = 'mods'; docs = 'https://github.com/MaelVW/Elios-Launcher/blob/main/docs/modding.md' }
         extras = @(
             [ordered]@{ id = 'bonus-level'; title = 'Bonus-Level'; description = 'Fünf zusätzliche Level (zip).'; optional = $true; recommended = $true; version = '1'; package = $bonus },
             [ordered]@{ id = 'hd-daten'; title = 'HD-Daten'; description = '48 MB Testdaten als einzelne Datei, gut zum Testen von Fortschritt und Download-Limit.'; optional = $true; recommended = $false; version = '1'; package = $hd }

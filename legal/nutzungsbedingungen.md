@@ -32,10 +32,17 @@ Elios und die Spiele werden so bereitgestellt, wie sie sind. Mael gibt keine Gar
 - Anzeigename und Profilbild dürfen niemanden beleidigen und keine Rechte anderer verletzen. Mael kann solche Inhalte entfernen und Konten bei Missbrauch sperren.
 - Du kannst dein Konto jederzeit in Elios löschen. Welche Daten gespeichert werden, steht im Datenschutz.
 
-## 7. Änderungen
+## 7. Gemeinschaft und Mods
+
+- Sei respektvoll. Keine Beleidigungen, keine Hetze, nichts Rechtswidriges, keine Werbung und kein Spam.
+- Teile nur Bilder und Mods, an denen du die Rechte hast. Mit dem Teilen erlaubst du, dass Elios sie den anderen Spielern zeigt.
+- Mael kann Beiträge, Werke und Konten entfernen, die gegen diese Regeln verstossen.
+- Mods installierst du auf eigene Verantwortung. Ein Mod kann das Spiel verändern oder beschädigen; im Zweifel ausschalten oder entfernen.
+
+## 8. Änderungen
 
 Mael kann diese Bedingungen ändern. Bei einer neuen Fassung fragt Elios beim nächsten Start erneut nach deiner Zustimmung.
 
-## 8. Recht und Kontakt
+## 9. Recht und Kontakt
 
 Es gilt Schweizer Recht. Fragen und Meldungen: über die Seite «Kontakt» in Elios (GitHub-Issues).

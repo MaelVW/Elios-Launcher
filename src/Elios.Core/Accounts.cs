@@ -11,7 +11,7 @@ namespace Elios.Core;
 /// selbst betreiben; für einen eigenen Server ändert sich nur die Adresse in den Einstellungen.
 /// Die Anmeldung wird pro Gerät verschlüsselt (Windows DPAPI) in konto.dat gespeichert.
 /// </summary>
-public sealed class AccountClient(Settings settings)
+public sealed partial class AccountClient(Settings settings)
 {
     /// <summary>Standard-Server, solange in den Einstellungen nichts anderes steht. Wird nach dem Einrichten gesetzt.</summary>
     public const string DefaultServer = "https://cbeqghtmaxcxaerhziwx.supabase.co";
@@ -146,6 +146,14 @@ public sealed class AccountClient(Settings settings)
     public async Task DeleteAccountAsync(CancellationToken ct = default)
     {
         try { await AuthedAsync(HttpMethod.Delete, $"/storage/v1/object/avatars/{Session!.UserId}/avatar.png", null, ct); }
+        catch (EliosException) { }
+        // Geteilte Bilder (Werke) entfernen; Themen, Antworten und Freundschaften löscht die Datenbank mit dem Konto.
+        try
+        {
+            var mine = await AuthedAsync(HttpMethod.Get, $"/rest/v1/works?select=image_path&author=eq.{Session!.UserId}", null, ct) as JsonArray ?? [];
+            foreach (var w in mine)
+                try { await AuthedAsync(HttpMethod.Delete, $"/storage/v1/object/works/{w!["image_path"]}", null, ct); } catch (EliosException) { }
+        }
         catch (EliosException) { }
         await AuthedAsync(HttpMethod.Post, "/rest/v1/rpc/delete_me", new { }, ct);
         Clear();

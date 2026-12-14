@@ -36,9 +36,9 @@ public sealed class AccountViewModel : ObservableObject
     public ICommand ConfirmDeleteCommand { get; }
     public ICommand CancelDeleteCommand { get; }
 
-    public AccountViewModel(Settings settings)
+    public AccountViewModel(AccountClient client)
     {
-        client = new AccountClient(settings);
+        this.client = client;
         bool Idle() => !Busy;
         SubmitCommand = new RelayCommand(() => Run(Submit), () => Idle() && Email.Contains('@') && Password.Length > 0 && (!IsRegister || Consent));
         ShowLoginCommand = new RelayCommand(() => IsRegister = false);

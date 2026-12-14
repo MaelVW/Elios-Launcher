@@ -164,7 +164,7 @@
                         Visibility="{Binding ConfirmDelete, Converter={StaticResource Vis}}">
                     <StackPanel>
                         <TextBlock Style="{StaticResource Prose}" Foreground="{StaticResource Paper}"
-                                   Text="Konto, Profil und Profilbild werden endgültig gelöscht. Deine installierten Spiele bleiben."/>
+                                   Text="Konto, Profil, Profilbild, deine Themen, Antworten, Werke und Gefährten werden endgültig gelöscht. Deine installierten Spiele bleiben."/>
                         <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
                             <Button Style="{StaticResource GhostButton}" Content="ABBRECHEN" Command="{Binding CancelDeleteCommand}" Margin="0,0,14,0"/>
                             <Button Style="{StaticResource DangerButton}" Content="ENDGÜLTIG LÖSCHEN" Command="{Binding ConfirmDeleteCommand}"/>

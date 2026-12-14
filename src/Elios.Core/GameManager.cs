@@ -124,6 +124,7 @@ public sealed class GameManager(Settings settings)
     {
         using var _ = OperationLock.Acquire();
         ReloadState();
+        if (g.Package.IsExternal) { await InstallExternalAsync(g, false, r, ct); return; }
         var extras = SelectExtras(g, extraIds);
 
         var existing = State.Find(g.Id);
@@ -223,6 +224,12 @@ public sealed class GameManager(Settings settings)
         using var _ = OperationLock.Acquire();
         ReloadState();
         var inst = Installed(g.Id) ?? throw new EliosException($"{g.Title} ist nicht installiert.");
+        if (inst.External || g.Package.IsExternal)
+        {
+            if (inst.Version == g.Version) { r.Log($"{g.Title} ist aktuell ({g.Version})."); return false; }
+            await InstallExternalAsync(g, true, r, ct);
+            return true;
+        }
         bool changed = false;
         if (inst.Version != g.Version)
         {
@@ -297,7 +304,19 @@ public sealed class GameManager(Settings settings)
         using var _ = OperationLock.Acquire();
         ReloadState();
         var inst = State.Find(id) ?? throw new EliosException($"'{id}' ist nicht installiert.");
-        if (Directory.Exists(inst.Path))
+        if (inst.External)
+        {
+            // Spiele mit eigenem Installer: dessen Deinstallation starten, den Ordner nie selbst löschen.
+            var un = inst.Uninstaller == null ? null : Paths.Inside(inst.Path, inst.Uninstaller);
+            if (un != null && File.Exists(un))
+            {
+                r.Log($"starte Deinstallation von {inst.Title}");
+                using var p = Process.Start(new ProcessStartInfo(un) { UseShellExecute = true, WorkingDirectory = inst.Path });
+                p?.WaitForExit();
+            }
+            else r.Log($"Der Ordner {inst.Path} bleibt bestehen; bei Bedarf von Hand löschen.");
+        }
+        else if (Directory.Exists(inst.Path))
         {
             var full = Path.GetFullPath(inst.Path).TrimEnd(Path.DirectorySeparatorChar);
             if (!Path.GetFileName(full).Equals(inst.Id, StringComparison.OrdinalIgnoreCase) || Path.GetPathRoot(full) == full)
@@ -391,6 +410,46 @@ public sealed class GameManager(Settings settings)
         inst.Shortcut = file;
         SaveState();
         return file;
+    }
+
+    // ---------------------------------------------------------------- Spiele mit eigenem Installer
+
+    public static string ExternalDir(GameEntry g) => Path.GetFullPath(Environment.ExpandEnvironmentVariables(g.InstallPath!));
+
+    /// <summary>Lädt den Installer des Spiels, prüft ihn und führt ihn aus. Ist das Spiel schon da (und force false), wird es nur übernommen.</summary>
+    async Task InstallExternalAsync(GameEntry g, bool force, IReporter r, CancellationToken ct)
+    {
+        var dir = ExternalDir(g);
+        var exe = Paths.Inside(dir, g.Exe);
+        if (force || !File.Exists(exe))
+        {
+            var tmp = Path.Combine(Settings.DataDir, "downloads");
+            Directory.CreateDirectory(tmp);
+            var file = Path.Combine(tmp, $"{g.Id}-{g.Version}{(g.Package.IsScript ? ".ps1" : ".exe")}");
+            await new Downloader(Settings.MaxDownloadKBps).FetchAsync(RequireCatalog().Source, g.Package, file, g.Title, r, ct);
+            r.Log($"starte den Installer von {g.Title}");
+            r.Transfer(new TransferStatus(g.Title, "Installieren", 0, 1));
+            var psi = g.Package.IsScript
+                ? new ProcessStartInfo("powershell.exe", $"-NoProfile -ExecutionPolicy Bypass -File \"{file}\" {g.SetupArguments}") { UseShellExecute = true }
+                : new ProcessStartInfo(file, g.SetupArguments ?? "") { UseShellExecute = true };
+            using (var p = Process.Start(psi) ?? throw new EliosException($"Der Installer von {g.Title} liess sich nicht starten."))
+            {
+                await p.WaitForExitAsync(ct);
+                if (p.ExitCode != 0) throw new EliosException($"Der Installer von {g.Title} meldet Fehler {p.ExitCode}.");
+            }
+            try { File.Delete(file); } catch (IOException) { }
+            if (!File.Exists(exe)) throw new EliosException($"Der Installer ist fertig, aber {exe} fehlt. Wurde ein anderer Ordner gewählt?");
+        }
+        else r.Log($"{g.Title} ist schon installiert, Elios übernimmt es.");
+
+        var inst = State.Find(g.Id);
+        if (inst == null) { inst = new InstalledGame { Id = g.Id }; State.Games.Add(inst); }
+        inst.Title = g.Title; inst.Version = g.Version; inst.Path = dir; inst.Exe = g.Exe; inst.Arguments = g.Arguments;
+        inst.External = true; inst.Uninstaller = g.Uninstaller; inst.InstalledAt = DateTime.Now; inst.Files = [];
+        if (!State.Library.Contains(g.Id, StringComparer.OrdinalIgnoreCase)) State.Library.Add(g.Id);
+        SaveState();
+        r.Transfer(new TransferStatus(g.Title, "Installieren", 1, 1));
+        r.Log($"{g.Title} {g.Version} bereit");
     }
 
     // ---------------------------------------------------------------- Hilfen

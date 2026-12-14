@@ -52,6 +52,7 @@
                     <RadioButton Style="{StaticResource NavTab}" Content="BIBLIOTHEK" IsChecked="{Binding IsLibrary}" GroupName="nav"/>
                     <RadioButton Style="{StaticResource NavTab}" Content="SHOP" IsChecked="{Binding IsShop}" GroupName="nav"/>
                     <RadioButton Style="{StaticResource NavTab}" Content="GEMEINSCHAFT" IsChecked="{Binding IsCommunity}" GroupName="nav"/>
+                    <RadioButton Style="{StaticResource NavTab}" Content="MODDING" IsChecked="{Binding IsModding}" GroupName="nav"/>
                     <RadioButton Style="{StaticResource NavTab}" Content="EINSTELLUNGEN" IsChecked="{Binding IsSettings}" GroupName="nav"/>
                 </StackPanel>
                 <Button DockPanel.Dock="Right" Command="{Binding ShowAccountCommand}" Cursor="Hand" FocusVisualStyle="{x:Null}" Margin="26,0,0,0"
@@ -85,7 +86,8 @@
             <!-- ============ Seiten ============ -->
             <local:LibraryView Grid.Row="1" Visibility="{Binding IsLibrary, Converter={StaticResource Vis}}"/>
             <local:ShopView Grid.Row="1" Visibility="{Binding IsShop, Converter={StaticResource Vis}}"/>
-            <local:CommunityView Grid.Row="1" Visibility="{Binding IsCommunity, Converter={StaticResource Vis}}"/>
+            <local:CommunityView Grid.Row="1" DataContext="{Binding Community}" Visibility="{Binding DataContext.IsCommunity, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vis}}"/>
+            <local:ModdingView Grid.Row="1" DataContext="{Binding Modding}" Visibility="{Binding DataContext.IsModding, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vis}}"/>
             <local:SettingsView Grid.Row="1" Visibility="{Binding IsSettings, Converter={StaticResource Vis}}"/>
             <local:AccountView Grid.Row="1" DataContext="{Binding Account}" Visibility="{Binding DataContext.IsAccount, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vis}}"/>
 

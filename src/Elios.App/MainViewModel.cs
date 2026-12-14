@@ -43,6 +43,9 @@ public sealed class MainViewModel : ObservableObject
     public ICommand OpenUrlCommand { get; }
     public ICommand ShowAccountCommand { get; }
     public AccountViewModel Account { get; }
+    public CommunityViewModel Community { get; }
+    public ModdingViewModel Modding { get; }
+    readonly AccountClient accounts;
     public ObservableCollection<DocBlock> DocBlocks { get; } = [];
 
     public MainViewModel()
@@ -73,7 +76,10 @@ public sealed class MainViewModel : ObservableObject
         CloseDocCommand = new RelayCommand(() => DocVisible = false);
         OpenUrlCommand = new RelayCommand(p => System.Diagnostics.Process.Start(new ProcessStartInfo((string)p!) { UseShellExecute = true }));
         needsTerms = !mgr.Settings.TermsOk;
-        Account = new AccountViewModel(mgr.Settings);
+        accounts = new AccountClient(mgr.Settings);
+        Account = new AccountViewModel(accounts);
+        Community = new CommunityViewModel(accounts, () => Games, News);
+        Modding = new ModdingViewModel(() => Games, () => Account.HeaderText);
         Account.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName != nameof(AccountViewModel.SignedIn)) return;
@@ -99,13 +105,16 @@ public sealed class MainViewModel : ObservableObject
         set
         {
             if (!Set(ref page, value)) return;
-            foreach (var p in new[] { nameof(IsLibrary), nameof(IsShop), nameof(IsCommunity), nameof(IsSettings), nameof(IsAccount) }) Raise(p);
+            foreach (var p in new[] { nameof(IsLibrary), nameof(IsShop), nameof(IsCommunity), nameof(IsModding), nameof(IsSettings), nameof(IsAccount) }) Raise(p);
             if (value == "settings") LoadSettingsFields();
+            if (value == "community") _ = Community.LoadAsync();
+            if (value == "modding") Modding.SetGames();
         }
     }
     public bool IsLibrary { get => Page == "library"; set { if (value) Page = "library"; } }
     public bool IsShop { get => Page == "shop"; set { if (value) Page = "shop"; } }
     public bool IsCommunity { get => Page == "community"; set { if (value) Page = "community"; } }
+    public bool IsModding { get => Page == "modding"; set { if (value) Page = "modding"; } }
     public bool IsSettings { get => Page == "settings"; set { if (value) Page = "settings"; } }
     public bool IsAccount => Page == "account";
 
@@ -241,6 +250,8 @@ public sealed class MainViewModel : ObservableObject
         CatalogInfo = mgr.Catalog == null ? "kein Katalog" : $"{mgr.Catalog.Name}{(mgr.Catalog.Offline ? " (offline)" : "")}  ·  {inst} von {count} installiert";
         Raise(nameof(LibraryEmpty));
         Raise(nameof(ShopEmpty));
+        Community.SetGames();
+        Modding.SetGames();
         UpdateStatus();
         CommandManager.InvalidateRequerySuggested();
     }
@@ -320,8 +331,14 @@ public sealed class MainViewModel : ObservableObject
             var g = Games.FirstOrDefault(x => x.Id == id);
             var p = mgr.Launch(id);
             running[id] = p;
+            _ = accounts.SetPlayingAsync(id);
             p.EnableRaisingEvents = true;
-            p.Exited += (_, _) => Application.Current.Dispatcher.BeginInvoke(() => { running.Remove(id); Rebuild(); });
+            p.Exited += (_, _) => Application.Current.Dispatcher.BeginInvoke(() =>
+            {
+                running.Remove(id);
+                if (running.Count == 0) _ = accounts.SetPlayingAsync(null);
+                Rebuild();
+            });
             Rebuild();
         }
         catch (Exception e)

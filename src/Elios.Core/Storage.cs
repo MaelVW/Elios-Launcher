@@ -5,8 +5,8 @@ namespace Elios.Core;
 /// <summary>Einstellungen in %LOCALAPPDATA%\Elios\settings.json (oder im Ordner aus ELIOS_HOME).</summary>
 public sealed class Settings
 {
-    /// <summary>Standard-Katalog, solange keiner eingestellt ist. Leer, bis das Hosting entschieden ist.</summary>
-    public const string DefaultCatalog = "";
+    /// <summary>Standard-Katalog: liegt im Elios-Repo, die Spiele selbst in den GitHub-Releases ihrer Repos.</summary>
+    public const string DefaultCatalog = "https://raw.githubusercontent.com/MaelVW/Elios-Launcher/main/katalog/katalog.json";
 
     public string InstallDir { get; set; } = DefaultInstallDir;
     public string CatalogSource { get; set; } = DefaultCatalog;
@@ -70,6 +70,10 @@ public sealed class InstalledGame
     /// <summary>Dateien des Hauptpakets (relativ, mit /).</summary>
     public List<string> Files { get; set; } = [];
     public Dictionary<string, InstalledExtra> Extras { get; set; } = [];
+    /// <summary>Mit eigenem Installer installiert: Elios löscht den Ordner nie selbst.</summary>
+    public bool External { get; set; }
+    /// <summary>Deinstallationsprogramm relativ zum Spielordner (nur External).</summary>
+    public string? Uninstaller { get; set; }
     /// <summary>Desktop-Verknüpfung, falls beim Installieren gewünscht.</summary>
     public string? Shortcut { get; set; }
 

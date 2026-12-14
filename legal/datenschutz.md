@@ -31,11 +31,13 @@ Wenn du ein Konto anlegst, wird gespeichert:
 - deine Anmeldungen pro Gerät: Zeitpunkt, Name des Computers und IP-Adresse, damit du unter «Geräte» siehst, wo du angemeldet bist,
 - wann das Konto erstellt wurde und wann du dich zuletzt angemeldet hast.
 
+**In der Gemeinschaft:** Dein Anzeigename und dein Profilbild sind für alle angemeldeten Spieler sichtbar, ebenso deine Themen, Antworten und geteilten Werke (die Bilder der Werke sind über ihre Adresse öffentlich abrufbar). Deine Gefährten sehen zusätzlich, welches Spiel du gerade spielst und seit wann. Freundschaftsanfragen sehen nur die beiden Beteiligten. Für den Beta-Test (noch nicht offen) wird gespeichert, für welche Spiele du dich anmeldest.
+
 **Wo:** bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt (EU). Supabase verarbeitet die Daten nur in Maels Auftrag. Bestätigungs-Mails verschickt vorerst ebenfalls Supabase. Später sollen die Konten auf einen eigenen Server umziehen; das wird hier vorher angekündigt.
 
 **Wozu:** nur für die Anmeldung und dein Profil, später für Gemeinschaft und Beta-Test. Keine Werbung, kein Verkauf, keine Weitergabe.
 
-**Wie lange:** bis du das Konto löschst. «Konto löschen» in Elios entfernt Konto, Profil und Profilbild sofort. Technische Protokolle beim Anbieter werden nach kurzer Zeit automatisch gelöscht.
+**Wie lange:** bis du das Konto löschst. «Konto löschen» in Elios entfernt Konto, Profil, Profilbild, Themen, Antworten, Werke und Freundschaften sofort. Einzelne Beiträge und Werke kannst du jederzeit selbst löschen. Technische Protokolle beim Anbieter werden nach kurzer Zeit automatisch gelöscht.
 
 **Auf deinem Computer:** Die Anmeldung liegt verschlüsselt in `%LOCALAPPDATA%\Elios\konto.dat`, lesbar nur für deinen Windows-Benutzer. Abmelden löscht sie.
 

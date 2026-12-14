@@ -79,3 +79,32 @@ public sealed class ThisDeviceConverter : IValueConverter
     public object Convert(object value, Type t, object p, CultureInfo c) => value is true ? "  ·  dieses Gerät" : "";
     public object ConvertBack(object value, Type t, object p, CultureInfo c) => throw new NotSupportedException();
 }
+
+/// <summary>Bild aus einer Adresse laden (Parameter: Breite in Pixeln zum Verkleinern).</summary>
+public sealed class UrlImageConverter : IValueConverter
+{
+    public static readonly UrlImageConverter Instance = new();
+    public object? Convert(object value, Type t, object p, CultureInfo c)
+    {
+        if (value is not string url || url.Length == 0) return null;
+        try
+        {
+            var bi = new System.Windows.Media.Imaging.BitmapImage();
+            bi.BeginInit();
+            bi.UriSource = new Uri(url);
+            bi.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+            if (p is string w && int.TryParse(w, out var width)) bi.DecodePixelWidth = width;
+            bi.EndInit();
+            return bi;
+        }
+        catch { return null; }
+    }
+    public object ConvertBack(object value, Type t, object p, CultureInfo c) => throw new NotSupportedException();
+}
+
+public sealed class ZeroVisConverter : IValueConverter
+{
+    public static readonly ZeroVisConverter Instance = new();
+    public object Convert(object value, Type t, object p, CultureInfo c) => value is 0 ? Visibility.Visible : Visibility.Collapsed;
+    public object ConvertBack(object value, Type t, object p, CultureInfo c) => throw new NotSupportedException();
+}

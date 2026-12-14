@@ -298,8 +298,8 @@ public sealed class ProcessViewModel : ObservableObject
 
     void OnTransfer(TransferStatus s)
     {
-        SetStep(s.Phase switch { "Download" => 1, "Prüfen" => 2, "Entpacken" => 3, _ => 1 });
-        PhaseText = s.Phase switch { "Download" => "Herunterladen", "Prüfen" => "Prüfen", "Entpacken" => "Entpacken", _ => s.Phase };
+        SetStep(s.Phase switch { "Download" => 1, "Prüfen" => 2, "Entpacken" or "Installieren" => 3, _ => 1 });
+        PhaseText = s.Phase switch { "Download" => "Herunterladen", "Prüfen" => "Prüfen", "Entpacken" => "Entpacken", "Installieren" => "Der Installer läuft", _ => s.Phase };
         ItemText = s.Label;
         Percent = s.Fraction * 100;
         var stats = $"{Format.Size(s.Done)} von {Format.Size(s.Total)}";
