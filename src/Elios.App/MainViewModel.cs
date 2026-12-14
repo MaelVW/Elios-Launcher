@@ -74,6 +74,12 @@ public sealed class MainViewModel : ObservableObject
         OpenUrlCommand = new RelayCommand(p => System.Diagnostics.Process.Start(new ProcessStartInfo((string)p!) { UseShellExecute = true }));
         needsTerms = !mgr.Settings.TermsOk;
         Account = new AccountViewModel(mgr.Settings);
+        Account.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName != nameof(AccountViewModel.SignedIn)) return;
+            Raise(nameof(NeedsLogin));
+            if (!Account.SignedIn && Page == "account") Page = "library";
+        };
         ShowAccountCommand = new RelayCommand(() => Page = "account");
         LoadSettingsFields();
     }
@@ -155,6 +161,8 @@ public sealed class MainViewModel : ObservableObject
     bool needsTerms, termsChecked, docVisible;
     string docTitle = "";
     public bool NeedsTerms { get => needsTerms; private set => Set(ref needsTerms, value); }
+    /// <summary>Ohne Konto keine Nutzung: nach den Nutzungsbedingungen kommt die Anmeldung.</summary>
+    public bool NeedsLogin => !NeedsTerms && !Account.SignedIn;
     public bool TermsChecked { get => termsChecked; set { if (Set(ref termsChecked, value)) CommandManager.InvalidateRequerySuggested(); } }
     public bool DocVisible { get => docVisible; private set => Set(ref docVisible, value); }
     public string DocTitle { get => docTitle; private set => Set(ref docTitle, value); }
@@ -167,6 +175,7 @@ public sealed class MainViewModel : ObservableObject
         mgr.Settings.TermsAccepted = Legal.Version;
         mgr.Settings.Save();
         NeedsTerms = false;
+        Raise(nameof(NeedsLogin));
     }
 
     /// <summary>Zeigt einen der mitgelieferten Texte (einfaches Markdown: #, ##, -, Absätze).</summary>

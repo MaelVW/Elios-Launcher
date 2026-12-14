@@ -3,10 +3,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Elios.App">
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-        <StackPanel Margin="46,30,46,40" Width="760" HorizontalAlignment="Left">
+        <StackPanel Margin="46,30,46,40" MaxWidth="760">
             <TextBlock Text="KONTO" Style="{StaticResource H1}"/>
             <TextBlock Style="{StaticResource Meta}" FontSize="16" Margin="0,4,0,24"
-                       Text="Ein Konto ist freiwillig: Spiele holen und spielen geht auch ohne. Mit Konto bist du auf jedem Gerät derselbe."/>
+                       Text="Für Elios brauchst du ein Konto. Damit bist du auf jedem Gerät derselbe, mit deiner Sammlung und deinem Profil."/>
 
             <TextBlock Style="{StaticResource Prose}" Text="Konten sind in dieser Elios-Version noch nicht eingerichtet."
                        Visibility="{Binding Configured, Converter={StaticResource NotVis}}"/>
@@ -32,9 +32,9 @@
             <Border Style="{StaticResource Card}" Padding="28,24" Visibility="{Binding ShowForms, Converter={StaticResource Vis}}">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
-                        <RadioButton Style="{StaticResource NavTab}" Content="ANMELDEN" Height="34" Margin="-15,0,0,0" GroupName="acc"
+                        <RadioButton Style="{StaticResource NavTab}" Content="ANMELDEN" Height="34" Margin="-15,0,0,0"
                                      IsChecked="{Binding IsRegister, Converter={x:Static local:NotConverter.Instance}}"/>
-                        <RadioButton Style="{StaticResource NavTab}" Content="REGISTRIEREN" Height="34" GroupName="acc" IsChecked="{Binding IsRegister}"/>
+                        <RadioButton Style="{StaticResource NavTab}" Content="REGISTRIEREN" Height="34" IsChecked="{Binding IsRegister}"/>
                     </StackPanel>
                     <TextBlock Text="E-MAIL" Style="{StaticResource Label}"/>
                     <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,14" AutomationProperties.AutomationId="Email"/>

@@ -139,6 +139,32 @@
         <local:ProcessView DataContext="{Binding Process}"
                            Visibility="{Binding IsOpen, Converter={StaticResource Vis}, FallbackValue=Collapsed}"/>
 
+        <!-- ============ Anmeldepflicht: ohne Konto keine Nutzung ============ -->
+        <Grid Background="{StaticResource Ink0}" Visibility="{Binding NeedsLogin, Converter={StaticResource Vis}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="6*"/>
+            </Grid.ColumnDefinitions>
+            <Grid Background="#0E0E0E">
+                <local:SigilRing Width="620" Height="620" Stroke="#14ECE9E2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40">
+                    <Image Source="Assets/engel.png" Width="210" Height="210" HorizontalAlignment="Center"/>
+                    <TextBlock Text="E&#x2009;L&#x2009;I&#x2009;O&#x2009;S" FontFamily="{StaticResource Serif}" FontSize="40" Foreground="{StaticResource Paper}" HorizontalAlignment="Center" Margin="0,28,0,2"/>
+                    <TextBlock Text="L&#x2009;A&#x2009;U&#x2009;N&#x2009;C&#x2009;H&#x2009;E&#x2009;R" Style="{StaticResource Label}" FontSize="11" HorizontalAlignment="Center"/>
+                    <TextBlock Style="{StaticResource Meta}" FontSize="16" TextAlignment="Center" MaxWidth="360" Margin="0,22,0,0"
+                               Text="Melde dich an oder erstelle ein Konto, um deine Sammlung zu öffnen."/>
+                </StackPanel>
+                <Rectangle Width="1" HorizontalAlignment="Right" Fill="{StaticResource Line}"/>
+            </Grid>
+            <local:AccountView Grid.Column="1" DataContext="{Binding Account}" VerticalAlignment="Center"/>
+            <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,16">
+                <TextBlock Text="{Binding Copyright}" Style="{StaticResource Tech}" FontSize="12" VerticalAlignment="Center"/>
+                <Button Style="{StaticResource LinkButton}" Content="Nutzungsbedingungen" Command="{Binding ShowDocCommand}" CommandParameter="terms" Margin="22,0,0,0"/>
+                <Button Style="{StaticResource LinkButton}" Content="Datenschutz" Command="{Binding ShowDocCommand}" CommandParameter="privacy" Margin="18,0,0,0"/>
+                <Button Style="{StaticResource LinkButton}" Content="Beenden" Command="{Binding QuitCommand}" Margin="18,0,0,0"/>
+            </StackPanel>
+        </Grid>
+
         <!-- ============ Willkommen: Nutzungsbedingungen akzeptieren ============ -->
         <Grid Background="#F4050505" Visibility="{Binding NeedsTerms, Converter={StaticResource Vis}}">
             <ContentControl Style="{StaticResource Plate}" Width="620" VerticalAlignment="Center" HorizontalAlignment="Center">

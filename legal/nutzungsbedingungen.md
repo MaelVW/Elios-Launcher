@@ -26,7 +26,7 @@ Elios und die Spiele werden so bereitgestellt, wie sie sind. Mael gibt keine Gar
 
 ## 6. Konten
 
-- Ein Konto ist freiwillig. Spiele funktionieren auch ohne.
+- Für die Nutzung von Elios brauchst du ein Konto.
 - Gib eine E-Mail an, die dir gehört. Ein Konto pro Person.
 - Halte dein Passwort geheim. Die Zwei-Faktor-Anmeldung wird empfohlen.
 - Anzeigename und Profilbild dürfen niemanden beleidigen und keine Rechte anderer verletzen. Mael kann solche Inhalte entfernen und Konten bei Missbrauch sperren.

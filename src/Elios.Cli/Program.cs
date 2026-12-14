@@ -45,6 +45,18 @@ static class Cli
             Info($"Akzeptieren mit: elios terms accept   ·   Datenschutz: elios terms --datenschutz   ·   {Legal.RepoUrl}");
             return 0;
         }
+        var account = new AccountClient(mgr.Settings);
+        if (cmd is "login" or "anmelden") return await Login(account, ct);
+        if (cmd is "logout" or "abmelden")
+        {
+            await account.SignOutAsync();
+            Ok("abgemeldet.");
+            return 0;
+        }
+        // Ohne Konto keine Nutzung (Ausnahmen: Hilfe, Bedingungen, Einstellungen und die Werkzeuge für Entwickler)
+        if (cmd is not ("config" or "pack" or "hash" or "version" or "--version") && !account.SignedIn)
+            throw new EliosException("Bitte zuerst anmelden: elios login (oder im Elios-Fenster).");
+
         if (cmd is "install" or "update" or "upgrade" or "add" or "holen" && !mgr.Settings.TermsOk)
         {
             if (Console.IsInputRedirected || !Confirm($"Bitte zuerst die Nutzungsbedingungen akzeptieren (lesen: elios terms). Jetzt akzeptieren?"))
@@ -186,6 +198,34 @@ static class Cli
 
     // ------------------------------------------------------------ Befehle
 
+    static async Task<int> Login(AccountClient account, CancellationToken ct)
+    {
+        if (Console.IsInputRedirected) throw new EliosException("Anmelden geht nur in einem Terminal (Passwort wird verdeckt abgefragt).");
+        Console.Write("E-Mail: ");
+        var email = Console.ReadLine()?.Trim() ?? "";
+        Console.Write("Passwort: ");
+        var pw = ReadHidden();
+        if (await account.SignInAsync(email, pw, ct))
+        {
+            Console.Write("Zwei-Faktor-Code: ");
+            await account.VerifySignInCodeAsync(Console.ReadLine() ?? "", ct);
+        }
+        Ok($"angemeldet als {account.Session!.Email}.");
+        return 0;
+    }
+
+    static string ReadHidden()
+    {
+        var sb = new StringBuilder();
+        while (true)
+        {
+            var k = Console.ReadKey(intercept: true);
+            if (k.Key == ConsoleKey.Enter) { Console.WriteLine(); return sb.ToString(); }
+            if (k.Key == ConsoleKey.Backspace) { if (sb.Length > 0) { sb.Length--; Console.Write("\b \b"); } continue; }
+            if (!char.IsControl(k.KeyChar)) { sb.Append(k.KeyChar); Console.Write('*'); }
+        }
+    }
+
     static void List(GameManager mgr)
     {
         var cat = mgr.Catalog;
@@ -279,6 +319,7 @@ static class Cli
           elios launch <spiel>                Spiel starten
           elios uninstall <spiel> [--ja]      Spiel entfernen
                 --extra <id>                  nur ein Extra entfernen
+          elios login / elios logout          anmelden (nötig für alles andere) / abmelden
           elios terms [accept]                Nutzungsbedingungen lesen oder akzeptieren
           elios config                        Einstellungen zeigen
           elios config catalog <url|datei>    Katalog-Quelle setzen

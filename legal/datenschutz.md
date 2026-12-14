@@ -6,9 +6,9 @@ Fassung vom 14. Dezember 2026. Entwurf, vor dem ersten Release rechtlich prüfen
 
 Mael (Name und Kontaktadresse vor dem Release ergänzen). Kontakt vorerst über GitHub: MaelVW.
 
-## Ohne Konto
+## Auf deinem Computer
 
-Ohne Konto speichert Elios nur auf deinem Computer: Einstellungen, die Liste deiner Spiele und eine Kopie des Katalogs (Ordner `%LOCALAPPDATA%\Elios`). Nichts davon wird an Mael gesendet.
+Auf deinem Computer speichert Elios: Einstellungen, die Liste deiner Spiele und eine Kopie des Katalogs (Ordner `%LOCALAPPDATA%\Elios`). Nichts davon wird an Mael gesendet.
 
 ## Was beim Herunterladen passiert
 
@@ -20,7 +20,7 @@ Elios sendet keine Nutzungsstatistiken, keine Absturzberichte und keine Werbe-Ke
 
 ## Mit Konto
 
-Ein Konto ist freiwillig. Spiele holen und spielen geht auch ohne.
+Für Elios ist ein Konto nötig.
 
 Wenn du ein Konto anlegst, wird gespeichert:
 
@@ -41,4 +41,4 @@ Wenn du ein Konto anlegst, wird gespeichert:
 
 ## Deine Rechte
 
-Du kannst Auskunft, Berichtigung und Löschung deiner Daten verlangen. Ohne Konto genügt es, Elios und den Ordner `%LOCALAPPDATA%\Elios` zu löschen. Mit Konto kannst du es in Elios selbst löschen oder dich über «Kontakt» melden.
+Du kannst Auskunft, Berichtigung und Löschung deiner Daten verlangen. Dein Konto kannst du in Elios selbst löschen («Konto» → «Konto löschen») oder dich über «Kontakt» melden. Danach genügt es, Elios und den Ordner `%LOCALAPPDATA%\Elios` zu löschen.
