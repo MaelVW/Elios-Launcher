@@ -32,6 +32,27 @@ static class Cli
         var mgr = new GameManager(Settings.Load());
         var r = new ConsoleReporter();
 
+        if (cmd is "terms" or "bedingungen")
+        {
+            if (opts.Positional.FirstOrDefault() is "accept" or "akzeptieren")
+            {
+                mgr.Settings.TermsAccepted = Legal.Version;
+                mgr.Settings.Save();
+                Ok($"Nutzungsbedingungen (Fassung {Legal.Version}) akzeptiert.");
+                return 0;
+            }
+            Console.WriteLine(opts.Has("datenschutz") ? Legal.Privacy : Legal.Terms);
+            Info($"Akzeptieren mit: elios terms accept   ·   Datenschutz: elios terms --datenschutz   ·   {Legal.RepoUrl}");
+            return 0;
+        }
+        if (cmd is "install" or "update" or "upgrade" or "add" or "holen" && !mgr.Settings.TermsOk)
+        {
+            if (Console.IsInputRedirected || !Confirm($"Bitte zuerst die Nutzungsbedingungen akzeptieren (lesen: elios terms). Jetzt akzeptieren?"))
+                throw new EliosException("Ohne akzeptierte Nutzungsbedingungen installiert Elios nichts. Lesen: elios terms, akzeptieren: elios terms accept");
+            mgr.Settings.TermsAccepted = Legal.Version;
+            mgr.Settings.Save();
+        }
+
         switch (cmd)
         {
             case "list":
@@ -258,6 +279,7 @@ static class Cli
           elios launch <spiel>                Spiel starten
           elios uninstall <spiel> [--ja]      Spiel entfernen
                 --extra <id>                  nur ein Extra entfernen
+          elios terms [accept]                Nutzungsbedingungen lesen oder akzeptieren
           elios config                        Einstellungen zeigen
           elios config catalog <url|datei>    Katalog-Quelle setzen
           elios config installdir <ordner>    Installationsordner setzen

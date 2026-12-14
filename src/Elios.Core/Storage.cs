@@ -12,6 +12,10 @@ public sealed class Settings
     public string CatalogSource { get; set; } = DefaultCatalog;
     /// <summary>Download-Limit in KB/s, 0 = unbegrenzt.</summary>
     public int MaxDownloadKBps { get; set; }
+    /// <summary>Fassung der Nutzungsbedingungen, die akzeptiert wurde (Datum), sonst leer.</summary>
+    public string? TermsAccepted { get; set; }
+
+    [System.Text.Json.Serialization.JsonIgnore] public bool TermsOk => TermsAccepted == Legal.Version;
 
     public static string DataDir { get; } = ResolveDataDir();
     public static string DefaultInstallDir => Path.Combine(DataDir, "Spiele");

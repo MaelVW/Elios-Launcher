@@ -3,4 +3,7 @@
     <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>Elios.Core</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\legal\*.md" LogicalName="legal.%(Filename).md" />
+  </ItemGroup>
 </Project>

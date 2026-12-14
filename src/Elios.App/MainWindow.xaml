@@ -97,12 +97,82 @@
                         </ControlTemplate>
                     </Button.Template>
                 </Button>
-                <TextBlock Text="{Binding StatusLeft}" Style="{StaticResource Tech}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Copyright}" Style="{StaticResource Tech}" FontSize="12" VerticalAlignment="Center"/>
+                    <TextBlock Text="  ·  " Style="{StaticResource Tech}" FontSize="12" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding VersionText}" Style="{StaticResource Tech}" FontSize="12" VerticalAlignment="Center"/>
+                    <Rectangle Width="1" Height="12" Fill="{StaticResource LineStrong}" Margin="18,0" VerticalAlignment="Center"/>
+                    <Button Style="{StaticResource LinkButton}" Content="Nutzungsbedingungen" Command="{Binding ShowDocCommand}" CommandParameter="terms"/>
+                    <Button Style="{StaticResource LinkButton}" Content="Datenschutz" Command="{Binding ShowDocCommand}" CommandParameter="privacy" Margin="18,0,0,0"/>
+                    <Button Style="{StaticResource LinkButton}" Content="Quellcode" Command="{Binding OpenUrlCommand}" CommandParameter="{Binding RepoUrl}" Margin="18,0,0,0"/>
+                    <Button Style="{StaticResource LinkButton}" Content="Kontakt" Command="{Binding OpenUrlCommand}" CommandParameter="{Binding ContactUrl}" Margin="18,0,0,0"/>
+                </StackPanel>
             </DockPanel>
         </Grid>
 
         <!-- ============ Ablauf (Dialog) ============ -->
         <local:ProcessView DataContext="{Binding Process}"
                            Visibility="{Binding IsOpen, Converter={StaticResource Vis}, FallbackValue=Collapsed}"/>
+
+        <!-- ============ Willkommen: Nutzungsbedingungen akzeptieren ============ -->
+        <Grid Background="#F4050505" Visibility="{Binding NeedsTerms, Converter={StaticResource Vis}}">
+            <ContentControl Style="{StaticResource Plate}" Width="620" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Border Background="#121212" BorderBrush="#3C3C3C" BorderThickness="1" CornerRadius="2" Padding="44,36">
+                    <StackPanel>
+                        <Image Source="Assets/engel.png" Width="104" Height="104" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Willkommen bei Elios" FontFamily="{StaticResource Serif}" FontSize="30" Foreground="{StaticResource Paper}" HorizontalAlignment="Center" Margin="0,22,0,10"/>
+                        <TextBlock Style="{StaticResource Prose}" TextAlignment="Center"
+                                   Text="Bevor du Spiele holst, lies bitte die Nutzungsbedingungen und die Hinweise zum Datenschutz. Elios sammelt keine Daten über dich."/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,22">
+                            <Button Style="{StaticResource LinkButton}" FontSize="13" Content="Nutzungsbedingungen lesen" Command="{Binding ShowDocCommand}" CommandParameter="terms"/>
+                            <TextBlock Text="   ·   " Style="{StaticResource Tech}"/>
+                            <Button Style="{StaticResource LinkButton}" FontSize="13" Content="Datenschutz lesen" Command="{Binding ShowDocCommand}" CommandParameter="privacy"/>
+                        </StackPanel>
+                        <CheckBox IsChecked="{Binding TermsChecked}" HorizontalAlignment="Center" AutomationProperties.AutomationId="TermsCheck">
+                            <TextBlock Text="Ich habe die Nutzungsbedingungen gelesen und akzeptiere sie." Foreground="{StaticResource Paper}" FontSize="16"/>
+                        </CheckBox>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,28,0,0">
+                            <Button Style="{StaticResource GhostButton}" Content="BEENDEN" Command="{Binding QuitCommand}" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                            <Button Style="{StaticResource PrimaryButton}" Content="AKZEPTIEREN" Command="{Binding AcceptTermsCommand}" AutomationProperties.AutomationId="AcceptTerms"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </ContentControl>
+        </Grid>
+
+        <!-- ============ Lesefenster für Texte ============ -->
+        <Grid Background="#F2050505" Visibility="{Binding DocVisible, Converter={StaticResource Vis}}">
+            <ContentControl Style="{StaticResource Plate}" Width="780" Margin="0,56" HorizontalAlignment="Center">
+                <Border Background="#121212" BorderBrush="#3C3C3C" BorderThickness="1" CornerRadius="2">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="40,26,30,14">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource GhostSmall}" Content="SCHLIESSEN" Command="{Binding CloseDocCommand}" VerticalAlignment="Center" AutomationProperties.AutomationId="CloseDoc"/>
+                            <TextBlock Text="{Binding DocTitle}" FontFamily="{StaticResource Serif}" FontSize="26" Foreground="{StaticResource Paper}"/>
+                        </DockPanel>
+                        <Rectangle DockPanel.Dock="Top" Height="1" Fill="{StaticResource FadeLine}" Margin="40,0"/>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="40,18,40,30">
+                            <ItemsControl ItemsSource="{Binding DocBlocks}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Text}" FontSize="{Binding Size}" Margin="{Binding Margin}">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource Prose}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Serif}" Value="True">
+                                                            <Setter Property="FontFamily" Value="{StaticResource Serif}"/>
+                                                            <Setter Property="Foreground" Value="{StaticResource Paper}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </ContentControl>
+        </Grid>
     </Grid>
 </Window>

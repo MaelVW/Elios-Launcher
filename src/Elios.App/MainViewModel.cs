@@ -10,6 +10,7 @@ using Elios.Core;
 namespace Elios.App;
 
 public sealed record NewsItem(string Game, string Version, string Date, string Text);
+public sealed record DocBlock(string Text, double Size, bool Serif, Thickness Margin);
 
 public sealed class MainViewModel : ObservableObject
 {
@@ -35,6 +36,12 @@ public sealed class MainViewModel : ObservableObject
     public ICommand SaveSettingsCommand { get; }
     public ICommand BrowseInstallDirCommand { get; }
     public ICommand BrowseCatalogCommand { get; }
+    public ICommand AcceptTermsCommand { get; }
+    public ICommand QuitCommand { get; }
+    public ICommand ShowDocCommand { get; }
+    public ICommand CloseDocCommand { get; }
+    public ICommand OpenUrlCommand { get; }
+    public ObservableCollection<DocBlock> DocBlocks { get; } = [];
 
     public MainViewModel()
     {
@@ -58,6 +65,12 @@ public sealed class MainViewModel : ObservableObject
         SaveSettingsCommand = new RelayCommand(SaveSettings, Free);
         BrowseInstallDirCommand = new RelayCommand(BrowseInstallDir);
         BrowseCatalogCommand = new RelayCommand(BrowseCatalog);
+        AcceptTermsCommand = new RelayCommand(AcceptTerms, () => TermsChecked);
+        QuitCommand = new RelayCommand(() => Application.Current.Shutdown());
+        ShowDocCommand = new RelayCommand(p => ShowDoc((string)p!));
+        CloseDocCommand = new RelayCommand(() => DocVisible = false);
+        OpenUrlCommand = new RelayCommand(p => System.Diagnostics.Process.Start(new ProcessStartInfo((string)p!) { UseShellExecute = true }));
+        needsTerms = !mgr.Settings.TermsOk;
         LoadSettingsFields();
     }
 
@@ -127,6 +140,46 @@ public sealed class MainViewModel : ObservableObject
     public string SettingsMessage { get => settingsMessage; private set => Set(ref settingsMessage, value); }
     public string DataDirText => Settings.DataDir;
     public string VersionText => $"Elios Launcher {AppInfo.Version}";
+
+    // ---------------------------------------------------------------- Nutzungsbedingungen und Texte
+
+    bool needsTerms, termsChecked, docVisible;
+    string docTitle = "";
+    public bool NeedsTerms { get => needsTerms; private set => Set(ref needsTerms, value); }
+    public bool TermsChecked { get => termsChecked; set { if (Set(ref termsChecked, value)) CommandManager.InvalidateRequerySuggested(); } }
+    public bool DocVisible { get => docVisible; private set => Set(ref docVisible, value); }
+    public string DocTitle { get => docTitle; private set => Set(ref docTitle, value); }
+    public string Copyright => Legal.Copyright;
+    public string RepoUrl => Legal.RepoUrl;
+    public string ContactUrl => Legal.ContactUrl;
+
+    void AcceptTerms()
+    {
+        mgr.Settings.TermsAccepted = Legal.Version;
+        mgr.Settings.Save();
+        NeedsTerms = false;
+    }
+
+    /// <summary>Zeigt einen der mitgelieferten Texte (einfaches Markdown: #, ##, -, Absätze).</summary>
+    void ShowDoc(string which)
+    {
+        var text = which == "privacy" ? Legal.Privacy : Legal.Terms;
+        DocTitle = which == "privacy" ? "Datenschutz" : "Nutzungsbedingungen";
+        DocBlocks.Clear();
+        var para = new List<string>();
+        void Flush() { if (para.Count > 0) { DocBlocks.Add(new DocBlock(string.Join(" ", para), 17, false, new Thickness(0, 0, 0, 10))); para.Clear(); } }
+        foreach (var raw in text.Replace("`", "").Split('\n'))
+        {
+            var line = raw.TrimEnd('\r');
+            if (line.StartsWith("# ")) { Flush(); continue; }
+            if (line.StartsWith("## ")) { Flush(); DocBlocks.Add(new DocBlock(line[3..], 16, true, new Thickness(0, 14, 0, 6))); }
+            else if (line.StartsWith("- ")) { Flush(); DocBlocks.Add(new DocBlock("–  " + line[2..], 17, false, new Thickness(16, 0, 0, 4))); }
+            else if (line.Trim().Length == 0) Flush();
+            else para.Add(line.Trim());
+        }
+        Flush();
+        DocVisible = true;
+    }
 
     // ---------------------------------------------------------------- Katalog
 
