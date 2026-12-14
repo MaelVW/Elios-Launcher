@@ -83,10 +83,17 @@ public sealed class MainViewModel : ObservableObject
         Account.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName != nameof(AccountViewModel.SignedIn)) return;
+            if (Account.SignedIn && mgr.Settings.GuestMode) { mgr.Settings.GuestMode = false; mgr.Settings.Save(); }
             Raise(nameof(NeedsLogin));
             if (!Account.SignedIn && Page == "account") Page = "library";
         };
         ShowAccountCommand = new RelayCommand(() => Page = "account");
+        GuestCommand = new RelayCommand(() =>
+        {
+            mgr.Settings.GuestMode = true;
+            mgr.Settings.Save();
+            Raise(nameof(NeedsLogin));
+        });
         LoadSettingsFields();
     }
 
@@ -161,6 +168,8 @@ public sealed class MainViewModel : ObservableObject
     public string SetInstallDir { get => setInstallDir; set => Set(ref setInstallDir, value); }
     public string SetCatalog { get => setCatalog; set => Set(ref setCatalog, value); }
     public string SetLimit { get => setLimit; set => Set(ref setLimit, value); }
+    bool setSharePlaying;
+    public bool SetSharePlaying { get => setSharePlaying; set => Set(ref setSharePlaying, value); }
     public string SettingsMessage { get => settingsMessage; private set => Set(ref settingsMessage, value); }
     public string DataDirText => Settings.DataDir;
     public string VersionText => $"Elios Launcher {AppInfo.Version}";
@@ -171,7 +180,8 @@ public sealed class MainViewModel : ObservableObject
     string docTitle = "";
     public bool NeedsTerms { get => needsTerms; private set => Set(ref needsTerms, value); }
     /// <summary>Ohne Konto keine Nutzung: nach den Nutzungsbedingungen kommt die Anmeldung.</summary>
-    public bool NeedsLogin => !NeedsTerms && !Account.SignedIn;
+    public bool NeedsLogin => !NeedsTerms && !Account.SignedIn && !mgr.Settings.GuestMode;
+    public ICommand GuestCommand { get; }
     public bool TermsChecked { get => termsChecked; set { if (Set(ref termsChecked, value)) CommandManager.InvalidateRequerySuggested(); } }
     public bool DocVisible { get => docVisible; private set => Set(ref docVisible, value); }
     public string DocTitle { get => docTitle; private set => Set(ref docTitle, value); }
@@ -331,7 +341,7 @@ public sealed class MainViewModel : ObservableObject
             var g = Games.FirstOrDefault(x => x.Id == id);
             var p = mgr.Launch(id);
             running[id] = p;
-            _ = accounts.SetPlayingAsync(id);
+            if (mgr.Settings.SharePlayingEffective) _ = accounts.SetPlayingAsync(id);
             p.EnableRaisingEvents = true;
             p.Exited += (_, _) => Application.Current.Dispatcher.BeginInvoke(() =>
             {
@@ -360,6 +370,7 @@ public sealed class MainViewModel : ObservableObject
         SetInstallDir = mgr.Settings.InstallDir;
         SetCatalog = mgr.Settings.CatalogSource;
         SetLimit = mgr.Settings.MaxDownloadKBps.ToString();
+        SetSharePlaying = mgr.Settings.SharePlayingEffective;
         SettingsMessage = "";
     }
 
@@ -377,6 +388,8 @@ public sealed class MainViewModel : ObservableObject
             mgr.Settings.InstallDir = Path.GetFullPath(SetInstallDir.Trim());
             mgr.Settings.CatalogSource = catalog;
             mgr.Settings.MaxDownloadKBps = limit;
+            mgr.Settings.SharePlaying = SetSharePlaying;
+            if (!SetSharePlaying) _ = accounts.SetPlayingAsync(null);
             mgr.Settings.Save();
             LoadSettingsFields();
             SettingsMessage = "Gespeichert.";

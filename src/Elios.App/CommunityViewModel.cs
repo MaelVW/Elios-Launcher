@@ -52,7 +52,7 @@ public sealed class CommunityViewModel : ObservableObject
         News = news;
         bool Idle() => !Busy;
         RefreshCommand = new RelayCommand(() => _ = LoadAsync(), Idle);
-        NewThreadCommand = new RelayCommand(() => { ShowNewThread = true; NewGame = Filter?.Id != null ? GameChoices.FirstOrDefault(c => c.Id == Filter.Id) : GameChoices.FirstOrDefault(); });
+        NewThreadCommand = new RelayCommand(() => { ShowNewThread = true; NewGame = Filter?.Id != null ? GameChoices.FirstOrDefault(c => c.Id == Filter.Id) : GameChoices.FirstOrDefault(); }, () => client.SignedIn);
         CancelNewThreadCommand = new RelayCommand(() => ShowNewThread = false);
         CreateThreadCommand = new RelayCommand(() => Run(async () =>
         {
@@ -71,7 +71,7 @@ public sealed class CommunityViewModel : ObservableObject
         DeleteThreadCommand = new RelayCommand(() => Run(async () => { await client.DeleteThreadAsync(SelectedThread!.T.Id); SelectedThread = null; await LoadThreadsAsync(); }),
             () => Idle() && SelectedThread?.T.Mine == true);
         DeletePostCommand = new RelayCommand(p => Run(async () => { await client.DeletePostAsync(((PostRow)p!).P.Id); await LoadPostsAsync(); }), _ => Idle());
-        PickImageCommand = new RelayCommand(PickImage);
+        PickImageCommand = new RelayCommand(PickImage, () => client.SignedIn);
         ShareWorkCommand = new RelayCommand(() => Run(ShareWorkAsync), () => Idle() && ShareFile.Length > 0 && ShareTitle.Trim().Length > 0 && ShareGame?.Id != null);
         DeleteWorkCommand = new RelayCommand(p => Run(async () => { await client.DeleteWorkAsync(((WorkRow)p!).W); await LoadWorksAsync(); }), _ => Idle());
         OpenWorkCommand = new RelayCommand(p => Process.Start(new ProcessStartInfo(((WorkRow)p!).W.ImageUrl) { UseShellExecute = true }));
@@ -80,7 +80,7 @@ public sealed class CommunityViewModel : ObservableObject
             SearchResults.Clear();
             foreach (var x in await client.FindPlayersAsync(SearchText)) SearchResults.Add(x);
             if (SearchResults.Count == 0) Info("Niemand gefunden. Mindestens zwei Buchstaben des Anzeigenamens eingeben.");
-        }), Idle);
+        }), () => Idle() && client.SignedIn);
         RequestCommand = new RelayCommand(p => Run(async () => { await client.RequestFriendAsync(((PlayerItem)p!).Id); SearchResults.Remove((PlayerItem)p!); await LoadFriendsAsync(); }, "Anfrage gesendet."), _ => Idle());
         AcceptCommand = new RelayCommand(p => Run(async () => { await client.AcceptFriendAsync(((FriendRow)p!).F.Id); await LoadFriendsAsync(); }), _ => Idle());
         RemoveFriendCommand = new RelayCommand(p => Run(async () => { await client.RemoveFriendAsync(((FriendRow)p!).F.Id); await LoadFriendsAsync(); }), _ => Idle());
@@ -148,13 +148,19 @@ public sealed class CommunityViewModel : ObservableObject
 
     // ---------------------------------------------------------------- Laden
 
-    public Task LoadAsync() => Wrap(Tab switch
+    public bool NeedsAccount => !client.SignedIn;
+
+    public Task LoadAsync()
+    {
+        Raise(nameof(NeedsAccount));
+        return Wrap(Tab switch
     {
         "talk" => LoadThreadsAsync,
         "works" => LoadWorksAsync,
         "friends" => LoadFriendsAsync,
         _ => () => Task.CompletedTask,
     });
+    }
 
     async Task LoadThreadsAsync()
     {

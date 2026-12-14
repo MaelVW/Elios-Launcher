@@ -20,7 +20,7 @@ Elios sendet keine Nutzungsstatistiken, keine Absturzberichte und keine Werbe-Ke
 
 ## Mit Konto
 
-Für Elios ist ein Konto nötig.
+Ein Konto ist freiwillig. Als **Gast** nutzt du alle kostenlosen Spiele, ohne dass Elios Daten über dich an einen Server sendet (nur der Katalog und die Spiele werden geladen, siehe oben). Für Gemeinschaft und Profil brauchst du ein Konto.
 
 Wenn du ein Konto anlegst, wird gespeichert:
 
@@ -31,7 +31,7 @@ Wenn du ein Konto anlegst, wird gespeichert:
 - deine Anmeldungen pro Gerät: Zeitpunkt, Name des Computers und IP-Adresse, damit du unter «Geräte» siehst, wo du angemeldet bist,
 - wann das Konto erstellt wurde und wann du dich zuletzt angemeldet hast.
 
-**In der Gemeinschaft:** Dein Anzeigename und dein Profilbild sind für alle angemeldeten Spieler sichtbar, ebenso deine Themen, Antworten und geteilten Werke (die Bilder der Werke sind über ihre Adresse öffentlich abrufbar). Deine Gefährten sehen zusätzlich, welches Spiel du gerade spielst und seit wann. Freundschaftsanfragen sehen nur die beiden Beteiligten. Für den Beta-Test (noch nicht offen) wird gespeichert, für welche Spiele du dich anmeldest.
+**In der Gemeinschaft:** Dein Anzeigename und dein Profilbild sind für alle angemeldeten Spieler sichtbar, ebenso deine Themen, Antworten und geteilten Werke (die Bilder der Werke sind über ihre Adresse öffentlich abrufbar). Deine Gefährten sehen zusätzlich, welches Spiel du gerade spielst und seit wann, aber nur wenn du das im Setup oder in den Einstellungen («Privatsphäre») einschaltest; ab Werk ist es aus. Freundschaftsanfragen sehen nur die beiden Beteiligten. Für den Beta-Test (noch nicht offen) wird gespeichert, für welche Spiele du dich anmeldest.
 
 **Wo:** bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt (EU). Supabase verarbeitet die Daten nur in Maels Auftrag. Bestätigungs-Mails verschickt vorerst ebenfalls Supabase. Später sollen die Konten auf einen eigenen Server umziehen; das wird hier vorher angekündigt.
 

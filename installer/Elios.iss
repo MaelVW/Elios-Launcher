@@ -33,6 +33,8 @@ WizardStyle=modern
 DisableWelcomePage=no
 WizardImageFile=..\dist\setup-bilder\gross.bmp
 WizardSmallImageFile=..\dist\setup-bilder\klein.bmp
+; Datenschutz während der Installation zeigen (verlangt SignPath für Programme mit Konto-Server)
+InfoBeforeFile=..\dist\setup-bilder\datenschutz.txt
 Compression=lzma2/max
 SolidCompression=yes
 ChangesEnvironment=yes
@@ -47,7 +49,8 @@ de.WelcomeLabel2=Elios wird jetzt auf deinem Computer eingerichtet.%n%nDanach ho
 
 [Tasks]
 Name: "desktopicon"; Description: "Verknüpfung auf dem Desktop anlegen"; GroupDescription: "Zusätzlich:"
-Name: "path"; Description: "Kommandozeile «elios» in jedem Terminal verfügbar machen"; GroupDescription: "Zusätzlich:"
+Name: "path"; Description: "Kommandozeile «elios» in jedem Terminal verfügbar machen (ändert den PATH deines Benutzers)"; GroupDescription: "Zusätzlich:"
+Name: "shareplaying"; Description: "Meinen Gefährten zeigen, welches Spiel ich gerade spiele (später in den Einstellungen änderbar)"; GroupDescription: "Privatsphäre:"; Flags: unchecked
 
 [Files]
 Source: "..\dist\Elios\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -57,6 +60,8 @@ Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"; WorkingDir: "{ap
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Registry]
+Root: HKCU; Subkey: "Software\Elios"; ValueType: dword; ValueName: "SharePlaying"; ValueData: 1; Tasks: shareplaying; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Elios"; ValueType: dword; ValueName: "SharePlaying"; ValueData: 0; Tasks: not shareplaying; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "Path"; ValueData: "{olddata};{app}"; Tasks: path; Check: NeedsAddPath(ExpandConstant('{app}'))
 
 [Run]

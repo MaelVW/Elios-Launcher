@@ -18,7 +18,7 @@ Ein Spiele-Launcher für Maels eigene Spiele. Spieler installieren **einmal Elio
 - **Abläufe statt Knopfdruck:** Installieren, Aktualisieren, Deinstallieren und Zusätze laufen als Dialog mit Stufen (I Vorbereiten, II Herunterladen, III Prüfen, IV Entpacken, V Vollendet). Vorher sieht man, was mitkommt, wie gross es ist und wie viel Platz frei ist; währenddessen Tempo und Restzeit; ein Ablauf kann im Hintergrund weiterlaufen.
 - **Desktop-Verknüpfung pro Spiel:** Beim Installieren fragt Elios, ob eine Verknüpfung angelegt werden soll (Häkchen im Dialog, in der Kommandozeile eine Rückfrage). Beim Deinstallieren verschwindet sie wieder.
 - **Beta-Test:** Jedes Spiel hat in der Bibliothek einen Bereich, um sich für Testversionen anzumelden. Noch ohne Funktion (Knopf «Anmelden» gesperrt, «bald»).
-- **Konto (Pflicht):** Ohne Anmeldung lässt sich Elios nicht nutzen; nach den Nutzungsbedingungen kommt die Anmeldung. Bereits angemeldete Geräte funktionieren auch offline. Konto-Seite über den Knopf oben rechts: Anzeigename, Profilbild, Zwei-Faktor mit Authenticator-App (freiwillig, mit QR-Code), Liste der Geräte mit einzeln abmelden, Konto löschen. Läuft über Supabase (Server in Frankfurt); die Datenbank-Einrichtung steht in [server/supabase.sql](server/supabase.sql). Supabase ist Open Source und kann später auf einem eigenen Server laufen: dann ändert sich nur die Adresse.
+- **Konto (freiwillig) oder Gast:** Nach den Nutzungsbedingungen wählt man Anmelden, Registrieren oder «Als Gast fortfahren». Als Gast gehen alle kostenlosen Spiele und Modding, ohne Daten an den Konto-Server (Kommandozeile: `elios gast`). Gemeinschaft und Profil brauchen ein Konto. Angemeldete Geräte funktionieren auch offline. Konto-Seite über den Knopf oben rechts: Anzeigename, Profilbild, Zwei-Faktor mit Authenticator-App (freiwillig, mit QR-Code), Liste der Geräte mit einzeln abmelden, Konto löschen. Läuft über Supabase (Server in Frankfurt); die Datenbank-Einrichtung steht in [server/supabase.sql](server/supabase.sql). Supabase ist Open Source und kann später auf einem eigenen Server laufen: dann ändert sich nur die Adresse.
 - **Nutzungsbedingungen:** Beim ersten Start (und bei jeder neuen Fassung) muss man sie akzeptieren; in der Kommandozeile `elios terms` und `elios terms accept`. Texte als Entwurf in [legal/](legal/), vor dem Release prüfen lassen. Unten im Fenster: Copyright, Version, Links zu Nutzungsbedingungen, Datenschutz, Quellcode und Kontakt.
 - **Gemeinschaft:** Diskussionen (Themen pro Spiel mit Antworten), Werke der Spieler (Bilder teilen), Gefährten (Freunde suchen, Anfragen annehmen, sehen wer gerade was spielt) und Neuigkeiten aus dem Katalog. Läuft über Supabase, Einrichtung in [server/gemeinschaft.sql](server/gemeinschaft.sql). Beta-Anmeldung ist in der Datenbank vorbereitet, im Fenster noch gesperrt.
 - **Modding:** eigener Reiter. Mods als zip installieren, ein- und ausschalten, entfernen, neue Mods mit Vorlage anlegen. Spiele brauchen dafür `modding` im Katalog, siehe [docs/modding.md](docs/modding.md).
@@ -191,11 +191,18 @@ Geprüft (14.12.2026): Installieren, Extra nachladen, Starten, Update mit Übern
 
 Bilder fürs README: `.\tools\screenshot.ps1 docs\bilder\name.png` (nimmt das Elios-Fenster auf, auch wenn es verdeckt ist).
 
-## Code-Signierung (die eine Warnung für Elios selbst)
+## Code signing policy
 
-Solange `EliosLauncher.exe` und `elios.exe` nicht signiert sind, zeigt Windows beim ersten Start des heruntergeladenen Elios «Der Computer wurde durch Windows geschützt» (weiter über «Weitere Informationen» → «Trotzdem ausführen»).
+Elios soll kostenlos über die SignPath Foundation signiert werden (Antrag in Vorbereitung, Stand: [docs/signierung.md](docs/signierung.md)). Bis dahin sind die Dateien unsigniert, und Windows zeigt beim ersten Start des Setups eine SmartScreen-Warnung («Weitere Informationen» → «Trotzdem ausführen»).
 
-**Entscheid:** Elios ist Open Source (MIT) und soll kostenlos über die **SignPath Foundation** signiert werden. Stand und Antragstext: [docs/signierung.md](docs/signierung.md).
+Sobald die Signierung aktiv ist, gilt:
+
+- Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+- Committers and reviewers: [MaelVW](https://github.com/MaelVW)
+- Approvers: [MaelVW](https://github.com/MaelVW)
+- Signiert werden nur Dateien, die GitHub Actions aus diesem Repo baut (`EliosLauncher.exe`, `elios.exe`, die eigenen DLLs und das Setup). Jedes Release gibt Mael einzeln frei.
+
+**Privacy policy:** [legal/datenschutz.md](legal/datenschutz.md). Elios überträgt Daten nur an den Katalog und die Download-Adressen der Spiele sowie, nur mit Konto, für Konto und Gemeinschaft an Supabase (Server in Frankfurt). Als Gast geht nichts an den Konto-Server. Der Datenschutz wird während der Installation angezeigt; «spielt gerade» ist ab Werk aus und lässt sich im Setup und in den Einstellungen einschalten.
 
 ## Noch offen
 

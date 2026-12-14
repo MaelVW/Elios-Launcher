@@ -53,4 +53,4 @@ jobs:
         run: |
           $zip = (Get-Item dist/Elios-*-win-x64.zip).FullName
           $setup = (Get-Item dist/EliosSetup-*.exe).FullName
-          gh release create "${{ github.ref_name }}" $setup $zip --title "Elios Launcher ${{ github.ref_name }}" --notes "Noch unsigniert, Windows zeigt beim ersten Start eine SmartScreen-Warnung."
+          gh release create "${{ github.ref_name }}" $setup $zip --title "Elios Launcher ${{ github.ref_name }}" --notes-file docs/release-notes.md

@@ -40,6 +40,16 @@
                 </StackPanel>
             </Border>
 
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <ContentControl Style="{StaticResource Section}" Content="PRIVATSPHÄRE"/>
+                    <CheckBox IsChecked="{Binding SetSharePlaying}" AutomationProperties.AutomationId="SharePlaying">
+                        <TextBlock Text="Meinen Gefährten zeigen, welches Spiel ich gerade spiele" Foreground="{StaticResource Paper}" FontSize="16"/>
+                    </CheckBox>
+                    <TextBlock Style="{StaticResource Meta}" Margin="32,6,0,0" Text="Aus: Elios meldet beim Spielen nichts an den Server. Name, Profilbild und deine Beiträge sind davon nicht betroffen."/>
+                </StackPanel>
+            </Border>
+
             <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                 <Button Style="{StaticResource PrimaryButton}" Content="SPEICHERN" Command="{Binding SaveSettingsCommand}" MinWidth="180"/>
                 <Button Style="{StaticResource GhostButton}" Content="KATALOG NEU LADEN" Command="{Binding ReloadCommand}" Margin="14,0,0,0" VerticalAlignment="Center"/>

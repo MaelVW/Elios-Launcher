@@ -30,6 +30,11 @@ New-Bild 328 628 240 120 (Join-Path $bilder 'gross.bmp') -Titel
 New-Bild 110 110 96 7 (Join-Path $bilder 'klein.bmp')
 $engel.Dispose()
 
+# Datenschutz als Text für die Seite im Setup (aus legal\datenschutz.md, ohne Markdown-Zeichen)
+$text = (Get-Content (Join-Path $root 'legal\datenschutz.md') -Raw -Encoding utf8) -replace '(?m)^#+\s*', '' -replace '\*\*', '' -replace '`', ''
+$text += "`r`nNutzungsbedingungen und Datenschutz kannst du in Elios jederzeit unten im Fenster nachlesen.`r`n"
+[IO.File]::WriteAllText((Join-Path $bilder 'datenschutz.txt'), $text, [Text.Encoding]::UTF8)
+
 $iscc = @((Get-Command iscc -ErrorAction SilentlyContinue).Source, "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
           "$env:ProgramFiles\Inno Setup 6\ISCC.exe", "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe") | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 if (-not $iscc) { throw 'Inno Setup 6 (ISCC.exe) nicht gefunden.' }

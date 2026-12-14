@@ -14,6 +14,21 @@ public sealed class Settings
     public int MaxDownloadKBps { get; set; }
     /// <summary>Fassung der Nutzungsbedingungen, die akzeptiert wurde (Datum), sonst leer.</summary>
     public string? TermsAccepted { get; set; }
+    /// <summary>Elios ohne Konto nutzen: alle kostenlosen Spiele, keine Daten an den Konto-Server.</summary>
+    public bool GuestMode { get; set; }
+
+    /// <summary>Gefährten zeigen, welches Spiel läuft. null = Vorgabe aus dem Setup (Registry), sonst aus.</summary>
+    public bool? SharePlaying { get; set; }
+
+    [JsonIgnore] public bool SharePlayingEffective => SharePlaying ?? SetupDefault("SharePlaying");
+
+    static bool SetupDefault(string name)
+    {
+        if (!OperatingSystem.IsWindows()) return false;
+        using var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Elios");
+        return k?.GetValue(name) is int v && v == 1;
+    }
+
     /// <summary>Konto-Server (Supabase-Adresse oder später der eigene Server); leer = Standard.</summary>
     public string? AccountServer { get; set; }
     /// <summary>Öffentlicher Schlüssel des Konto-Servers; leer = Standard.</summary>

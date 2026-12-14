@@ -53,9 +53,16 @@ static class Cli
             Ok("abgemeldet.");
             return 0;
         }
-        // Ohne Konto keine Nutzung (Ausnahmen: Hilfe, Bedingungen, Einstellungen und die Werkzeuge für Entwickler)
-        if (cmd is not ("config" or "pack" or "hash" or "version" or "--version") && !account.SignedIn)
-            throw new EliosException("Bitte zuerst anmelden: elios login (oder im Elios-Fenster).");
+        if (cmd is "gast" or "guest")
+        {
+            mgr.Settings.GuestMode = true;
+            mgr.Settings.Save();
+            Ok("Elios läuft als Gast: alle kostenlosen Spiele, ohne Konto. Anmelden geht jederzeit mit: elios login");
+            return 0;
+        }
+        // Angemeldet oder als Gast (Ausnahmen: Hilfe, Bedingungen, Einstellungen und die Werkzeuge für Entwickler)
+        if (cmd is not ("config" or "pack" or "hash" or "version" or "--version") && !account.SignedIn && !mgr.Settings.GuestMode)
+            throw new EliosException("Bitte anmelden (elios login) oder als Gast weiter (elios gast).");
 
         if (cmd is "install" or "update" or "upgrade" or "add" or "holen" && !mgr.Settings.TermsOk)
         {
@@ -319,7 +326,8 @@ static class Cli
           elios launch <spiel>                Spiel starten
           elios uninstall <spiel> [--ja]      Spiel entfernen
                 --extra <id>                  nur ein Extra entfernen
-          elios login / elios logout          anmelden (nötig für alles andere) / abmelden
+          elios login / elios logout          anmelden / abmelden
+          elios gast                          ohne Konto weiter (alle kostenlosen Spiele)
           elios terms [accept]                Nutzungsbedingungen lesen oder akzeptieren
           elios config                        Einstellungen zeigen
           elios config catalog <url|datei>    Katalog-Quelle setzen

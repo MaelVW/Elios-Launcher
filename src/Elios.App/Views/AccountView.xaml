@@ -6,7 +6,7 @@
         <StackPanel Margin="46,30,46,40" MaxWidth="760">
             <TextBlock Text="KONTO" Style="{StaticResource H1}"/>
             <TextBlock Style="{StaticResource Meta}" FontSize="16" Margin="0,4,0,24"
-                       Text="Für Elios brauchst du ein Konto. Damit bist du auf jedem Gerät derselbe, mit deiner Sammlung und deinem Profil."/>
+                       Text="Ein Konto ist freiwillig und kostenlos. Damit bist du auf jedem Gerät derselbe und kannst in der Gemeinschaft mitmachen. Spielen geht auch als Gast."/>
 
             <TextBlock Style="{StaticResource Prose}" Text="Konten sind in dieser Elios-Version noch nicht eingerichtet."
                        Visibility="{Binding Configured, Converter={StaticResource NotVis}}"/>
