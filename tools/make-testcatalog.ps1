@@ -7,23 +7,23 @@ $ErrorActionPreference = 'Stop'
 $root  = Split-Path $PSScriptRoot -Parent
 $out   = Join-Path $root 'testdata\out'
 $kat   = Join-Path $root 'testdata\katalog'
-$nexus = Join-Path $root 'src\Nexus.Cli\bin\Debug\net11.0\nexus.exe'
+$nexus = Join-Path $root 'src\Elios.Cli\bin\Debug\net11.0\elios.exe'
 $lis   = 'C:\Users\mael\ki\Lost-in-Space\Build\LostInSpace'
 
-dotnet build (Join-Path $root 'src\Nexus.Cli') -c Debug --nologo -v q | Out-Null
+dotnet build (Join-Path $root 'src\Elios.Cli') -c Debug --nologo -v q | Out-Null
 Remove-Item $out, $kat -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force "$kat\pakete", "$kat\bilder" | Out-Null
 
-function Invoke-Nexus([string[]]$a) {
+function Invoke-Elios([string[]]$a) {
     $text = (& $nexus @a) -join "`n"
-    if ($LASTEXITCODE -ne 0) { throw "nexus $($a -join ' ') fehlgeschlagen" }
+    if ($LASTEXITCODE -ne 0) { throw "elios $($a -join ' ') fehlgeschlagen" }
     $text.Substring($text.IndexOf('{')) | ConvertFrom-Json
 }
 function Pack($folder, $name, $ohne = $null, $in = $null) {
     $a = @('pack', $folder, "$kat\pakete\$name")
     if ($ohne) { $a += @('--ohne', $ohne) }
     if ($in)   { $a += @('--in', $in) }
-    $p = Invoke-Nexus $a
+    $p = Invoke-Elios $a
     $p.url = "pakete/$name"
     $p
 }
@@ -45,12 +45,12 @@ $bonus = Pack "$out\bonus" 'dummy-bonus-1.zip'
 # 48 MB Zufallsdaten: gross genug, um den Fortschritt (mit Download-Limit) zu sehen
 $bytes = New-Object byte[] (48MB); (New-Object Random 42).NextBytes($bytes)
 [IO.File]::WriteAllBytes("$kat\pakete\hd-daten.bin", $bytes)
-$hd = Invoke-Nexus @('hash', "$kat\pakete\hd-daten.bin", '--ziel', 'daten/hd-daten.bin')
+$hd = Invoke-Elios @('hash', "$kat\pakete\hd-daten.bin", '--ziel', 'daten/hd-daten.bin')
 $hd.url = 'pakete/hd-daten.bin'
 
 function Dummy($pkg, $version, $notes) {
     [ordered]@{
-        id = 'dummy-spiel'; title = 'Dummy-Spiel'; developer = 'Nexus Test'
+        id = 'dummy-spiel'; title = 'Dummy-Spiel'; developer = 'Elios Test'
         description = "Ein winziges Testspiel für den Launcher. Es schreibt beim Start die Datei letzter-start.txt in seinen Ordner und beendet sich nach vier Sekunden.`n`nDamit lassen sich Installieren, Starten, Updates (eigene Dateien bleiben erhalten) und Deinstallieren prüfen."
         tags = @('Test', 'Konsole'); version = $version; released = '2026-12-14'
         exe = 'DummyGame.exe'; notes = $notes; package = $pkg
@@ -68,8 +68,8 @@ if ($MitLostInSpace) {
     Copy-Item 'C:\Users\mael\ki\Lost-in-Space\docs\bilder\m2-hangar.png' "$kat\bilder\lost-in-space-icon.png"
     $main   = Pack $lis 'lost-in-space-0.4.0.zip' 'engines,models'
     $engine = Pack "$lis\engines\llama.cpp" 'lost-in-space-ki-engine-b11960.zip' $null 'engines/llama.cpp'
-    $small  = Invoke-Nexus @('hash', "$lis\models\qwen3-0.6b-q8_0.gguf", '--ziel', 'models/qwen3-0.6b-q8_0.gguf')
-    $large  = Invoke-Nexus @('hash', "$lis\models\qwen3-1.7b-q8_0.gguf", '--ziel', 'models/qwen3-1.7b-q8_0.gguf')
+    $small  = Invoke-Elios @('hash', "$lis\models\qwen3-0.6b-q8_0.gguf", '--ziel', 'models/qwen3-0.6b-q8_0.gguf')
+    $large  = Invoke-Elios @('hash', "$lis\models\qwen3-1.7b-q8_0.gguf", '--ziel', 'models/qwen3-1.7b-q8_0.gguf')
     # Modelle nicht kopieren: der Testkatalog zeigt direkt auf die Dateien im Build (absoluter Pfad)
     $small.url = "$lis\models\qwen3-0.6b-q8_0.gguf"
     $large.url = "$lis\models\qwen3-1.7b-q8_0.gguf"
@@ -92,7 +92,7 @@ if ($MitLostInSpace) {
 foreach ($f in @(@{ n = 'katalog.json'; g = (Dummy $p1 '1.0.0' 'Erste Version.') },
                  @{ n = 'katalog-v2.json'; g = (Dummy $p2 '1.1.0' 'Neue Datei neu-in-1.1.txt. Eigene Dateien im Spielordner bleiben beim Update erhalten.') })) {
     $games = @($f.g); if ($lisEntry) { $games += $lisEntry }
-    $cat = [ordered]@{ format = 1; name = 'Nexus Testkatalog'; games = $games }
+    $cat = [ordered]@{ format = 1; name = 'Elios Testkatalog'; games = $games }
     $cat | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $kat $f.n) -Encoding utf8
 }
 Write-Host "Testkatalog fertig: $kat\katalog.json (und katalog-v2.json)"

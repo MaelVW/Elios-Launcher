@@ -1,0 +1,67 @@
+<UserControl x:Class="Elios.App.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="40,28,40,40" Width="820" HorizontalAlignment="Left">
+            <TextBlock Text="EINSTELLUNGEN" Style="{StaticResource H1}"/>
+            <TextBlock Style="{StaticResource Meta}" FontSize="15" Margin="0,4,0,24">
+                <Run Text="Gespeichert in"/> <Run Text="{Binding DataDirText, Mode=OneWay}"/>
+            </TextBlock>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <ContentControl Style="{StaticResource Section}" Content="INSTALLATIONSORDNER"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="DURCHSUCHEN" Command="{Binding BrowseInstallDirCommand}" Margin="10,0,0,0"/>
+                        <TextBox Text="{Binding SetInstallDir, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Meta}" Margin="4,8,0,0" Text="Neue Spiele landen hier, jedes in einem eigenen Ordner. Keine Adminrechte nötig. Installierte Spiele bleiben, wo sie sind."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <ContentControl Style="{StaticResource Section}" Content="KATALOG"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="DATEI …" Command="{Binding BrowseCatalogCommand}" Margin="10,0,0,0"/>
+                        <TextBox Text="{Binding SetCatalog, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Meta}" Margin="4,8,0,0" Text="Die Liste aller Spiele (katalog.json): eine https://-Adresse oder eine lokale Datei zum Testen."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <ContentControl Style="{StaticResource Section}" Content="DOWNLOAD-LIMIT"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox Text="{Binding SetLimit, UpdateSourceTrigger=PropertyChanged}" Width="140"/>
+                        <TextBlock Text="KB/s   (0 = unbegrenzt)" Style="{StaticResource Meta}" FontSize="15" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button Style="{StaticResource PrimaryButton}" Content="SPEICHERN" Command="{Binding SaveSettingsCommand}" MinWidth="180"/>
+                <Button Style="{StaticResource GhostButton}" Content="KATALOG NEU LADEN" Command="{Binding ReloadCommand}" Margin="14,0,0,0" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding SettingsMessage}" Style="{StaticResource Meta}" Foreground="{StaticResource Paper}" FontSize="15" VerticalAlignment="Center" Margin="18,0,0,0" MaxWidth="300"/>
+            </StackPanel>
+
+            <Border Style="{StaticResource Card}" Margin="0,28,0,16">
+                <StackPanel>
+                    <ContentControl Style="{StaticResource Section}" Content="SCHUTZ"/>
+                    <TextBlock Style="{StaticResource Prose}" FontSize="16"
+                               Text="Elios lädt Spiele nur über HTTPS, prüft jede Datei mit ihrer SHA-256-Prüfsumme aus dem Katalog und richtet sie ohne Adminrechte ein. Ein Update ersetzt die alte Version erst, wenn die neue vollständig geladen und geprüft ist. Windows-Schutzfunktionen bleiben unangetastet."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <ContentControl Style="{StaticResource Section}" Content="ÜBER"/>
+                    <TextBlock Style="{StaticResource Prose}" FontSize="16">
+                        <Run Text="{Binding VersionText, Mode=OneWay}"/><Run Text="  ·  Kommandozeile: elios help"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

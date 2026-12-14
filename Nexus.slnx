@@ -1,7 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/Nexus.Core/Nexus.Core.csproj" />
-    <Project Path="src/Nexus.Cli/Nexus.Cli.csproj" />
-    <Project Path="src/Nexus.App/Nexus.App.csproj" />
-  </Folder>
-</Solution>

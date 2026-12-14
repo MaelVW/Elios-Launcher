@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Elios.Core/Elios.Core.csproj" />
+    <Project Path="src/Elios.Cli/Elios.Cli.csproj" />
+    <Project Path="src/Elios.App/Elios.App.csproj" />
+  </Folder>
+</Solution>

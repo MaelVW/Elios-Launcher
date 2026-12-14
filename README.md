@@ -1,28 +1,42 @@
-# Nexus
+# Elios Launcher
 
-Ein Spiele-Launcher für Maels eigene Spiele. Spieler installieren **einmal Nexus**, danach lädt, prüft, installiert, aktualisiert und startet Nexus die Spiele selbst: im Fenster oder über die Kommandozeile `nexus`. Erstes Spiel: **Lost in Space**.
+<img src="docs/bilder/icon.png" width="120" align="right" alt="Elios-Icon: Seraph mit sechs Flügeln, Augenringen und einem Auge in der Mitte">
 
-![Bibliothek](docs/bilder/installiert.png)
+Ein Spiele-Launcher für Maels eigene Spiele. Spieler installieren **einmal Elios**, danach holt, prüft, installiert, aktualisiert und startet Elios die Spiele selbst: im Fenster oder über die Kommandozeile `elios`. Erstes Spiel: **Lost in Space**.
 
-| Download mit Tempo und Restzeit | Einstellungen |
+![Bibliothek](docs/bilder/bibliothek.png)
+
+| Shop | Ablauf einer Installation |
 |---|---|
-| ![Download](docs/bilder/download.png) | ![Einstellungen](docs/bilder/einstellungen.png) |
+| ![Shop](docs/bilder/shop.png) | ![Installation läuft](docs/bilder/ablauf-laeuft.png) |
+| ![Gemeinschaft](docs/bilder/gemeinschaft.png) | ![Vorbereiten](docs/bilder/ablauf-vorbereiten.png) |
+
+## Was Elios kann
+
+- **Shop:** alle Spiele aus dem Katalog, ein Spiel im Fokus. «Holen» legt ein Spiel in die eigene Sammlung (kostenlos) und fragt gleich, ob es installiert werden soll.
+- **Bibliothek:** nur die geholten Spiele. Grosses Bild, Spielen, Aktualisieren, Ordner, Deinstallieren, Zusätze (z.B. Sprachmodelle) einzeln laden oder entfernen.
+- **Abläufe statt Knopfdruck:** Installieren, Aktualisieren, Deinstallieren und Zusätze laufen als Dialog mit Stufen (I Vorbereiten, II Herunterladen, III Prüfen, IV Entpacken, V Vollendet). Vorher sieht man, was mitkommt, wie gross es ist und wie viel Platz frei ist; währenddessen Tempo und Restzeit; ein Ablauf kann im Hintergrund weiterlaufen.
+- **Desktop-Verknüpfung pro Spiel:** Beim Installieren fragt Elios, ob eine Verknüpfung angelegt werden soll (Häkchen im Dialog, in der Kommandozeile eine Rückfrage). Beim Deinstallieren verschwindet sie wieder.
+- **Gemeinschaft:** Diskussionen, Werke der Spieler und Gefährten sind vorbereitet, aber noch «versiegelt» (nichts ist online). Neuigkeiten kommen aus dem Katalog.
+- **Gestaltung:** Schwarz-Weiss wie ein Kupferstich, passend zum Icon: Antiqua für Titel, Garamond für Text, Schreibmaschinenschrift für technische Angaben, Spielbilder in Graustufen, Eckmarken wie auf einer Druckplatte, fast eckige Knöpfe. Nur Zerstörerisches ist gedämpft rot.
+
+Das Icon (ein «biblisch akkurater» Seraph: sechs Flügel, zwei Ringe voller Augen, ein Auge in der Mitte) zeichnet `tools\make-icon.ps1`; es lässt sich dort anpassen.
 
 ## Warum keine SmartScreen-Warnung pro Spiel?
 
 Windows SmartScreen prüft Programme, die eine **Herkunftsmarke** tragen (Mark of the Web, ein unsichtbarer Zusatz `Zone.Identifier`). Diese Marke setzen Browser, Mailprogramme und Chat-Apps auf Dateien, die sie herunterladen. Darum warnt Windows bei jedem `setup.exe` aus dem Browser.
 
-Nexus macht es wie Steam, auf dem normalen Weg:
+Elios macht es wie Steam, auf dem normalen Weg:
 
-1. Der Spieler lädt und installiert **nur Nexus**. Dabei kommt (noch) **eine** SmartScreen-Warnung, siehe [Code-Signierung](#code-signierung-die-eine-warnung-für-nexus-selbst).
-2. Nexus lädt die Spielpakete (zip) selbst über **HTTPS**, prüft jede Datei mit **SHA-256** aus dem Katalog und entpackt sie in einen Ordner des Benutzers. **Keine Adminrechte, kein Installer pro Spiel.**
-3. Dateien, die Nexus selbst schreibt, bekommen keine Herkunftsmarke. Also fragt SmartScreen beim Spielstart nicht nach (geprüft: `Lost-in-Space.exe` hat nach der Installation nur den normalen Datenstrom).
+1. Der Spieler lädt und installiert **nur Elios**. Dabei kommt (noch) **eine** SmartScreen-Warnung, siehe [Code-Signierung](#code-signierung-die-eine-warnung-für-elios-selbst).
+2. Elios lädt die Spielpakete (zip) selbst über **HTTPS**, prüft jede Datei mit **SHA-256** aus dem Katalog und entpackt sie in einen Ordner des Benutzers. **Keine Adminrechte, kein Installer pro Spiel.**
+3. Dateien, die Elios selbst schreibt, bekommen keine Herkunftsmarke. Also fragt SmartScreen beim Spielstart nicht nach (geprüft: `Lost-in-Space.exe` hat nach der Installation nur den normalen Datenstrom).
 
-Was Nexus **nicht** macht: SmartScreen abschalten, Herkunftsmarken von Dateien entfernen, die der Spieler anderswo geladen hat, oder sonstige Tricks.
+Was Elios **nicht** macht: SmartScreen abschalten, Herkunftsmarken von Dateien entfernen, die der Spieler anderswo geladen hat, oder sonstige Tricks.
 
 **Ehrlich zu wissen:**
 
-- Auf PCs mit eingeschaltetem **Smart App Control** (Windows 11, meist nur bei Neuinstallationen aktiv) kann Windows unsignierte Programme trotzdem blockieren, egal woher sie kommen. Dagegen hilft nur Signieren (Nexus **und** die Spiele).
+- Auf PCs mit eingeschaltetem **Smart App Control** (Windows 11, meist nur bei Neuinstallationen aktiv) kann Windows unsignierte Programme trotzdem blockieren, egal woher sie kommen. Dagegen hilft nur Signieren (Elios **und** die Spiele).
 - Windows Defender scannt die Dateien wie immer, das ist gewollt.
 
 ## Bauen und starten
@@ -30,11 +44,11 @@ Was Nexus **nicht** macht: SmartScreen abschalten, Herkunftsmarken von Dateien e
 Voraussetzung: .NET 11 SDK (ist installiert).
 
 ```powershell
-dotnet build Nexus.slnx
+dotnet build Elios.slnx
 ```
 
-- Fenster: `src\Nexus.App\bin\Debug\net11.0-windows\NexusLauncher.exe`
-- Kommandozeile: `src\Nexus.Cli\bin\Debug\net11.0\nexus.exe`
+- Fenster: `src\Elios.App\bin\Debug\net11.0-windows\EliosLauncher.exe`
+- Kommandozeile: `src\Elios.Cli\bin\Debug\net11.0\elios.exe`
 
 Zum Weitergeben (eigenständig, Spieler brauchen kein .NET):
 
@@ -42,9 +56,9 @@ Zum Weitergeben (eigenständig, Spieler brauchen kein .NET):
 .\tools\publish.ps1
 ```
 
-Ergibt `dist\Nexus\` (Fenster `NexusLauncher.exe` und `nexus.exe` im selben Ordner) und `dist\Nexus-0.1.0-win-x64.zip`.
+Ergibt `dist\Elios\` (Fenster `EliosLauncher.exe` und `elios.exe` im selben Ordner) und `dist\Elios-0.1.0-win-x64.zip`.
 
-Desktop-Verknüpfung «Nexus» zu diesem Build (baut ihn, falls er fehlt; `-Katalog` stellt gleich einen Katalog ein):
+Desktop-Verknüpfung «Elios Launcher» (mit Engel-Icon) zu diesem Build (baut ihn, falls er fehlt; `-Katalog` stellt gleich einen Katalog ein):
 
 ```powershell
 .\tools\desktop-verknuepfung.ps1 -Katalog testdata\katalog\katalog.json
@@ -53,34 +67,36 @@ Desktop-Verknüpfung «Nexus» zu diesem Build (baut ihn, falls er fehlt; `-Kata
 ## Kommandozeile
 
 ```text
-nexus list                          Spiele im Katalog und ihr Status
-nexus info <spiel>                  Beschreibung, Grösse, Extras
-nexus install <spiel>               installieren (mit empfohlenen Extras)
+elios list                          Spiele im Katalog und ihr Status
+elios info <spiel>                  Beschreibung, Grösse, Extras
+elios add <spiel>                   Spiel aus dem Shop in die Sammlung holen
+elios install <spiel>               installieren (mit empfohlenen Extras)
+      --verknuepfung / --ohne-verknuepfung   Desktop-Verknüpfung (sonst Rückfrage)
       --extras a,b                  nur diese optionalen Extras
       --alle-extras / --keine-extras
-nexus update [<spiel>]              alle (oder ein) installierte Spiele aktualisieren
-nexus launch <spiel>                Spiel starten
-nexus uninstall <spiel> [--ja]      Spiel entfernen
+elios update [<spiel>]              alle (oder ein) installierte Spiele aktualisieren
+elios launch <spiel>                Spiel starten
+elios uninstall <spiel> [--ja]      Spiel entfernen
       --extra <id>                  nur ein Extra entfernen
-nexus config                        Einstellungen zeigen
-nexus config catalog <url|datei>    Katalog-Quelle setzen
-nexus config installdir <ordner>    Installationsordner setzen
-nexus config limit <KB/s>           Download-Limit (0 = unbegrenzt)
+elios config                        Einstellungen zeigen
+elios config catalog <url|datei>    Katalog-Quelle setzen
+elios config installdir <ordner>    Installationsordner setzen
+elios config limit <KB/s>           Download-Limit (0 = unbegrenzt)
 
 Für Spieleentwickler:
-nexus pack <ordner> <ziel.zip> [--ohne a,b] [--in pfad]   Paket bauen, Katalog-Eintrag ausgeben
-nexus hash <datei> [--ziel pfad] [--teile MB --aus ordner]
+elios pack <ordner> <ziel.zip> [--ohne a,b] [--in pfad]   Paket bauen, Katalog-Eintrag ausgeben
+elios hash <datei> [--ziel pfad] [--teile MB --aus ordner]
 ```
 
-`<spiel>` darf die ID (`lost-in-space`), der Titel oder ein eindeutiger Anfang (`lost`) sein. Fenster und Kommandozeile benutzen dieselbe Bibliothek (`src\Nexus.Core`) und dieselben Daten; während einer Installation sperrt Nexus, damit nicht beide gleichzeitig schreiben.
+`<spiel>` darf die ID (`lost-in-space`), der Titel oder ein eindeutiger Anfang (`lost`) sein. Fenster und Kommandozeile benutzen dieselbe Bibliothek (`src\Elios.Core`) und dieselben Daten; während einer Installation sperrt Elios, damit nicht beide gleichzeitig schreiben.
 
 ## So funktioniert es
 
-- **Daten:** `%LOCALAPPDATA%\Nexus\` mit `settings.json`, `installed.json` und einer Kopie des letzten Katalogs (Spielen geht auch offline). Zum Testen kann die Umgebungsvariable `NEXUS_HOME` einen anderen Ordner setzen.
-- **Spiele:** standardmässig `%LOCALAPPDATA%\Nexus\Spiele\<id>\`, in den Einstellungen änderbar.
+- **Daten:** `%LOCALAPPDATA%\Elios\` mit `settings.json`, `installed.json` (Sammlung und Installationen) und einer Kopie des letzten Katalogs (Spielen geht auch offline). Zum Testen kann die Umgebungsvariable `ELIOS_HOME` einen anderen Ordner setzen.
+- **Spiele:** standardmässig `%LOCALAPPDATA%\Elios\Spiele\<id>\`, in den Einstellungen änderbar.
 - **Download:** HTTPS (http nur für `localhost` zum Testen), oder lokale Dateien. Abgebrochene Downloads setzen beim nächsten Versuch fort. Grosse Dateien dürfen in Teilen vorliegen (GitHub Releases erlauben höchstens 2 GB pro Datei).
-- **Update:** Die neue Version wird ganz geladen, geprüft und entpackt, erst dann wird die alte ersetzt. Extras (z.B. Sprachmodelle) und eigene Dateien im Spielordner bleiben erhalten. Läuft das Spiel noch, bricht Nexus sauber ab, ohne etwas kaputtzumachen.
-- **Deinstallieren:** löscht nur den Spielordner, und nur, wenn er wie ein Nexus-Spielordner aussieht.
+- **Update:** Die neue Version wird ganz geladen, geprüft und entpackt, erst dann wird die alte ersetzt. Extras (z.B. Sprachmodelle) und eigene Dateien im Spielordner bleiben erhalten. Läuft das Spiel noch, bricht Elios sauber ab, ohne etwas kaputtzumachen.
+- **Deinstallieren:** löscht nur den Spielordner, und nur, wenn er wie ein Elios-Spielordner aussieht.
 
 ## Katalog
 
@@ -125,20 +141,20 @@ Der Katalog ist eine JSON-Datei, z.B. `https://…/katalog.json`. Relative Adres
 1. **Build ohne Extras packen** (Beispiel Lost in Space, Modelle und Engine kommen als Extras):
 
    ```powershell
-   nexus pack C:\Users\mael\ki\Lost-in-Space\Build\LostInSpace lost-in-space-0.4.0.zip --ohne engines,models
+   elios pack C:\Users\mael\ki\Lost-in-Space\Build\LostInSpace lost-in-space-0.4.0.zip --ohne engines,models
    ```
 
-   Nexus gibt den fertigen `package`-Eintrag mit Grösse und SHA-256 aus.
+   Elios gibt den fertigen `package`-Eintrag mit Grösse und SHA-256 aus.
 2. **Extras packen**, z.B. die KI-Engine mit ihrem Pfad im Spielordner, und Modelle als Einzeldatei:
 
    ```powershell
-   nexus pack ...\LostInSpace\engines\llama.cpp ki-engine-b11960.zip --in engines/llama.cpp
-   nexus hash ...\LostInSpace\models\qwen3-0.6b-q8_0.gguf --ziel models/qwen3-0.6b-q8_0.gguf
-   nexus hash ...\LostInSpace\models\qwen3-1.7b-q8_0.gguf --ziel models/qwen3-1.7b-q8_0.gguf --teile 1900 --aus teile
+   elios pack ...\LostInSpace\engines\llama.cpp ki-engine-b11960.zip --in engines/llama.cpp
+   elios hash ...\LostInSpace\models\qwen3-0.6b-q8_0.gguf --ziel models/qwen3-0.6b-q8_0.gguf
+   elios hash ...\LostInSpace\models\qwen3-1.7b-q8_0.gguf --ziel models/qwen3-1.7b-q8_0.gguf --teile 1900 --aus teile
    ```
 
 3. **Dateien hochladen** (z.B. als Assets eines GitHub Release) und die Adressen in den Katalog eintragen.
-4. **Katalog hochladen.** Spieler sehen das Spiel beim nächsten Start von Nexus; `nexus update` holt neue Versionen.
+4. **Katalog hochladen.** Spieler sehen das Spiel beim nächsten Start von Elios; `elios update` holt neue Versionen.
 
 Für ein Update: neue Version packen, `version`, `package` (und `notes`) im Katalog ersetzen, hochladen. Fertig.
 
@@ -147,33 +163,35 @@ Für ein Update: neue Version packen, `version`, `package` (und `notes`) im Kata
 ```powershell
 .\tools\make-testcatalog.ps1                  # Dummy-Spiel 1.0.0/1.1.0 mit zwei Extras
 .\tools\make-testcatalog.ps1 -MitLostInSpace  # zusätzlich Lost in Space aus dem echten Build (~630 MB Pakete)
-$env:NEXUS_HOME = "$PWD\testdata\home"        # Testdaten getrennt von den echten
-nexus config catalog testdata\katalog\katalog.json
-nexus install dummy
-nexus launch dummy
-nexus config catalog testdata\katalog\katalog-v2.json
-nexus update
-nexus uninstall dummy --ja
+$env:ELIOS_HOME = "$PWD\testdata\home"        # Testdaten getrennt von den echten
+elios config catalog testdata\katalog\katalog.json
+elios install dummy
+elios launch dummy
+elios config catalog testdata\katalog\katalog-v2.json
+elios update
+elios uninstall dummy --ja
 ```
 
-Geprüft (14.12.2026): Installieren, Extra nachladen, Starten, Update mit Übernahme eigener Dateien, Abbruch bei laufendem Spiel, falsche Prüfsumme wird erkannt und verworfen, Fortsetzen eines abgebrochenen Downloads über HTTP, unsichere `http://`-Quelle wird abgelehnt, Deinstallieren (Kommandozeile und Fenster). Lost in Space über das Fenster installiert (Spiel, KI-Engine, kleines Modell) und gestartet: Spiel und `llama-server` liefen aus dem Nexus-Ordner mit dem installierten Modell.
+Geprüft (14.12.2026): Installieren, Extra nachladen, Starten, Update mit Übernahme eigener Dateien, Abbruch bei laufendem Spiel, falsche Prüfsumme wird erkannt und verworfen, Fortsetzen eines abgebrochenen Downloads über HTTP, unsichere `http://`-Quelle wird abgelehnt, Deinstallieren (Kommandozeile und Fenster), Holen aus dem Shop, Abläufe mit Stufen im Fenster, Desktop-Verknüpfung wird angelegt und beim Deinstallieren entfernt. Lost in Space über das Fenster installiert (Spiel, KI-Engine, kleines Modell) und gestartet: Spiel und `llama-server` liefen aus dem Elios-Ordner mit dem installierten Modell.
 
-Bilder fürs README: `.\tools\screenshot.ps1 docs\bilder\name.png` (nimmt das Nexus-Fenster auf, auch wenn es verdeckt ist).
+Bilder fürs README: `.\tools\screenshot.ps1 docs\bilder\name.png` (nimmt das Elios-Fenster auf, auch wenn es verdeckt ist).
 
-## Code-Signierung (die eine Warnung für Nexus selbst)
+## Code-Signierung (die eine Warnung für Elios selbst)
 
-Solange `NexusLauncher.exe` und `nexus.exe` nicht signiert sind, zeigt Windows beim ersten Start des heruntergeladenen Nexus «Der Computer wurde durch Windows geschützt» (weiter über «Weitere Informationen» → «Trotzdem ausführen»). Möglichkeiten, nichts davon ist gekauft:
+*Noch offen, wird mit Mael separat besprochen.*
+
+Solange `EliosLauncher.exe` und `elios.exe` nicht signiert sind, zeigt Windows beim ersten Start des heruntergeladenen Elios «Der Computer wurde durch Windows geschützt» (weiter über «Weitere Informationen» → «Trotzdem ausführen»). Möglichkeiten, nichts davon ist gekauft:
 
 - **Azure Artifact Signing** (früher «Trusted Signing»): Microsofts Signierdienst, rund 10 USD pro Monat, sehr bequem in einem Build-Skript. Stand 2025 nur für Firmen in einigen Ländern und Einzelpersonen in USA/Kanada; ob das für die Schweiz inzwischen geht, vorher prüfen.
 - **Klassisches Code-Signing-Zertifikat** (OV) einer Zertifizierungsstelle, etwa 100 bis 400 CHF pro Jahr, heute nur noch mit Hardware-Token oder Cloud-Schlüssel. Auch signierte Programme brauchen anfangs etwas «Ruf» bei SmartScreen, die Warnung verschwindet aber viel schneller und Smart App Control lässt sie zu.
 - **SignPath Foundation**: kostenloses Signieren für Open-Source-Projekte (nur wenn der Code öffentlich ist).
 - **Microsoft Store**: Für Einzelpersonen ist das Konto inzwischen gratis, Store-Apps signiert Microsoft. Für einen Launcher, der andere Programme lädt, gelten aber Store-Regeln; das müsste man genauer anschauen.
 
-Wichtig: Signieren ist nötig für **Nexus selbst**. Die Spiele kommen dank Nexus ohne Warnung an; signiert man sie trotzdem, laufen sie auch auf PCs mit Smart App Control.
+Wichtig: Signieren ist nötig für **Elios selbst**. Die Spiele kommen dank Elios ohne Warnung an; signiert man sie trotzdem, laufen sie auch auf PCs mit Smart App Control.
 
 ## Noch offen
 
-- **Setup für Nexus selbst** (Startmenü-Eintrag, `nexus` im PATH, Eintrag unter «Apps»): z.B. mit Inno Setup oder als MSIX. Bis dahin: zip entpacken und `NexusLauncher.exe` starten.
-- **Selbst-Update von Nexus**: später gleich wie bei Spielen (Katalog-Eintrag `launcher`, neue Version laden, prüfen, beim nächsten Start austauschen).
-- **Katalog signieren** (z.B. Ed25519-Schlüssel fest in Nexus): Dann könnte auch ein gehackter Webspace keine fremden Pakete unterschieben. Heute schützt HTTPS den Katalog, SHA-256 die Pakete.
+- **Setup für Elios selbst** (Startmenü-Eintrag, `elios` im PATH, Eintrag unter «Apps»): z.B. mit Inno Setup oder als MSIX. Bis dahin: zip entpacken und `EliosLauncher.exe` starten.
+- **Selbst-Update von Elios**: später gleich wie bei Spielen (Katalog-Eintrag `launcher`, neue Version laden, prüfen, beim nächsten Start austauschen).
+- **Katalog signieren** (z.B. Ed25519-Schlüssel fest in Elios): Dann könnte auch ein gehackter Webspace keine fremden Pakete unterschieben. Heute schützt HTTPS den Katalog, SHA-256 die Pakete.
 - Delta-Updates (nur geänderte Dateien laden), Programm-Icon, Spielzeit-Statistik.

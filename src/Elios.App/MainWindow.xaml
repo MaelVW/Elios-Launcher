@@ -1,0 +1,108 @@
+<Window x:Class="Elios.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Elios.App"
+        Title="Elios Launcher" Width="1280" Height="820" MinWidth="1020" MinHeight="660"
+        WindowStartupLocation="CenterScreen" Icon="elios.ico"
+        Background="{StaticResource Ink0}" Foreground="{StaticResource Fg}"
+        FontFamily="{StaticResource Body}" FontSize="15" UseLayoutRounding="True">
+    <Grid>
+        <!-- ============ Hintergrund: Tinte, ein schwaches Licht von oben, ein ruhendes Siegel ============ -->
+        <Grid IsHitTestVisible="False" ClipToBounds="True">
+            <Rectangle>
+                <Rectangle.Fill>
+                    <RadialGradientBrush Center="0.5,-0.1" GradientOrigin="0.5,-0.1" RadiusX="0.7" RadiusY="0.6">
+                        <GradientStop Color="#1C1C1C" Offset="0"/>
+                        <GradientStop Color="#000A0A0A" Offset="1"/>
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <local:SigilRing Width="860" Height="860" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-320,-360" Stroke="#0FECE9E2"/>
+            <Rectangle>
+                <Rectangle.Fill>
+                    <RadialGradientBrush RadiusX="0.75" RadiusY="0.75">
+                        <GradientStop Color="#00000000" Offset="0.6"/>
+                        <GradientStop Color="#A0000000" Offset="1"/>
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </Grid>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="78"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="38"/>
+            </Grid.RowDefinitions>
+
+            <!-- ============ Kopf ============ -->
+            <DockPanel Margin="26,0,28,0" LastChildFill="False">
+                <Grid DockPanel.Dock="Left" Width="48" Height="48" VerticalAlignment="Center">
+                    <Ellipse Fill="Black" Stroke="{StaticResource Paper}" StrokeThickness="1.2">
+                    </Ellipse>
+                    <Ellipse Margin="3">
+                        <Ellipse.Fill><ImageBrush ImageSource="Assets/engel.png" Stretch="UniformToFill"/></Ellipse.Fill>
+                    </Ellipse>
+                </Grid>
+                <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center" Margin="14,0,0,0">
+                    <TextBlock Text="E&#x2009;L&#x2009;I&#x2009;O&#x2009;S" FontFamily="{StaticResource Serif}" FontSize="24" Foreground="{StaticResource Paper}" Margin="0,0,0,-1"/>
+                    <TextBlock Text="L&#x2009;A&#x2009;U&#x2009;N&#x2009;C&#x2009;H&#x2009;E&#x2009;R" Style="{StaticResource Label}" FontSize="9.5" Margin="1,0,0,0"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Margin="40,0,0,0">
+                    <RadioButton Style="{StaticResource NavTab}" Content="BIBLIOTHEK" IsChecked="{Binding IsLibrary}" GroupName="nav"/>
+                    <RadioButton Style="{StaticResource NavTab}" Content="SHOP" IsChecked="{Binding IsShop}" GroupName="nav"/>
+                    <RadioButton Style="{StaticResource NavTab}" Content="GEMEINSCHAFT" IsChecked="{Binding IsCommunity}" GroupName="nav"/>
+                    <RadioButton Style="{StaticResource NavTab}" Content="EINSTELLUNGEN" IsChecked="{Binding IsSettings}" GroupName="nav"/>
+                </StackPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding CatalogInfo}" Style="{StaticResource Tech}" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{StaticResource FadeLine}"/>
+
+            <!-- ============ Seiten ============ -->
+            <local:LibraryView Grid.Row="1" Visibility="{Binding IsLibrary, Converter={StaticResource Vis}}"/>
+            <local:ShopView Grid.Row="1" Visibility="{Binding IsShop, Converter={StaticResource Vis}}"/>
+            <local:CommunityView Grid.Row="1" Visibility="{Binding IsCommunity, Converter={StaticResource Vis}}"/>
+            <local:SettingsView Grid.Row="1" Visibility="{Binding IsSettings, Converter={StaticResource Vis}}"/>
+
+            <!-- ============ Fusszeile ============ -->
+            <Rectangle Grid.Row="2" Height="1" VerticalAlignment="Top" Fill="{StaticResource FadeLine}"/>
+            <DockPanel Grid.Row="2" Margin="26,0,26,0">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="5" Height="5" Fill="{StaticResource Paper}" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                    <TextBlock Text="{Binding StatusRight}" Style="{StaticResource Tech}" FontSize="12"/>
+                </StackPanel>
+                <Button DockPanel.Dock="Right" Command="{Binding ShowProcessCommand}" Margin="0,0,26,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                        AutomationProperties.AutomationId="ProcessBar"
+                        Visibility="{Binding Process.ShowBar, Converter={StaticResource Vis}, FallbackValue=Collapsed}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="b" CornerRadius="2" Padding="12,4" Background="#10ECE9E2" BorderBrush="{StaticResource LineStrong}" BorderThickness="1">
+                                <StackPanel Orientation="Horizontal">
+                                    <local:SigilRing Width="16" Height="16" RenderTransformOrigin="0.5,0.5" VerticalAlignment="Center">
+                                        <local:SigilRing.RenderTransform><RotateTransform/></local:SigilRing.RenderTransform>
+                                        <local:SigilRing.Triggers>
+                                            <EventTrigger RoutedEvent="Loaded"><BeginStoryboard Storyboard="{StaticResource SpinFast}"/></EventTrigger>
+                                        </local:SigilRing.Triggers>
+                                    </local:SigilRing>
+                                    <TextBlock Text="{Binding Process.BarText}" Style="{StaticResource Tech}" Foreground="{StaticResource Paper}" FontSize="12" Margin="10,0,12,0" VerticalAlignment="Center"/>
+                                    <ProgressBar Width="120" Value="{Binding Process.Percent, Mode=OneWay}" Maximum="100" VerticalAlignment="Center"
+                                                 Visibility="{Binding Process.IsRunning, Converter={StaticResource Vis}}"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Paper}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                <TextBlock Text="{Binding StatusLeft}" Style="{StaticResource Tech}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+            </DockPanel>
+        </Grid>
+
+        <!-- ============ Ablauf (Dialog) ============ -->
+        <local:ProcessView DataContext="{Binding Process}"
+                           Visibility="{Binding IsOpen, Converter={StaticResource Vis}, FallbackValue=Collapsed}"/>
+    </Grid>
+</Window>
