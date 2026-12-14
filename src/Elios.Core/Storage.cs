@@ -14,6 +14,10 @@ public sealed class Settings
     public int MaxDownloadKBps { get; set; }
     /// <summary>Fassung der Nutzungsbedingungen, die akzeptiert wurde (Datum), sonst leer.</summary>
     public string? TermsAccepted { get; set; }
+    /// <summary>Konto-Server (Supabase-Adresse oder später der eigene Server); leer = Standard.</summary>
+    public string? AccountServer { get; set; }
+    /// <summary>Öffentlicher Schlüssel des Konto-Servers; leer = Standard.</summary>
+    public string? AccountKey { get; set; }
 
     [System.Text.Json.Serialization.JsonIgnore] public bool TermsOk => TermsAccepted == Legal.Version;
 

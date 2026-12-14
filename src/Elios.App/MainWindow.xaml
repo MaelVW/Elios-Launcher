@@ -54,6 +54,30 @@
                     <RadioButton Style="{StaticResource NavTab}" Content="GEMEINSCHAFT" IsChecked="{Binding IsCommunity}" GroupName="nav"/>
                     <RadioButton Style="{StaticResource NavTab}" Content="EINSTELLUNGEN" IsChecked="{Binding IsSettings}" GroupName="nav"/>
                 </StackPanel>
+                <Button DockPanel.Dock="Right" Command="{Binding ShowAccountCommand}" Cursor="Hand" FocusVisualStyle="{x:Null}" Margin="26,0,0,0"
+                        VerticalAlignment="Center" AutomationProperties.AutomationId="AccountButton">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="b" Background="Transparent" BorderBrush="{StaticResource LineStrong}" BorderThickness="1" CornerRadius="2" Padding="6,5,14,5">
+                                <StackPanel Orientation="Horizontal">
+                                    <Grid Width="28" Height="28">
+                                        <Ellipse Fill="#161616" Stroke="{StaticResource Paper}" StrokeThickness="1"/>
+                                        <TextBlock Text="{Binding Account.Initial}" FontFamily="{StaticResource Serif}" FontSize="13" Foreground="{StaticResource Paper}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Ellipse Margin="1">
+                                            <Ellipse.Fill><ImageBrush ImageSource="{Binding Account.Avatar}" Stretch="UniformToFill"/></Ellipse.Fill>
+                                        </Ellipse>
+                                    </Grid>
+                                    <TextBlock Text="{Binding Account.HeaderText}" Style="{StaticResource Tech}" FontSize="12.5" Foreground="{StaticResource Paper}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Paper}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
                 <TextBlock DockPanel.Dock="Right" Text="{Binding CatalogInfo}" Style="{StaticResource Tech}" VerticalAlignment="Center"/>
             </DockPanel>
             <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{StaticResource FadeLine}"/>
@@ -63,6 +87,7 @@
             <local:ShopView Grid.Row="1" Visibility="{Binding IsShop, Converter={StaticResource Vis}}"/>
             <local:CommunityView Grid.Row="1" Visibility="{Binding IsCommunity, Converter={StaticResource Vis}}"/>
             <local:SettingsView Grid.Row="1" Visibility="{Binding IsSettings, Converter={StaticResource Vis}}"/>
+            <local:AccountView Grid.Row="1" DataContext="{Binding Account}" Visibility="{Binding DataContext.IsAccount, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vis}}"/>
 
             <!-- ============ Fusszeile ============ -->
             <Rectangle Grid.Row="2" Height="1" VerticalAlignment="Top" Fill="{StaticResource FadeLine}"/>

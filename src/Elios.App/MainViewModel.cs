@@ -41,6 +41,8 @@ public sealed class MainViewModel : ObservableObject
     public ICommand ShowDocCommand { get; }
     public ICommand CloseDocCommand { get; }
     public ICommand OpenUrlCommand { get; }
+    public ICommand ShowAccountCommand { get; }
+    public AccountViewModel Account { get; }
     public ObservableCollection<DocBlock> DocBlocks { get; } = [];
 
     public MainViewModel()
@@ -71,10 +73,16 @@ public sealed class MainViewModel : ObservableObject
         CloseDocCommand = new RelayCommand(() => DocVisible = false);
         OpenUrlCommand = new RelayCommand(p => System.Diagnostics.Process.Start(new ProcessStartInfo((string)p!) { UseShellExecute = true }));
         needsTerms = !mgr.Settings.TermsOk;
+        Account = new AccountViewModel(mgr.Settings);
+        ShowAccountCommand = new RelayCommand(() => Page = "account");
         LoadSettingsFields();
     }
 
-    public Task InitAsync() => ReloadCatalogAsync();
+    public async Task InitAsync()
+    {
+        await ReloadCatalogAsync();
+        await Account.InitAsync();
+    }
 
     // ---------------------------------------------------------------- Seiten
 
@@ -85,7 +93,7 @@ public sealed class MainViewModel : ObservableObject
         set
         {
             if (!Set(ref page, value)) return;
-            foreach (var p in new[] { nameof(IsLibrary), nameof(IsShop), nameof(IsCommunity), nameof(IsSettings) }) Raise(p);
+            foreach (var p in new[] { nameof(IsLibrary), nameof(IsShop), nameof(IsCommunity), nameof(IsSettings), nameof(IsAccount) }) Raise(p);
             if (value == "settings") LoadSettingsFields();
         }
     }
@@ -93,6 +101,7 @@ public sealed class MainViewModel : ObservableObject
     public bool IsShop { get => Page == "shop"; set { if (value) Page = "shop"; } }
     public bool IsCommunity { get => Page == "community"; set { if (value) Page = "community"; } }
     public bool IsSettings { get => Page == "settings"; set { if (value) Page = "settings"; } }
+    public bool IsAccount => Page == "account";
 
     // ---------------------------------------------------------------- Zustand
 

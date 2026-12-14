@@ -72,3 +72,10 @@ public sealed class TrackConverter : IValueConverter
     }
     public object ConvertBack(object value, Type t, object p, CultureInfo c) => throw new NotSupportedException();
 }
+
+public sealed class ThisDeviceConverter : IValueConverter
+{
+    public static readonly ThisDeviceConverter Instance = new();
+    public object Convert(object value, Type t, object p, CultureInfo c) => value is true ? "  ·  dieses Gerät" : "";
+    public object ConvertBack(object value, Type t, object p, CultureInfo c) => throw new NotSupportedException();
+}

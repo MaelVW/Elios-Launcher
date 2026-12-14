@@ -24,9 +24,13 @@ Jedes Spiel hat eigene Lizenzbedingungen, die im Spiel oder auf seiner Seite ste
 
 Elios und die Spiele werden so bereitgestellt, wie sie sind. Mael gibt keine Garantie, dass alles fehlerfrei oder jederzeit verfügbar ist. Die Haftung ist ausgeschlossen, soweit das Gesetz es erlaubt; ausgenommen sind Absicht und grobe Fahrlässigkeit.
 
-## 6. Konten (später)
+## 6. Konten
 
-Sobald Elios Konten anbietet, gelten dafür zusätzliche Regeln, die hier ergänzt werden.
+- Ein Konto ist freiwillig. Spiele funktionieren auch ohne.
+- Gib eine E-Mail an, die dir gehört. Ein Konto pro Person.
+- Halte dein Passwort geheim. Die Zwei-Faktor-Anmeldung wird empfohlen.
+- Anzeigename und Profilbild dürfen niemanden beleidigen und keine Rechte anderer verletzen. Mael kann solche Inhalte entfernen und Konten bei Missbrauch sperren.
+- Du kannst dein Konto jederzeit in Elios löschen. Welche Daten gespeichert werden, steht im Datenschutz.
 
 ## 7. Änderungen
 
