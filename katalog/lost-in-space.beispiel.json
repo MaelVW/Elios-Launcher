@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "name": "Mael Games",
+  "games": [
+    {
+      "id": "lost-in-space",
+      "title": "Lost in Space",
+      "developer": "Mael",
+      "description": "Ein Mech-Spiel: Du bist der Pilot, eine kleine lokale KI ist das Bordsystem deines Mechs. Sie hört auf Sprachbefehle, meldet Gegner und hilft im Gefecht, ganz ohne Internet.\n\nHangar im Träger Gotthard, Sternenkarte mit Rubin, Firn, Glut und Prisma, Abwurf in Kapseln, Einsätze gegen Gegner-KI.",
+      "tags": ["Mech", "Sci-Fi", "Lokale KI"],
+      "version": "0.4.0",
+      "released": "2026-12-13",
+      "banner": "bilder/lost-in-space-banner.png",
+      "icon": "bilder/lost-in-space-icon.png",
+      "exe": "Lost-in-Space.exe",
+      "notes": "M4: neue Welten, Cockpit, Animationen, Sprachbefehle, Autopilot und Raumfahrt.",
+      "package": {
+        "type": "zip",
+        "url": "https://github.com/BENUTZER/Lost-in-Space/releases/download/v0.4.0/lost-in-space-0.4.0.zip",
+        "size": 46627884,
+        "sha256": "a3ddb861756483513ca53c9c84d6656ecfd3aac9d7776073f55820bcd531d8f4",
+        "installedSize": 129568930
+      },
+      "extras": [
+        {
+          "id": "ki-engine",
+          "title": "KI-Engine (llama.cpp)",
+          "description": "Lokaler Sprachmodell-Server für das Bordsystem (NVIDIA CUDA). Ohne Engine laufen nur die Notfallregeln.",
+          "optional": true,
+          "recommended": true,
+          "version": "b11960",
+          "package": {
+            "type": "zip",
+            "url": "https://github.com/BENUTZER/Lost-in-Space/releases/download/ki-engine-b11960/lost-in-space-ki-engine-b11960.zip",
+            "size": 585979289,
+            "sha256": "d908de9da08821a2e83a811ed1b4dde565204346e088c2aa92550df661c9e6e6",
+            "installedSize": 753770055
+          }
+        },
+        {
+          "id": "modell-klein",
+          "title": "Sprachmodell Qwen3 0.6B",
+          "description": "Kleines Bordsystem-Modell (Apache 2.0). Schnell, braucht wenig Grafikspeicher.",
+          "optional": true,
+          "recommended": true,
+          "version": "1",
+          "package": {
+            "type": "file",
+            "url": "https://github.com/BENUTZER/Lost-in-Space/releases/download/modelle-1/qwen3-0.6b-q8_0.gguf",
+            "size": 804753344,
+            "sha256": "a723f9c4dbd6a4e134e084ed24196cacf0d5f2911f486b4d9f1f8efd2586507b",
+            "target": "models/qwen3-0.6b-q8_0.gguf"
+          }
+        },
+        {
+          "id": "modell-gross",
+          "title": "Sprachmodell Qwen3 1.7B",
+          "description": "Grösseres Bordsystem-Modell (Apache 2.0) mit besseren Antworten. Das Spiel nimmt es, wenn es vorhanden ist.",
+          "optional": true,
+          "recommended": false,
+          "version": "1",
+          "package": {
+            "type": "file",
+            "parts": [
+              { "url": "https://github.com/BENUTZER/Lost-in-Space/releases/download/modelle-1/qwen3-1.7b-q8_0.gguf.001", "size": 1992294400 },
+              { "url": "https://github.com/BENUTZER/Lost-in-Space/releases/download/modelle-1/qwen3-1.7b-q8_0.gguf.002", "size": 172744640 }
+            ],
+            "size": 2165039040,
+            "sha256": "d91b4e5f6b2bbd67f5e923ef751733ec0ada89881622f87f21c796ab4a170438",
+            "target": "models/qwen3-1.7b-q8_0.gguf"
+          }
+        }
+      ]
+    }
+  ]
+}

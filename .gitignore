@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+dist/
+testdata/out/
+testdata/katalog/
+testdata/lis/
+testdata/home/
