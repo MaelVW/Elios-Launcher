@@ -44,6 +44,12 @@ Zum Weitergeben (eigenständig, Spieler brauchen kein .NET):
 
 Ergibt `dist\Nexus\` (Fenster `NexusLauncher.exe` und `nexus.exe` im selben Ordner) und `dist\Nexus-0.1.0-win-x64.zip`.
 
+Desktop-Verknüpfung «Nexus» zu diesem Build (baut ihn, falls er fehlt; `-Katalog` stellt gleich einen Katalog ein):
+
+```powershell
+.\tools\desktop-verknuepfung.ps1 -Katalog testdata\katalog\katalog.json
+```
+
 ## Kommandozeile
 
 ```text
