@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 $root  = Split-Path $PSScriptRoot -Parent
 $out   = Join-Path $root 'testdata\out'
 $kat   = Join-Path $root 'testdata\katalog'
-$nexus = Join-Path $root 'src\Elios.Cli\bin\Debug\net11.0\elios.exe'
+$nexus = Join-Path $root 'src\Elios.Cli\bin\Debug\net10.0\elios.exe'
 $lis   = 'C:\Users\mael\ki\Lost-in-Space\Build\LostInSpace'
 
 dotnet build (Join-Path $root 'src\Elios.Cli') -c Debug --nologo -v q | Out-Null

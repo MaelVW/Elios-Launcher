@@ -29,7 +29,7 @@ Die Spiele (z.B. Lost in Space) brauchen einen eigenen Antrag, falls sie auch si
 - **Project name:** Elios Launcher
 - **Repository:** https://github.com/MaelVW/Elios-Launcher
 - **License:** MIT
-- **Description:** A free game launcher for Windows (WPF desktop app plus command line tool `elios`, .NET 11).
+- **Description:** A free game launcher for Windows (WPF desktop app plus command line tool `elios`, .NET 10).
   It installs, updates and starts the games of an independent developer: downloads packages over HTTPS, verifies
   SHA-256 checksums from a public catalog and installs per user without admin rights. It also offers a small
   community (discussions, shared screenshots, friends) and a mod manager. Accounts and community data are stored

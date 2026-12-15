@@ -46,14 +46,14 @@ Was Elios **nicht** macht: SmartScreen abschalten, Herkunftsmarken von Dateien e
 
 ## Bauen und starten
 
-Voraussetzung: .NET 11 SDK (ist installiert).
+Voraussetzung: .NET SDK 10 oder neuer (Elios zielt auf .NET 10, C# 14; das SDK 11 baut es ebenfalls). Spieler brauchen kein .NET, Setup und zip bringen es mit.
 
 ```powershell
 dotnet build Elios.slnx
 ```
 
-- Fenster: `src\Elios.App\bin\Debug\net11.0-windows\EliosLauncher.exe`
-- Kommandozeile: `src\Elios.Cli\bin\Debug\net11.0\elios.exe`
+- Fenster: `src\Elios.App\bin\Debug\net10.0-windows\EliosLauncher.exe`
+- Kommandozeile: `src\Elios.Cli\bin\Debug\net10.0\elios.exe`
 
 **Setup für Spieler** (Inno Setup 6, ohne Adminrechte):
 
