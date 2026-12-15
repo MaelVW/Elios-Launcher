@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "name": "Mael Games",
+  "name": "Xiruprojekts",
   "games": [
     {
       "id": "lost-in-space",
       "title": "Lost in Space",
-      "developer": "Mael",
+      "developer": "Xiruprojekts",
       "description": "Ein Mech-Spiel: Du bist der Pilot, eine kleine lokale KI ist das Bordsystem deines Mechs. Sie hört auf Sprachbefehle, meldet Gegner und hilft im Gefecht, ganz ohne Internet.\n\nHangar im Träger Gotthard, Sternenkarte mit Rubin, Firn, Glut und Prisma, Abwurf in Kapseln, Einsätze gegen Gegner-KI.",
       "tags": ["Mech", "Sci-Fi", "Lokale KI"],
       "version": "0.4.0",

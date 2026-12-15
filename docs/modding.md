@@ -25,7 +25,7 @@ Im Reiter **Modding** von Elios:
 }
 ```
 
-## Für Spieleentwickler (Mael)
+## Für Spieleentwickler
 
 1. Im Katalog beim Spiel eintragen:
 

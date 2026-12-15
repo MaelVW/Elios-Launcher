@@ -14,10 +14,10 @@ AppId={{6D3B1E0A-7C42-4E8B-9A51-E1105E1A0001}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=Mael
+AppPublisher=Xiruprojekts
 AppPublisherURL=https://github.com/MaelVW/Elios-Launcher
 AppSupportURL=https://github.com/MaelVW/Elios-Launcher/issues
-AppCopyright=(c) 2026 Mael
+AppCopyright=(c) 2026 Xiruprojekts
 VersionInfoVersion={#AppVersion}
 DefaultDirName={autopf}\Elios
 DisableProgramGroupPage=yes
@@ -45,7 +45,7 @@ RestartApplications=no
 Name: "de"; MessagesFile: "compiler:Languages\German.isl"
 
 [Messages]
-de.WelcomeLabel2=Elios wird jetzt auf deinem Computer eingerichtet.%n%nDanach holst, installierst und startest du Maels Spiele direkt in Elios, ohne weitere Installer.
+de.WelcomeLabel2=Elios wird jetzt auf deinem Computer eingerichtet.%n%nDanach holst, installierst und startest du die Spiele von Xiruprojekts direkt in Elios, ohne weitere Installer.
 
 [Tasks]
 Name: "desktopicon"; Description: "Verknüpfung auf dem Desktop anlegen"; GroupDescription: "Zusätzlich:"

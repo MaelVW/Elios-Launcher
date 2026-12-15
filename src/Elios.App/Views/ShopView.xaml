@@ -30,7 +30,7 @@
         <StackPanel Margin="46,30,46,40">
             <StackPanel Orientation="Horizontal">
                 <TextBlock Text="SHOP" Style="{StaticResource H1}"/>
-                <TextBlock Text="Spiele von Mael. Alle kostenlos, geprüft und ohne Umwege installiert." Style="{StaticResource Meta}" FontSize="16"
+                <TextBlock Text="Spiele von Xiruprojekts. Alle kostenlos, geprüft und ohne Umwege installiert." Style="{StaticResource Meta}" FontSize="16"
                            VerticalAlignment="Bottom" Margin="20,0,0,7"/>
             </StackPanel>
 

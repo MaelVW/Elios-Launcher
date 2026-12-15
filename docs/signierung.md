@@ -1,8 +1,8 @@
 # Signierung mit SignPath Foundation
 
 Entscheid (14.12.2026): Elios wird Open Source (MIT) und über die **SignPath Foundation** kostenlos signiert.
-Das Zertifikat lautet dann auf «SignPath Foundation», nicht auf Mael. Signiert wird nur, was GitHub Actions
-aus diesem öffentlichen Repo baut, und erst, nachdem Mael jede Signierung freigegeben hat.
+Das Zertifikat lautet dann auf «SignPath Foundation», nicht auf den Entwickler. Signiert wird nur, was GitHub Actions
+aus diesem öffentlichen Repo baut, und erst, nachdem der Entwickler jede Signierung freigegeben hat.
 
 ## Ablauf
 

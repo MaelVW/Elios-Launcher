@@ -4,11 +4,11 @@ Fassung vom 14. Dezember 2026. Entwurf, vor dem ersten Release rechtlich prüfen
 
 ## Wer verantwortlich ist
 
-Mael (Name und Kontaktadresse vor dem Release ergänzen). Kontakt vorerst über GitHub: MaelVW.
+Xiruprojekts (Kontaktadresse vor dem Release ergänzen). Kontakt vorerst über GitHub: MaelVW.
 
 ## Auf deinem Computer
 
-Auf deinem Computer speichert Elios: Einstellungen, die Liste deiner Spiele und eine Kopie des Katalogs (Ordner `%LOCALAPPDATA%\Elios`). Nichts davon wird an Mael gesendet.
+Auf deinem Computer speichert Elios: Einstellungen, die Liste deiner Spiele und eine Kopie des Katalogs (Ordner `%LOCALAPPDATA%\Elios`). Nichts davon wird an den Entwickler gesendet.
 
 ## Was beim Herunterladen passiert
 
@@ -33,7 +33,7 @@ Wenn du ein Konto anlegst, wird gespeichert:
 
 **In der Gemeinschaft:** Dein Anzeigename und dein Profilbild sind für alle angemeldeten Spieler sichtbar, ebenso deine Themen, Antworten und geteilten Werke (die Bilder der Werke sind über ihre Adresse öffentlich abrufbar). Deine Gefährten sehen zusätzlich, welches Spiel du gerade spielst und seit wann, aber nur wenn du das im Setup oder in den Einstellungen («Privatsphäre») einschaltest; ab Werk ist es aus. Freundschaftsanfragen sehen nur die beiden Beteiligten. Für den Beta-Test (noch nicht offen) wird gespeichert, für welche Spiele du dich anmeldest.
 
-**Wo:** bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt (EU). Supabase verarbeitet die Daten nur in Maels Auftrag. Bestätigungs-Mails verschickt vorerst ebenfalls Supabase. Später sollen die Konten auf einen eigenen Server umziehen; das wird hier vorher angekündigt.
+**Wo:** bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt (EU). Supabase verarbeitet die Daten nur im Auftrag von Xiruprojekts. Bestätigungs-Mails verschickt vorerst ebenfalls Supabase. Später sollen die Konten auf einen eigenen Server umziehen; das wird hier vorher angekündigt.
 
 **Wozu:** nur für die Anmeldung und dein Profil, später für Gemeinschaft und Beta-Test. Keine Werbung, kein Verkauf, keine Weitergabe.
 

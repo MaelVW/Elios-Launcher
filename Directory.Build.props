@@ -6,8 +6,8 @@
     <LangVersion>14</LangVersion>
     <Version>0.1.0</Version>
     <Product>Elios Launcher</Product>
-    <Company>Mael</Company>
-    <Copyright>(c) 2026 Mael</Copyright>
+    <Company>Xiruprojekts</Company>
+    <Copyright>(c) 2026 Xiruprojekts</Copyright>
     <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
   </PropertyGroup>
 </Project>

@@ -75,7 +75,7 @@ if ($MitLostInSpace) {
     $small.url = "$lis\models\qwen3-0.6b-q8_0.gguf"
     $large.url = "$lis\models\qwen3-1.7b-q8_0.gguf"
     $lisEntry = [ordered]@{
-        id = 'lost-in-space'; title = 'Lost in Space'; developer = 'Mael'
+        id = 'lost-in-space'; title = 'Lost in Space'; developer = 'Xiruprojekts'
         description = "Ein Mech-Spiel: Du bist der Pilot, eine kleine lokale KI ist das Bordsystem deines Mechs. Sie hört auf Sprachbefehle, meldet Gegner und hilft im Gefecht, ganz ohne Internet.`n`nHangar im Träger Gotthard, Sternenkarte mit Rubin, Firn, Glut und Prisma, Abwurf in Kapseln, Einsätze gegen Gegner-KI."
         tags = @('Mech', 'Sci-Fi', 'Lokale KI'); version = '0.4.0'; released = '2026-12-13'
         banner = 'bilder/lost-in-space-banner.png'; icon = 'bilder/lost-in-space-icon.png'

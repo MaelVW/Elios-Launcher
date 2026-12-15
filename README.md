@@ -2,7 +2,7 @@
 
 <img src="docs/bilder/icon.png" width="120" align="right" alt="Elios-Icon: Seraph mit sechs Flügeln, Augenringen und einem Auge in der Mitte">
 
-Ein Spiele-Launcher für Maels eigene Spiele. Spieler installieren **einmal Elios**, danach holt, prüft, installiert, aktualisiert und startet Elios die Spiele selbst: im Fenster oder über die Kommandozeile `elios`. Erstes Spiel: **Lost in Space**.
+Ein Spiele-Launcher für die Spiele von Xiruprojekts. Spieler installieren **einmal Elios**, danach holt, prüft, installiert, aktualisiert und startet Elios die Spiele selbst: im Fenster oder über die Kommandozeile `elios`. Erstes Spiel: **Lost in Space**.
 
 ![Bibliothek](docs/bilder/bibliothek.png)
 
@@ -120,11 +120,11 @@ Der öffentliche Katalog liegt in diesem Repo: [katalog/katalog.json](katalog/ka
 ```jsonc
 {
   "format": 1,
-  "name": "Mael Games",
+  "name": "Xiruprojekts",
   "games": [{
     "id": "lost-in-space",            // a-z, 0-9, Bindestrich; wird zum Ordnernamen
     "title": "Lost in Space",
-    "developer": "Mael",
+    "developer": "Xiruprojekts",
     "description": "…",               // \n für neue Absätze
     "tags": ["Mech", "Sci-Fi"],
     "version": "0.4.0",               // jede Änderung gilt als Update
@@ -200,7 +200,7 @@ Sobald die Signierung aktiv ist, gilt:
 - Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 - Committers and reviewers: [MaelVW](https://github.com/MaelVW)
 - Approvers: [MaelVW](https://github.com/MaelVW)
-- Signiert werden nur Dateien, die GitHub Actions aus diesem Repo baut (`EliosLauncher.exe`, `elios.exe`, die eigenen DLLs und das Setup). Jedes Release gibt Mael einzeln frei.
+- Signiert werden nur Dateien, die GitHub Actions aus diesem Repo baut (`EliosLauncher.exe`, `elios.exe`, die eigenen DLLs und das Setup). Jedes Release gibt der Entwickler einzeln frei.
 
 **Privacy policy:** [legal/datenschutz.md](legal/datenschutz.md). Elios überträgt Daten nur an den Katalog und die Download-Adressen der Spiele sowie, nur mit Konto, für Konto und Gemeinschaft an Supabase (Server in Frankfurt). Als Gast geht nichts an den Konto-Server. Der Datenschutz wird während der Installation angezeigt; «spielt gerade» ist ab Werk aus und lässt sich im Setup und in den Einstellungen einschalten.
 
