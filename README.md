@@ -115,7 +115,7 @@ elios hash <datei> [--ziel pfad] [--teile MB --aus ordner]
 
 ## Katalog
 
-Der öffentliche Katalog liegt in diesem Repo: [katalog/katalog.json](katalog/katalog.json) (Standard in Elios, über `raw.githubusercontent.com`). Darin: The Evolutionary Warpath (zip aus seinem Release), Floppy Hub (Inno-Setup) und KI-Nexus (Installationsskript). Lost in Space fehlt noch, bis es ein Release mit Paketen hat. Der Katalog ist eine JSON-Datei, z.B. `https://…/katalog.json`. Relative Adressen gelten ab dem Ort des Katalogs. Vorlage für Lost in Space: [katalog/lost-in-space.beispiel.json](katalog/lost-in-space.beispiel.json).
+Der öffentliche Katalog liegt in diesem Repo: [katalog/katalog.json](katalog/katalog.json) (Standard in Elios, über `raw.githubusercontent.com`). Darin: Lost in Space (zip plus Zusätze KI-Engine, zwei Sprachmodelle, das grosse in zwei Teilen, und Bordstimme, alle aus dem Repo `MaelVW/Releases`), The Evolutionary Warpath (zip aus seinem Release), Floppy Hub (Inno-Setup) und KI-Nexus (Installationsskript). Bilder liegen in `katalog/bilder/`. Der Katalog ist eine JSON-Datei, z.B. `https://…/katalog.json`. Relative Adressen gelten ab dem Ort des Katalogs. Der Eintrag von Lost in Space ist zugleich das vollständigste Beispiel.
 
 ```jsonc
 {

@@ -3,11 +3,109 @@
   "name": "Xiruprojekts",
   "games": [
     {
+      "id": "lost-in-space",
+      "title": "Lost in Space",
+      "developer": "Xiruprojekts",
+      "description": "Ein Mech-Spiel: Du bist der Pilot, eine kleine lokale KI ist das Bordsystem deines Mechs. Sie hört auf Sprachbefehle, meldet Gegner und hilft im Gefecht, ganz ohne Internet.\n\nHangar im Träger Obelisk, Sternenkarte mit Hypersprung, Abwurf in Kapseln, vier Mechs von der Gämse bis zum Atlas, Einsätze gegen Gegner-KI und Titanen auf neun Welten, von der roten Wüste über Nebeldschungel, Inselmeer, Ruinenstadt und Lavafeld bis zum Kratermond. Englisch und Deutsch.",
+      "tags": [
+        "Mech",
+        "Sci-Fi",
+        "Lokale KI"
+      ],
+      "version": "0.5.0",
+      "released": "2026-12-15",
+      "banner": "bilder/lost-in-space-banner.jpg",
+      "icon": "bilder/lost-in-space-icon.png",
+      "exe": "Lost-in-Space.exe",
+      "notes": "Runde G: neue Mechs und Waffen, Abwurfkapseln mit Cockpitsicht, eigener Hypersprung, fünf neue Welten, Pilot im Raumanzug, Schiff Obelisk begehbar, Ton und Musik, Karriere, neue Bordstimme (Piper), Englisch und Deutsch.",
+      "package": {
+        "type": "zip",
+        "url": "https://github.com/MaelVW/Releases/releases/download/lost-in-space-v0.5.0/lost-in-space-0.5.0.zip",
+        "size": 128264352,
+        "sha256": "bb5edab939ccc9738f6ea30f9a08047cbf274af914a6a3a7d5255edf5f975fd9",
+        "installedSize": 278600563
+      },
+      "extras": [
+        {
+          "id": "ki-engine",
+          "title": "KI-Engine (llama.cpp)",
+          "description": "Lokaler Sprachmodell-Server für das Bordsystem (NVIDIA CUDA). Ohne Engine laufen nur die Notfallregeln.",
+          "optional": true,
+          "recommended": true,
+          "version": "b11960",
+          "package": {
+            "type": "zip",
+            "url": "https://github.com/MaelVW/Releases/releases/download/lost-in-space-ki-engine-b11960/lost-in-space-ki-engine-b11960.zip",
+            "size": 585981365,
+            "sha256": "92689e38a5a5442b276da6c53fcd64df2b698fcaf71bb0a292be14b92b54ef4b",
+            "installedSize": 753773676
+          }
+        },
+        {
+          "id": "modell-klein",
+          "title": "Sprachmodell Qwen3 0.6B",
+          "description": "Kleines Bordsystem-Modell (Apache 2.0). Schnell, braucht wenig Grafikspeicher.",
+          "optional": true,
+          "recommended": true,
+          "version": "1",
+          "package": {
+            "type": "file",
+            "url": "https://github.com/MaelVW/Releases/releases/download/lost-in-space-modelle-1/qwen3-0.6b-q8_0.gguf",
+            "size": 804753344,
+            "sha256": "a723f9c4dbd6a4e134e084ed24196cacf0d5f2911f486b4d9f1f8efd2586507b",
+            "target": "models/qwen3-0.6b-q8_0.gguf"
+          }
+        },
+        {
+          "id": "modell-gross",
+          "title": "Sprachmodell Qwen3 1.7B",
+          "description": "Grösseres Bordsystem-Modell (Apache 2.0) mit besseren Antworten. Das Spiel nimmt es, wenn es vorhanden ist.",
+          "optional": true,
+          "recommended": false,
+          "version": "1",
+          "package": {
+            "type": "file",
+            "parts": [
+              {
+                "url": "https://github.com/MaelVW/Releases/releases/download/lost-in-space-modelle-1/qwen3-1.7b-q8_0.gguf.001",
+                "size": 1992294400
+              },
+              {
+                "url": "https://github.com/MaelVW/Releases/releases/download/lost-in-space-modelle-1/qwen3-1.7b-q8_0.gguf.002",
+                "size": 172744640
+              }
+            ],
+            "size": 2165039040,
+            "sha256": "d91b4e5f6b2bbd67f5e923ef751733ec0ada89881622f87f21c796ab4a170438",
+            "target": "models/qwen3-1.7b-q8_0.gguf"
+          }
+        },
+        {
+          "id": "bordstimme",
+          "title": "Bordstimme (Piper)",
+          "description": "Natürliche Stimme für das Bordsystem: Piper mit drei Stimmen (Deutsch, Englisch US, Englisch GB). Ohne sie spricht die Windows-Stimme.",
+          "optional": true,
+          "recommended": true,
+          "version": "1",
+          "package": {
+            "type": "zip",
+            "url": "https://github.com/MaelVW/Releases/releases/download/lost-in-space-bordstimme-1/lost-in-space-bordstimme-1.zip",
+            "size": 244876219,
+            "sha256": "a978b2bc6bb608043f6e420fe59a1a297f94de322738d6efb3fa4a93cc40023b",
+            "installedSize": 279876678
+          }
+        }
+      ]
+    },
+    {
       "id": "evo-warpath",
       "title": "The Evolutionary Warpath",
       "developer": "Xiruprojekts",
       "description": "Ein Ego-Actionspiel für Windows: Kämpfe dich durch eine Welt, in der sich die Gegner mit dir weiterentwickeln.\n\nDas Spiel wird direkt aus seiner GitHub-Veröffentlichung geladen und von Elios eingerichtet.",
-      "tags": ["Action", "Ego-Perspektive"],
+      "tags": [
+        "Action",
+        "Ego-Perspektive"
+      ],
       "version": "1.0",
       "released": "2026",
       "exe": "Evo-WarPath.exe",
@@ -24,7 +122,10 @@
       "title": "Floppy Hub",
       "developer": "Xiruprojekts",
       "description": "Aus Disketten wird eine physische Steam-Bibliothek: Floppy Hub verbindet echte Disketten mit deinen Spielen.\n\nFloppy Hub bringt einen eigenen Installer mit. Elios lädt ihn, prüft ihn und startet ihn; im Assistenten wählst du die Variante.",
-      "tags": ["Werkzeug", "Retro"],
+      "tags": [
+        "Werkzeug",
+        "Retro"
+      ],
       "version": "3.2.0",
       "exe": "FloppyHub.exe",
       "installPath": "%LOCALAPPDATA%\\Programs\\FloppyHub",
@@ -42,7 +143,10 @@
       "title": "KI-Nexus",
       "developer": "Xiruprojekts",
       "description": "Eine Desktop-App für lokale KI: mit eigenen Modellen chatten, Modelle verwalten und eigene KIs bauen. Alles läuft auf dem eigenen Rechner, ohne Cloud.\n\nKI-Nexus richtet sich mit seinem eigenen Installationsskript ein (nach %USERPROFILE%\\KI-Nexus) und baut sich beim ersten Start selbst.",
-      "tags": ["App", "Lokale KI"],
+      "tags": [
+        "App",
+        "Lokale KI"
+      ],
       "version": "1.22.0",
       "exe": "Start-KI-Nexus.bat",
       "installPath": "%USERPROFILE%\\KI-Nexus",
