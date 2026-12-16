@@ -173,6 +173,8 @@ public sealed class ModdingInfo
     public string Folder { get; set; } = "mods";
     /// <summary>Anleitung für Modder (Adresse).</summary>
     public string? Docs { get; set; }
+    /// <summary>Arten von Erweiterungen, die das Spiel lädt: "tab" (zusätzlicher Reiter), "mod" (verändert das Spiel).</summary>
+    public List<string> Kinds { get; set; } = [];
 }
 
 public sealed class PackagePart

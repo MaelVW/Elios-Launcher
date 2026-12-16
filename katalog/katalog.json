@@ -156,6 +156,12 @@
         "url": "https://raw.githubusercontent.com/MaelVW/KI-Nexus/v1.22.0/scripts/install.ps1",
         "size": 16519,
         "sha256": "b4876ae6b837fde4711c36daa15bea5d71cdf33c57c221be225981fd07852595"
+      },
+      "modding": {
+        "folder": "mods",
+        "kinds": [
+          "tab"
+        ]
       }
     }
   ]
