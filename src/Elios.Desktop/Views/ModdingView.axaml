@@ -1,0 +1,77 @@
+<UserControl x:Class="Elios.App.ModdingView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Elios.App">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="40,28,40,40">
+            <TextBlock Text="MODDING" Classes="h1"/>
+            <TextBlock Classes="prose" MaxWidth="760" HorizontalAlignment="Left" Margin="0,6,0,22"
+                       Text="Verändere die Spiele nach deinem Geschmack. Ein Mod ist ein Ordner mit einer mod.json; Elios installiert Mods aus zip-Dateien, schaltet sie ein und aus und legt neue Mods mit Vorlage an."/>
+
+            <TextBlock Classes="meta" FontSize="16" IsVisible="{Binding NoGames}"
+                       Text="Keines deiner installierten Spiele unterstützt bis jetzt Mods. Spiele mit Mod-Unterstützung erscheinen hier, sobald sie installiert sind."/>
+
+            <ListBox Classes="chips" ItemsSource="{Binding Games}" SelectedItem="{Binding Selected}" Margin="0,0,0,12">
+            </ListBox>
+
+            <Border Padding="14,9" Margin="0,0,0,14" CornerRadius="2" BorderThickness="1" BorderBrush="{StaticResource LineStrong}" Background="#14ECE9E2"
+                    IsVisible="{Binding HasMessage}">
+                <TextBlock Text="{Binding Message}" Classes="prose" FontSize="15.5" Foreground="{StaticResource Paper}"/>
+            </Border>
+
+            <Grid IsVisible="{Binding HasGame}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="360"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,28,0">
+                    <ContentControl Classes="section" Content="INSTALLIERTE MODS"/>
+                    <TextBlock Classes="meta" IsVisible="{Binding NoMods}"
+                               Text="Noch keine Mods. Installiere eines aus einer zip-Datei oder lege rechts ein neues an."/>
+                    <ItemsControl ItemsSource="{Binding ModList}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Classes="card" Padding="18,14" Margin="0,0,0,10">
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Classes="ghost small" Content="{Binding ToggleText}" Margin="0,0,8,0"
+                                                    Command="{Binding DataContext.ToggleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                                            <Button Classes="danger" Padding="12,6" FontSize="10.5" Content="{Binding RemoveText}"
+                                                    Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Mod.Name}" FontFamily="{StaticResource Serif}" FontSize="16.5" Foreground="{StaticResource Paper}"/>
+                                            <TextBlock Text="{Binding Meta}" Classes="tech" FontSize="12" Margin="0,3,0,4"/>
+                                            <TextBlock Text="{Binding Mod.Description}" Classes="meta" FontStyle="Normal" FontSize="14.5"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <ContentControl Classes="section" Content="WERKZEUGE"/>
+                    <Border Classes="card" Padding="18,16">
+                        <StackPanel>
+                            <Button Classes="primary small" Content="MOD INSTALLIEREN (ZIP)" Command="{Binding InstallZipCommand}" HorizontalAlignment="Stretch"/>
+                            <Button Classes="ghost" Content="MOD-ORDNER ÖFFNEN" Command="{Binding OpenFolderCommand}" Margin="0,10,0,0"/>
+                            <Button Classes="ghost" Content="ANLEITUNG FÜR MODDER" Command="{Binding DocsCommand}" Margin="0,10,0,0"/>
+                            <TextBlock Text="{Binding FolderText}" Classes="tech" FontSize="11.5" Margin="0,12,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <ContentControl Classes="section" Content="EIGENES MOD" Margin="0,22,0,14"/>
+                    <Border Classes="card" Padding="18,16">
+                        <StackPanel>
+                            <TextBlock Text="NAME" Classes="label"/>
+                            <TextBox Text="{Binding NewName, UpdateSourceTrigger=PropertyChanged}" MaxLength="60"/>
+                            <Button Classes="ghost" Content="ANLEGEN" Command="{Binding CreateCommand}" Margin="0,12,0,0"/>
+                            <TextBlock Classes="meta" FontSize="14" Margin="0,10,0,0"
+                                       Text="Legt einen Ordner mit mod.json und Anleitung an. Zum Weitergeben den Ordner als zip packen."/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

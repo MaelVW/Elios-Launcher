@@ -7,7 +7,7 @@ $out  = Join-Path $root 'dist\Elios'
 $offen = Get-Process EliosLauncher, elios -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$out*" }
 if ($offen) { throw "Elios läuft noch aus $out. Bitte zuerst schliessen, dann nochmals starten." }
 Remove-Item $out -Recurse -Force -ErrorAction SilentlyContinue
-foreach ($p in 'src\Elios.App', 'src\Elios.Cli') {
+foreach ($p in 'src\Elios.Desktop', 'src\Elios.Cli') {
     dotnet publish (Join-Path $root $p) -c Release -r $Runtime --self-contained true -o $out --nologo -v q
     if ($LASTEXITCODE) { throw "publish $p fehlgeschlagen" }
 }

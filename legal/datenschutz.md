@@ -8,7 +8,7 @@ Xiruprojekts (Kontaktadresse vor dem Release ergänzen). Kontakt vorerst über G
 
 ## Auf deinem Computer
 
-Auf deinem Computer speichert Elios: Einstellungen, die Liste deiner Spiele und eine Kopie des Katalogs (Ordner `%LOCALAPPDATA%\Elios`). Nichts davon wird an den Entwickler gesendet.
+Auf deinem Computer speichert Elios: Einstellungen, die Liste deiner Spiele und eine Kopie des Katalogs (Ordner `%LOCALAPPDATA%\Elios`, auf dem Mac `~/Library/Application Support/Elios`). Nichts davon wird an den Entwickler gesendet.
 
 ## Was beim Herunterladen passiert
 
@@ -31,7 +31,7 @@ Wenn du ein Konto anlegst, wird gespeichert:
 - deine Anmeldungen pro Gerät: Zeitpunkt, Name des Computers und IP-Adresse, damit du unter «Geräte» siehst, wo du angemeldet bist,
 - wann das Konto erstellt wurde und wann du dich zuletzt angemeldet hast.
 
-**In der Gemeinschaft:** Dein Anzeigename und dein Profilbild sind für alle angemeldeten Spieler sichtbar, ebenso deine Themen, Antworten und geteilten Werke (die Bilder der Werke sind über ihre Adresse öffentlich abrufbar). Deine Gefährten sehen zusätzlich, welches Spiel du gerade spielst und seit wann, aber nur wenn du das im Setup oder in den Einstellungen («Privatsphäre») einschaltest; ab Werk ist es aus. Freundschaftsanfragen sehen nur die beiden Beteiligten. Für den Beta-Test (noch nicht offen) wird gespeichert, für welche Spiele du dich anmeldest.
+**In der Gemeinschaft:** Dein Anzeigename und dein Profilbild sind für alle angemeldeten Spieler sichtbar, ebenso deine Themen, Antworten und geteilten Werke (die Bilder der Werke sind über ihre Adresse öffentlich abrufbar). Deine Gefährten sehen zusätzlich, welches Spiel du gerade spielst und seit wann, aber nur wenn du das im Setup oder in den Einstellungen («Privatsphäre») einschaltest; ab Werk ist es aus. Freundschaftsanfragen sehen nur die beiden Beteiligten. Meldest du dich für den Beta-Test eines Spiels an, speichert Elios dazu dein System (Windows oder macOS) und, falls du sie angibst, Angaben zum Rechner und eine Bemerkung. Das sieht nur Xiruprojekts, um Testversionen zu verteilen; «Abmelden» beim Beta-Test löscht diese Angaben.
 
 **Wo:** bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt (EU). Supabase verarbeitet die Daten nur im Auftrag von Xiruprojekts. Bestätigungs-Mails verschickt vorerst ebenfalls Supabase. Später sollen die Konten auf einen eigenen Server umziehen; das wird hier vorher angekündigt.
 
@@ -39,7 +39,7 @@ Wenn du ein Konto anlegst, wird gespeichert:
 
 **Wie lange:** bis du das Konto löschst. «Konto löschen» in Elios entfernt Konto, Profil, Profilbild, Themen, Antworten, Werke und Freundschaften sofort. Einzelne Beiträge und Werke kannst du jederzeit selbst löschen. Technische Protokolle beim Anbieter werden nach kurzer Zeit automatisch gelöscht.
 
-**Auf deinem Computer:** Die Anmeldung liegt verschlüsselt in `%LOCALAPPDATA%\Elios\konto.dat`, lesbar nur für deinen Windows-Benutzer. Abmelden löscht sie.
+**Auf deinem Computer:** Die Anmeldung liegt in `konto.dat` im Elios-Ordner: unter Windows verschlüsselt und nur für deinen Windows-Benutzer lesbar, auf dem Mac als Datei, die nur dein Benutzer lesen darf. Abmelden löscht sie.
 
 ## Deine Rechte
 

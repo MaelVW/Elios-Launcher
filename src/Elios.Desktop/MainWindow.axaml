@@ -1,0 +1,216 @@
+<Window x:Class="Elios.App.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Elios.App"
+        Title="Elios Launcher" Width="1280" Height="820" MinWidth="1020" MinHeight="660"
+        WindowStartupLocation="CenterScreen" Icon="/Assets/elios.ico"
+        Background="{StaticResource Ink0}" Foreground="{StaticResource Fg}"
+        FontFamily="{StaticResource Body}" FontSize="15" UseLayoutRounding="True">
+    <Window.Styles>
+        <Style Selector="Button.frame:pointerover /template/ Border#b"><Setter Property="BorderBrush" Value="{StaticResource Paper}"/></Style>
+        <Style Selector="TextBlock.prose.serif">
+            <Setter Property="FontFamily" Value="{StaticResource Serif}"/>
+            <Setter Property="Foreground" Value="{StaticResource Paper}"/>
+        </Style>
+    </Window.Styles>
+    <Grid>
+        <!-- ============ Hintergrund: Tinte, ein schwaches Licht von oben, ein ruhendes Siegel ============ -->
+        <Grid IsHitTestVisible="False" ClipToBounds="True">
+            <Rectangle>
+                <Rectangle.Fill>
+                    <RadialGradientBrush Center="50%,-10%" GradientOrigin="50%,-10%" RadiusX="70%" RadiusY="60%">
+                        <GradientStop Color="#1C1C1C" Offset="0"/>
+                        <GradientStop Color="#000A0A0A" Offset="1"/>
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <local:SigilRing Width="860" Height="860" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-320,-360" Stroke="#0FECE9E2"/>
+            <Rectangle>
+                <Rectangle.Fill>
+                    <RadialGradientBrush RadiusX="75%" RadiusY="75%">
+                        <GradientStop Color="#00000000" Offset="0.6"/>
+                        <GradientStop Color="#A0000000" Offset="1"/>
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </Grid>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="78"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="38"/>
+            </Grid.RowDefinitions>
+
+            <!-- ============ Kopf ============ -->
+            <DockPanel Margin="26,0,28,0" LastChildFill="False">
+                <Grid DockPanel.Dock="Left" Width="48" Height="48" VerticalAlignment="Center">
+                    <Ellipse Fill="Black" Stroke="{StaticResource Paper}" StrokeThickness="1.2">
+                    </Ellipse>
+                    <Ellipse Margin="3">
+                        <Ellipse.Fill><ImageBrush Source="/Assets/engel.png" Stretch="UniformToFill"/></Ellipse.Fill>
+                    </Ellipse>
+                </Grid>
+                <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center" Margin="14,0,0,0">
+                    <TextBlock Text="E&#x2009;L&#x2009;I&#x2009;O&#x2009;S" FontFamily="{StaticResource Serif}" FontSize="24" Foreground="{StaticResource Paper}" Margin="0,0,0,-1"/>
+                    <TextBlock Text="L&#x2009;A&#x2009;U&#x2009;N&#x2009;C&#x2009;H&#x2009;E&#x2009;R" Classes="label" FontSize="9.5" Margin="1,0,0,0"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Margin="40,0,0,0">
+                    <RadioButton Classes="nav" Content="BIBLIOTHEK" IsChecked="{Binding IsLibrary}" GroupName="nav"/>
+                    <RadioButton Classes="nav" Content="SHOP" IsChecked="{Binding IsShop}" GroupName="nav"/>
+                    <RadioButton Classes="nav" Content="GEMEINSCHAFT" IsChecked="{Binding IsCommunity}" GroupName="nav"/>
+                    <RadioButton Classes="nav" Content="MODDING" IsChecked="{Binding IsModding}" GroupName="nav"/>
+                    <RadioButton Classes="nav" Content="EINSTELLUNGEN" IsChecked="{Binding IsSettings}" GroupName="nav"/>
+                </StackPanel>
+                <Button DockPanel.Dock="Right" Classes="frame" Command="{Binding ShowAccountCommand}" Cursor="Hand" Margin="26,0,0,0"
+                        VerticalAlignment="Center" AutomationProperties.AutomationId="AccountButton">
+                    <Button.Template>
+                        <ControlTemplate>
+                            <Border x:Name="b" Background="Transparent" BorderBrush="{StaticResource LineStrong}" BorderThickness="1" CornerRadius="2" Padding="6,5,14,5">
+                                <StackPanel Orientation="Horizontal">
+                                    <Grid Width="28" Height="28">
+                                        <Ellipse Fill="#161616" Stroke="{StaticResource Paper}" StrokeThickness="1"/>
+                                        <TextBlock Text="{Binding Account.Initial}" FontFamily="{StaticResource Serif}" FontSize="13" Foreground="{StaticResource Paper}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Ellipse Margin="1">
+                                            <Ellipse.Fill><ImageBrush Source="{Binding Account.Avatar}" Stretch="UniformToFill"/></Ellipse.Fill>
+                                        </Ellipse>
+                                    </Grid>
+                                    <TextBlock Text="{Binding Account.HeaderText}" Classes="tech" FontSize="12.5" Foreground="{StaticResource Paper}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding CatalogInfo}" Classes="tech" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" MaxWidth="340"/>
+            </DockPanel>
+            <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{StaticResource FadeLine}"/>
+
+            <!-- ============ Seiten ============ -->
+            <local:LibraryView Grid.Row="1" IsVisible="{Binding IsLibrary}"/>
+            <local:ShopView Grid.Row="1" IsVisible="{Binding IsShop}"/>
+            <local:CommunityView Grid.Row="1" DataContext="{Binding Community}" IsVisible="{Binding $parent[Window].DataContext.IsCommunity}"/>
+            <local:ModdingView Grid.Row="1" DataContext="{Binding Modding}" IsVisible="{Binding $parent[Window].DataContext.IsModding}"/>
+            <local:SettingsView Grid.Row="1" IsVisible="{Binding IsSettings}"/>
+            <local:AccountView Grid.Row="1" DataContext="{Binding Account}" IsVisible="{Binding $parent[Window].DataContext.IsAccount}"/>
+
+            <!-- ============ Fusszeile ============ -->
+            <Rectangle Grid.Row="2" Height="1" VerticalAlignment="Top" Fill="{StaticResource FadeLine}"/>
+            <DockPanel Grid.Row="2" Margin="26,0,26,0">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="5" Height="5" Fill="{StaticResource Paper}" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                    <TextBlock Text="{Binding StatusRight}" Classes="tech" FontSize="12"/>
+                </StackPanel>
+                <Button DockPanel.Dock="Right" Classes="frame" Command="{Binding ShowProcessCommand}" Margin="0,0,26,0" Cursor="Hand"
+                        AutomationProperties.AutomationId="ProcessBar"
+                        IsVisible="{Binding Process.ShowBar, FallbackValue=False}">
+                    <Button.Template>
+                        <ControlTemplate>
+                            <Border x:Name="b" CornerRadius="2" Padding="12,4" Background="#10ECE9E2" BorderBrush="{StaticResource LineStrong}" BorderThickness="1">
+                                <StackPanel Orientation="Horizontal">
+                                    <local:SigilRing Classes="spin" Width="16" Height="16" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Process.BarText}" Classes="tech" Foreground="{StaticResource Paper}" FontSize="12" Margin="10,0,12,0" VerticalAlignment="Center"/>
+                                    <ProgressBar Width="120" Value="{Binding Process.Percent, Mode=OneWay}" Maximum="100" VerticalAlignment="Center"
+                                                 IsVisible="{Binding Process.IsRunning}"/>
+                                </StackPanel>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Copyright}" Classes="tech" FontSize="12" VerticalAlignment="Center"/>
+                    <TextBlock Text="  ·  " Classes="tech" FontSize="12" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding VersionText}" Classes="tech" FontSize="12" VerticalAlignment="Center"/>
+                    <Rectangle Width="1" Height="12" Fill="{StaticResource LineStrong}" Margin="18,0" VerticalAlignment="Center"/>
+                    <Button Classes="link" Content="Nutzungsbedingungen" Command="{Binding ShowDocCommand}" CommandParameter="terms"/>
+                    <Button Classes="link" Content="Datenschutz" Command="{Binding ShowDocCommand}" CommandParameter="privacy" Margin="18,0,0,0"/>
+                    <Button Classes="link" Content="Quellcode" Command="{Binding OpenUrlCommand}" CommandParameter="{Binding RepoUrl}" Margin="18,0,0,0"/>
+                    <Button Classes="link" Content="Kontakt" Command="{Binding OpenUrlCommand}" CommandParameter="{Binding ContactUrl}" Margin="18,0,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Grid>
+
+        <!-- ============ Ablauf (Dialog) ============ -->
+        <local:ProcessView DataContext="{Binding Process}"
+                           IsVisible="{Binding IsOpen, FallbackValue=False}"/>
+
+        <!-- ============ Anmeldepflicht: ohne Konto keine Nutzung ============ -->
+        <Grid Background="{StaticResource Ink0}" IsVisible="{Binding NeedsLogin}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="6*"/>
+            </Grid.ColumnDefinitions>
+            <Grid Background="#0E0E0E">
+                <local:SigilRing Width="620" Height="620" Stroke="#14ECE9E2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40">
+                    <Image Source="/Assets/engel.png" Width="210" Height="210" HorizontalAlignment="Center"/>
+                    <TextBlock Text="E&#x2009;L&#x2009;I&#x2009;O&#x2009;S" FontFamily="{StaticResource Serif}" FontSize="40" Foreground="{StaticResource Paper}" HorizontalAlignment="Center" Margin="0,28,0,2"/>
+                    <TextBlock Text="L&#x2009;A&#x2009;U&#x2009;N&#x2009;C&#x2009;H&#x2009;E&#x2009;R" Classes="label" FontSize="11" HorizontalAlignment="Center"/>
+                    <TextBlock Classes="meta" FontSize="16" TextAlignment="Center" MaxWidth="380" Margin="0,22,0,0"
+                               Text="Melde dich an oder erstelle ein Konto, um auf jedem Gerät derselbe zu sein und in der Gemeinschaft mitzumachen."/>
+                    <Button Classes="ghost" Content="ALS GAST FORTFAHREN" Command="{Binding GuestCommand}" HorizontalAlignment="Center" Margin="0,24,0,0"
+                            AutomationProperties.AutomationId="Guest"/>
+                    <TextBlock Classes="meta" FontSize="14" TextAlignment="Center" MaxWidth="360" Margin="0,10,0,0"
+                               Text="Als Gast spielst du alle kostenlosen Spiele, ohne Konto und ohne dass Elios Daten über dich an einen Server sendet."/>
+                </StackPanel>
+                <Rectangle Width="1" HorizontalAlignment="Right" Fill="{StaticResource Line}"/>
+            </Grid>
+            <local:AccountView Grid.Column="1" DataContext="{Binding Account}" VerticalAlignment="Center"/>
+            <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,16">
+                <TextBlock Text="{Binding Copyright}" Classes="tech" FontSize="12" VerticalAlignment="Center"/>
+                <Button Classes="link" Content="Nutzungsbedingungen" Command="{Binding ShowDocCommand}" CommandParameter="terms" Margin="22,0,0,0"/>
+                <Button Classes="link" Content="Datenschutz" Command="{Binding ShowDocCommand}" CommandParameter="privacy" Margin="18,0,0,0"/>
+                <Button Classes="link" Content="Beenden" Command="{Binding QuitCommand}" Margin="18,0,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ============ Willkommen: Nutzungsbedingungen akzeptieren ============ -->
+        <Grid Background="#F4050505" IsVisible="{Binding NeedsTerms}">
+            <ContentControl Classes="plate" Width="620" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Border Background="#121212" BorderBrush="#3C3C3C" BorderThickness="1" CornerRadius="2" Padding="44,36">
+                    <StackPanel>
+                        <Image Source="/Assets/engel.png" Width="104" Height="104" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Willkommen bei Elios" FontFamily="{StaticResource Serif}" FontSize="30" Foreground="{StaticResource Paper}" HorizontalAlignment="Center" Margin="0,22,0,10"/>
+                        <TextBlock Classes="prose" TextAlignment="Center"
+                                   Text="Bevor du Spiele holst, lies bitte die Nutzungsbedingungen und die Hinweise zum Datenschutz. Als Gast sendet Elios keine Daten über dich; mit Konto steht im Datenschutz genau, was gespeichert wird."/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,22">
+                            <Button Classes="link" FontSize="13" Content="Nutzungsbedingungen lesen" Command="{Binding ShowDocCommand}" CommandParameter="terms"/>
+                            <TextBlock Text="   ·   " Classes="tech"/>
+                            <Button Classes="link" FontSize="13" Content="Datenschutz lesen" Command="{Binding ShowDocCommand}" CommandParameter="privacy"/>
+                        </StackPanel>
+                        <CheckBox IsChecked="{Binding TermsChecked}" HorizontalAlignment="Center" AutomationProperties.AutomationId="TermsCheck">
+                            <TextBlock Text="Ich habe die Nutzungsbedingungen gelesen und akzeptiere sie." Foreground="{StaticResource Paper}" FontSize="16"/>
+                        </CheckBox>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,28,0,0">
+                            <Button Classes="ghost" Content="BEENDEN" Command="{Binding QuitCommand}" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                            <Button Classes="primary" Content="AKZEPTIEREN" Command="{Binding AcceptTermsCommand}" AutomationProperties.AutomationId="AcceptTerms"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </ContentControl>
+        </Grid>
+
+        <!-- ============ Lesefenster für Texte ============ -->
+        <Grid Background="#F2050505" IsVisible="{Binding DocVisible}">
+            <ContentControl Classes="plate" Width="780" Margin="0,56" HorizontalAlignment="Center">
+                <Border Background="#121212" BorderBrush="#3C3C3C" BorderThickness="1" CornerRadius="2">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="40,26,30,14">
+                            <Button DockPanel.Dock="Right" Classes="ghost small" Content="SCHLIESSEN" Command="{Binding CloseDocCommand}" VerticalAlignment="Center" AutomationProperties.AutomationId="CloseDoc"/>
+                            <TextBlock Text="{Binding DocTitle}" FontFamily="{StaticResource Serif}" FontSize="26" Foreground="{StaticResource Paper}"/>
+                        </DockPanel>
+                        <Rectangle DockPanel.Dock="Top" Height="1" Fill="{StaticResource FadeLine}" Margin="40,0"/>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="40,18,40,30">
+                            <ItemsControl ItemsSource="{Binding DocBlocks}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Classes="prose" Classes.serif="{Binding Serif}" Text="{Binding Text}" FontSize="{Binding Size}" Margin="{Binding Margin}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </ContentControl>
+        </Grid>
+    </Grid>
+</Window>

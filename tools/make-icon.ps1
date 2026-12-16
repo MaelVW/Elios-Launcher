@@ -1,6 +1,6 @@
 # Zeichnet das Elios-Icon: ein "biblisch akkurater" Engel (Seraph mit sechs Flügeln,
 # zwei Ophanim-Ringe voller Augen, ein Auge in der Mitte), schwarz-weiss mit hohem Kontrast.
-# Schreibt src\Elios.App\elios.ico, src\Elios.App\Assets\engel.png und docs\bilder\icon.png.
+# Schreibt src\Elios.Desktop\Assets\elios.ico, src\Elios.Desktop\Assets\engel.png und docs\bilder\icon.png.
 # Aufruf: pwsh -STA -File .\tools\make-icon.ps1
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationCore, WindowsBase
@@ -116,8 +116,8 @@ for ($i = 0; $i -lt $sizes.Count; $i++) {
 }
 foreach ($p in $pngs) { $bw.Write($p) }
 $bw.Flush()
-New-Item -ItemType Directory -Force "$root\src\Elios.App\Assets", "$root\docs\bilder" | Out-Null
-[IO.File]::WriteAllBytes("$root\src\Elios.App\elios.ico", $ico.ToArray())
-[IO.File]::WriteAllBytes("$root\src\Elios.App\Assets\engel.png", $pngs[0])
+New-Item -ItemType Directory -Force "$root\src\Elios.Desktop\Assets", "$root\docs\bilder" | Out-Null
+[IO.File]::WriteAllBytes("$root\src\Elios.Desktop\Assets\elios.ico", $ico.ToArray())
+[IO.File]::WriteAllBytes("$root\src\Elios.Desktop\Assets\engel.png", $pngs[0])
 [IO.File]::WriteAllBytes("$root\docs\bilder\icon.png", (Render-Png 512 $false))
-Write-Host "Icon geschrieben: src\Elios.App\elios.ico"
+Write-Host "Icon geschrieben: src\Elios.Desktop\Assets\elios.ico"

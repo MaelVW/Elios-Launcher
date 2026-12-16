@@ -1,0 +1,165 @@
+<UserControl x:Class="Elios.App.AccountView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Elios.App">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="46,30,46,40" MaxWidth="760">
+            <TextBlock Text="KONTO" Classes="h1"/>
+            <TextBlock Classes="meta" FontSize="16" Margin="0,4,0,24"
+                       Text="Ein Konto ist freiwillig und kostenlos. Damit bist du auf jedem Gerät derselbe und kannst in der Gemeinschaft mitmachen. Spielen geht auch als Gast."/>
+
+            <TextBlock Classes="prose" Text="Konten sind in dieser Elios-Version noch nicht eingerichtet."
+                       IsVisible="{Binding !Configured}"/>
+
+            <!-- Meldung -->
+            <Border Padding="16,11" Margin="0,0,0,16" CornerRadius="2" BorderThickness="1" IsVisible="{Binding HasMessage}" Classes="msg" Classes.error="{Binding MessageIsError}">
+                <TextBlock Text="{Binding Message}" Classes="prose" FontSize="16" Foreground="{StaticResource Paper}"/>
+            </Border>
+
+            <!-- Anmelden / Registrieren -->
+            <Border Classes="card" Padding="28,24" IsVisible="{Binding ShowForms}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <RadioButton Classes="nav" Content="ANMELDEN" Height="34" Margin="-15,0,0,0"
+                                     IsChecked="{Binding !IsRegister}"/>
+                        <RadioButton Classes="nav" Content="REGISTRIEREN" Height="34" IsChecked="{Binding IsRegister}"/>
+                    </StackPanel>
+                    <TextBlock Text="E-MAIL" Classes="label"/>
+                    <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,14" AutomationProperties.AutomationId="Email"/>
+                    <TextBlock Text="PASSWORT" Classes="label"/>
+                    <TextBox x:Name="Pw" PasswordChar="●" Text="{Binding Password}" Margin="0,0,0,14" AutomationProperties.AutomationId="Password"/>
+                    <StackPanel IsVisible="{Binding IsRegister}">
+                        <TextBlock Text="ANZEIGENAME" Classes="label"/>
+                        <TextBox Text="{Binding NameInput, UpdateSourceTrigger=PropertyChanged}" MaxLength="40" Margin="0,0,0,16"/>
+                        <CheckBox IsChecked="{Binding Consent}" Margin="0,0,0,8">
+                            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Fg}" FontSize="15.5"
+                                       Text="Ich bin einverstanden, dass Elios für mein Konto E-Mail, Anzeigename, Profilbild und Anmeldungen bei Supabase (Server in Frankfurt) speichert, wie im Datenschutz beschrieben."/>
+                        </CheckBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button Classes="primary" Content="{Binding SubmitText}" Command="{Binding SubmitCommand}" IsDefault="True" AutomationProperties.AutomationId="Submit"/>
+                        <TextBlock Text="arbeitet …" Classes="tech" VerticalAlignment="Center" Margin="18,0,0,0" IsVisible="{Binding Busy}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Zwei-Faktor-Code bei der Anmeldung -->
+            <Border Classes="card" Padding="28,24" IsVisible="{Binding NeedsCode}">
+                <StackPanel>
+                    <ContentControl Classes="section" Content="ZWEI-FAKTOR-CODE"/>
+                    <TextBlock Classes="prose" Text="Öffne deine Authenticator-App und gib den sechsstelligen Code für Elios ein."/>
+                    <TextBox Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}" Width="200" HorizontalAlignment="Left" FontSize="22" Margin="0,16,0,18" MaxLength="7"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Classes="ghost" Content="ABBRECHEN" Command="{Binding CancelCodeCommand}" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <Button Classes="primary" Content="BESTÄTIGEN" Command="{Binding VerifyCodeCommand}" IsDefault="True"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Angemeldet -->
+            <StackPanel IsVisible="{Binding SignedIn}">
+                <Border Classes="card" Padding="28,24" Margin="0,0,0,16">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Left" Width="120" Margin="0,0,28,0">
+                            <Grid Width="112" Height="112">
+                                <Ellipse Fill="#161616" Stroke="{StaticResource Paper}" StrokeThickness="1"/>
+                                <TextBlock Text="{Binding Initial}" FontFamily="{StaticResource Serif}" FontSize="44" Foreground="{StaticResource Paper}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Ellipse Margin="3">
+                                    <Ellipse.Fill><ImageBrush Source="{Binding Avatar}" Stretch="UniformToFill"/></Ellipse.Fill>
+                                </Ellipse>
+                            </Grid>
+                            <Button Classes="ghost small" Content="BILD ÄNDERN" Command="{Binding ChangeAvatarCommand}" Margin="0,12,0,0"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="ANZEIGENAME" Classes="label"/>
+                            <DockPanel Margin="0,0,0,16">
+                                <Button DockPanel.Dock="Right" Classes="ghost" Content="SPEICHERN" Command="{Binding SaveNameCommand}" Margin="10,0,0,0"/>
+                                <TextBox Text="{Binding NameInput, UpdateSourceTrigger=PropertyChanged}" MaxLength="40"/>
+                            </DockPanel>
+                            <TextBlock Text="E-MAIL" Classes="label"/>
+                            <TextBlock Text="{Binding EmailText}" Classes="value"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Border Classes="card" Padding="28,22" Margin="0,0,0,16">
+                    <StackPanel>
+                        <ContentControl Classes="section" Content="ZWEI-FAKTOR-SCHUTZ"/>
+                        <DockPanel IsVisible="{Binding TotpOn}">
+                            <Button DockPanel.Dock="Right" Classes="danger" Content="AUSSCHALTEN" Command="{Binding DisableTotpCommand}" VerticalAlignment="Center"/>
+                            <TextBlock Classes="prose" Text="Eingeschaltet. Bei jeder Anmeldung fragt Elios zusätzlich nach dem Code aus deiner Authenticator-App."/>
+                        </DockPanel>
+                        <DockPanel IsVisible="{Binding TotpIdle}">
+                            <Button DockPanel.Dock="Right" Classes="primary small" Content="EINSCHALTEN" Command="{Binding StartTotpCommand}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                            <TextBlock Classes="prose" Text="Freiwillig: Mit einer Authenticator-App (z.B. Aegis, 2FAS, Google oder Microsoft Authenticator) schützt ein zweiter Code dein Konto, auch wenn jemand dein Passwort kennt."/>
+                        </DockPanel>
+                        <Grid IsVisible="{Binding Enrolling}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="196" Height="196" Background="White" Padding="12" Margin="0,0,26,0" VerticalAlignment="Top" IsVisible="{Binding HasQr}">
+                                <Viewbox>
+                                    <Grid Width="{Binding QrSize}" Height="{Binding QrSize}">
+                                        <Path Data="{Binding QrGeometry}" Stroke="{Binding QrStroke}" Fill="{Binding QrFill}" StrokeThickness="1"/>
+                                    </Grid>
+                                </Viewbox>
+                            </Border>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Classes="prose" Text="1. Scanne den Code mit deiner Authenticator-App oder tippe den Schlüssel ab."/>
+                                <TextBlock Text="{Binding Secret}" Classes="value" TextWrapping="Wrap" Margin="0,8,0,14"/>
+                                <TextBlock Classes="prose" Text="2. Gib den sechsstelligen Code aus der App ein."/>
+                                <TextBox Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}" Width="180" HorizontalAlignment="Left" FontSize="20" Margin="0,10,0,16" MaxLength="7"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Classes="ghost" Content="ABBRECHEN" Command="{Binding CancelTotpCommand}" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                    <Button Classes="primary small" Content="BESTÄTIGEN" Command="{Binding ConfirmTotpCommand}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card" Padding="28,22" Margin="0,0,0,16">
+                    <StackPanel>
+                        <ContentControl Classes="section" Content="GERÄTE"/>
+                        <ItemsControl ItemsSource="{Binding Devices}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,0,0,10">
+                                        <Button DockPanel.Dock="Right" Classes="ghost small" Content="ABMELDEN" VerticalAlignment="Center"
+                                                Command="{Binding DataContext.EndDeviceCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                                IsVisible="{Binding !Current}"/>
+                                        <StackPanel>
+                                            <TextBlock FontFamily="{StaticResource Serif}" FontSize="15.5" Foreground="{StaticResource Paper}">
+                                                <Run Text="{Binding Name, Mode=OneWay}"/>
+                                                <Run Text="{Binding Current, Mode=OneWay, Converter={x:Static local:ThisDeviceConverter.Instance}}" Foreground="{StaticResource Muted}"/>
+                                            </TextBlock>
+                                            <TextBlock Classes="tech" FontSize="12.5" Text="{Binding LastActive, StringFormat='zuletzt aktiv {0:dd.MM.yyyy HH:mm}'}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Classes="ghost" Content="ALLE ANDEREN GERÄTE ABMELDEN" Command="{Binding SignOutOthersCommand}" HorizontalAlignment="Left" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Classes="ghost" Content="ABMELDEN" Command="{Binding SignOutCommand}" Margin="0,0,14,0"/>
+                    <Button Classes="danger" Content="KONTO LÖSCHEN" Command="{Binding AskDeleteCommand}"/>
+                </StackPanel>
+                <Border Margin="0,16,0,0" Padding="20,16" CornerRadius="2" Background="#1C8E3A36" BorderBrush="#6E3532" BorderThickness="1"
+                        IsVisible="{Binding ConfirmDelete}">
+                    <StackPanel>
+                        <TextBlock Classes="prose" Foreground="{StaticResource Paper}"
+                                   Text="Konto, Profil, Profilbild, deine Themen, Antworten, Werke und Gefährten werden endgültig gelöscht. Deine installierten Spiele bleiben."/>
+                        <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                            <Button Classes="ghost" Content="ABBRECHEN" Command="{Binding CancelDeleteCommand}" Margin="0,0,14,0"/>
+                            <Button Classes="danger" Content="ENDGÜLTIG LÖSCHEN" Command="{Binding ConfirmDeleteCommand}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

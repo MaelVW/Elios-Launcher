@@ -1,0 +1,118 @@
+<UserControl x:Class="Elios.App.ShopView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Elios.App">
+    <UserControl.Styles>
+        <Style Selector="Border.shopcard">
+            <Setter Property="Background" Value="{StaticResource Ink1T}"/>
+            <Setter Property="BorderBrush" Value="#262626"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="RenderTransform" Value="translateY(0px)"/>
+            <Setter Property="Transitions">
+                <Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.25"/></Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.shopcard:pointerover">
+            <Setter Property="BorderBrush" Value="#8A8A8A"/>
+            <Setter Property="RenderTransform" Value="translateY(-4px)"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="46,30,46,40">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="SHOP" Classes="h1"/>
+                <TextBlock Text="Spiele von Xiruprojekts. Alle kostenlos, geprüft und ohne Umwege installiert." Classes="meta" FontSize="16"
+                           VerticalAlignment="Bottom" Margin="20,0,0,7"/>
+            </StackPanel>
+
+            <TextBlock Text="Kein Katalog geladen. Trage in den Einstellungen eine Katalog-Adresse ein." Classes="meta" FontSize="16" Margin="0,30,0,0"
+                       IsVisible="{Binding ShopEmpty}"/>
+
+            <!-- Im Fokus -->
+            <Grid Height="380" Margin="0,22,0,0" DataContext="{Binding Featured}"
+                  IsVisible="{Binding !$parent[UserControl].DataContext.ShopEmpty}">
+                <Border CornerRadius="2" Background="{Binding TileBrush}"/>
+                <Border CornerRadius="2">
+                    <Border.Background><ImageBrush Source="{Binding BannerImage}" Stretch="UniformToFill"/></Border.Background>
+                </Border>
+                <Border CornerRadius="2">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                            <GradientStop Color="#F80A0A0A" Offset="0"/>
+                            <GradientStop Color="#E00A0A0A" Offset="0.42"/>
+                            <GradientStop Color="#300A0A0A" Offset="0.8"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <Border CornerRadius="2" BorderThickness="1" BorderBrush="#33ECE9E2"/>
+                    <Path Data="M0,10 L0,0 L10,0" Stroke="{StaticResource Paper}" StrokeThickness="1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-7,-7,0,0"/>
+                    <Path Data="M0,0 L10,0 L10,10" Stroke="{StaticResource Paper}" StrokeThickness="1" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-7,-7,0"/>
+                    <Path Data="M0,0 L0,10 L10,10" Stroke="{StaticResource Paper}" StrokeThickness="1" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-7,0,0,-7"/>
+                    <Path Data="M10,0 L10,10 L0,10" Stroke="{StaticResource Paper}" StrokeThickness="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-7,-7"/>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Margin="48,0,0,0" MaxWidth="560">
+                    <TextBlock Text="I&#x2009;M&#x2002;F&#x2009;O&#x2009;K&#x2009;U&#x2009;S" Classes="label" Foreground="{StaticResource Paper}" FontSize="11"/>
+                    <TextBlock Text="{Binding Title}" FontFamily="{StaticResource Serif}" FontSize="50" Foreground="{StaticResource Paper}" Margin="0,4,0,0"/>
+                    <TextBlock Text="{Binding TagLine}" Classes="meta" Foreground="{StaticResource Paper}" FontSize="16" Margin="0,0,0,12"/>
+                    <TextBlock Text="{Binding ShortDescription}" Classes="prose" MaxHeight="78" TextTrimming="WordEllipsis"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
+                        <Button Classes="primary" Content="{Binding ShopButtonText}" AutomationProperties.AutomationId="FeaturedGet"
+                                Command="{Binding DataContext.ShopCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                        <TextBlock Classes="meta" FontSize="16" VerticalAlignment="Center" Margin="20,0,0,0">
+                            <Run Text="Kostenlos  ·  "/><Run Text="{Binding SizeText, Mode=OneWay}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <ContentControl Classes="section" Content="ALLE SPIELE" Margin="0,38,0,18"
+                            IsVisible="{Binding !ShopEmpty}"/>
+            <ItemsControl ItemsSource="{Binding ShopGames}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Classes="shopcard" Width="330" Margin="0,0,22,22" AutomationProperties.Name="{Binding Title}">
+                            <StackPanel>
+                                <Grid Height="168">
+                                    <Border CornerRadius="2,2,0,0" Background="{Binding TileBrush}"/>
+                                    <TextBlock Text="{Binding Initials}" FontFamily="{StaticResource Serif}" FontSize="64" Foreground="#26ECE9E2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Border CornerRadius="2,2,0,0">
+                                        <Border.Background><ImageBrush Source="{Binding BannerImage}" Stretch="UniformToFill"/></Border.Background>
+                                    </Border>
+                                    <Border CornerRadius="2,2,0,0">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                                <GradientStop Color="#000B0A0D" Offset="0.5"/>
+                                                <GradientStop Color="#D0101010" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                </Grid>
+                                <StackPanel Margin="20,14,20,18">
+                                    <TextBlock Text="{Binding Title}" FontFamily="{StaticResource Serif}" FontSize="21" Foreground="{StaticResource Paper}"/>
+                                    <TextBlock Text="{Binding TagLine}" Classes="meta" Foreground="{StaticResource Paper}" FontSize="14"/>
+                                    <TextBlock Text="{Binding ShortDescription}" Classes="meta" FontStyle="Normal" FontSize="14.5" Margin="0,8,0,0"
+                                               Height="62" TextTrimming="WordEllipsis"/>
+                                    <DockPanel Margin="0,14,0,0">
+                                        <Button DockPanel.Dock="Right" Classes="primary small" Content="{Binding ShopButtonText}"
+                                                Command="{Binding DataContext.ShopCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                                IsVisible="{Binding ShopIsGet}"/>
+                                        <Button DockPanel.Dock="Right" Classes="ghost small" Content="{Binding ShopButtonText}"
+                                                Command="{Binding DataContext.ShopCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                                IsVisible="{Binding !ShopIsGet}"/>
+                                        <TextBlock Classes="meta" FontSize="14" VerticalAlignment="Center">
+                                            <Run Text="Kostenlos  ·  "/><Run Text="{Binding SizeText, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </DockPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

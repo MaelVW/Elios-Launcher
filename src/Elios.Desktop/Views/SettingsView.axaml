@@ -1,0 +1,77 @@
+<UserControl x:Class="Elios.App.SettingsView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="40,28,40,40" Width="820" HorizontalAlignment="Left">
+            <TextBlock Text="EINSTELLUNGEN" Classes="h1"/>
+            <TextBlock Classes="meta" FontSize="15" Margin="0,4,0,24">
+                <Run Text="Gespeichert in"/> <Run Text="{Binding DataDirText, Mode=OneWay}"/>
+            </TextBlock>
+
+            <Border Classes="card" Margin="0,0,0,16">
+                <StackPanel>
+                    <ContentControl Classes="section" Content="INSTALLATIONSORDNER"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Classes="ghost" Content="DURCHSUCHEN" Command="{Binding BrowseInstallDirCommand}" Margin="10,0,0,0"/>
+                        <TextBox Text="{Binding SetInstallDir, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DockPanel>
+                    <TextBlock Classes="meta" Margin="4,8,0,0" Text="Neue Spiele landen hier, jedes in einem eigenen Ordner. Keine Adminrechte nötig. Installierte Spiele bleiben, wo sie sind."/>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card" Margin="0,0,0,16">
+                <StackPanel>
+                    <ContentControl Classes="section" Content="KATALOG"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Classes="ghost" Content="DATEI …" Command="{Binding BrowseCatalogCommand}" Margin="10,0,0,0"/>
+                        <TextBox Text="{Binding SetCatalog, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DockPanel>
+                    <TextBlock Classes="meta" Margin="4,8,0,0" Text="Die Liste aller Spiele (katalog.json): eine https://-Adresse oder eine lokale Datei zum Testen."/>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card" Margin="0,0,0,16">
+                <StackPanel>
+                    <ContentControl Classes="section" Content="DOWNLOAD-LIMIT"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox Text="{Binding SetLimit, UpdateSourceTrigger=PropertyChanged}" Width="140"/>
+                        <TextBlock Text="KB/s   (0 = unbegrenzt)" Classes="meta" FontSize="15" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card" Margin="0,0,0,16">
+                <StackPanel>
+                    <ContentControl Classes="section" Content="PRIVATSPHÄRE"/>
+                    <CheckBox IsChecked="{Binding SetSharePlaying}" AutomationProperties.AutomationId="SharePlaying">
+                        <TextBlock Text="Meinen Gefährten zeigen, welches Spiel ich gerade spiele" Foreground="{StaticResource Paper}" FontSize="16"/>
+                    </CheckBox>
+                    <TextBlock Classes="meta" Margin="32,6,0,0" Text="Aus: Elios meldet beim Spielen nichts an den Server. Name, Profilbild und deine Beiträge sind davon nicht betroffen."/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button Classes="primary" Content="SPEICHERN" Command="{Binding SaveSettingsCommand}" MinWidth="180"/>
+                <Button Classes="ghost" Content="KATALOG NEU LADEN" Command="{Binding ReloadCommand}" Margin="14,0,0,0" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding SettingsMessage}" Classes="meta" Foreground="{StaticResource Paper}" FontSize="15" VerticalAlignment="Center" Margin="18,0,0,0" MaxWidth="300"/>
+            </StackPanel>
+
+            <Border Classes="card" Margin="0,28,0,16">
+                <StackPanel>
+                    <ContentControl Classes="section" Content="SCHUTZ"/>
+                    <TextBlock Classes="prose" FontSize="16"
+                               Text="Elios lädt Spiele nur über HTTPS, prüft jede Datei mit ihrer SHA-256-Prüfsumme aus dem Katalog und richtet sie ohne Adminrechte ein. Ein Update ersetzt die alte Version erst, wenn die neue vollständig geladen und geprüft ist. Die Schutzfunktionen des Systems bleiben unangetastet."/>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+                <StackPanel>
+                    <ContentControl Classes="section" Content="ÜBER"/>
+                    <TextBlock Classes="prose" FontSize="16">
+                        <Run Text="{Binding VersionText, Mode=OneWay}"/><Run Text="  ·  Kommandozeile: elios help"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

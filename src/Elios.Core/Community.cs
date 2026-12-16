@@ -10,7 +10,9 @@ public sealed record WorkItem(long Id, string GameId, string Title, string Image
 public sealed record FriendItem(string Id, string Name, string? AvatarUrl, string State, string? Playing, DateTime? PlayingSince);
 public sealed record PlayerItem(string Id, string Name, string? AvatarUrl);
 
-/// <summary>Gemeinschaft: Diskussionen, Werke, Gefährten, "spielt gerade" und (vorbereitet) Beta-Anmeldung.</summary>
+public sealed record BetaSignup(string GameId, string Platform, string Hardware, string Note, DateTime Created);
+
+/// <summary>Gemeinschaft: Diskussionen, Werke, Gefährten, "spielt gerade" und Beta-Anmeldung.</summary>
 public sealed partial class AccountClient
 {
     const string Author = "author,profiles(display_name,avatar_path)";
@@ -106,9 +108,19 @@ public sealed partial class AccountClient
         catch (EliosException) { }
     }
 
-    // ---------------------------------------------------------------- Beta-Test (vorbereitet)
+    // ---------------------------------------------------------------- Beta-Test
 
-    public Task JoinBetaAsync(string gameId, CancellationToken ct = default) => AuthedAsync(HttpMethod.Post, "/rest/v1/beta_signups", new { game_id = gameId }, ct);
+    /// <summary>Die eigenen Anmeldungen zum Beta-Test.</summary>
+    public async Task<List<BetaSignup>> GetMyBetaAsync(CancellationToken ct = default)
+    {
+        if (!SignedIn) return [];
+        var rows = await AuthedAsync(HttpMethod.Get, "/rest/v1/beta_signups?select=game_id,platform,hardware,note,created_at", null, ct) as JsonArray ?? [];
+        return rows.Select(r => new BetaSignup(Str(r!, "game_id"), Str(r!, "platform"), Str(r!, "hardware"), Str(r!, "note"), Time(r!, "created_at"))).ToList();
+    }
+
+    /// <summary>Für den Beta-Test eines Spiels anmelden (Formular: System, Rechner, Bemerkung, Einverständnis).</summary>
+    public Task JoinBetaAsync(string gameId, string platform, string hardware, string note, CancellationToken ct = default) =>
+        AuthedAsync(HttpMethod.Post, "/rest/v1/beta_signups", new { game_id = gameId, platform, hardware = hardware.Trim(), note = note.Trim(), accepted = true }, ct);
     public Task LeaveBetaAsync(string gameId, CancellationToken ct = default) => AuthedAsync(HttpMethod.Delete, $"/rest/v1/beta_signups?game_id=eq.{Uri.EscapeDataString(gameId)}", null, ct);
 
     // ---------------------------------------------------------------- Hilfen

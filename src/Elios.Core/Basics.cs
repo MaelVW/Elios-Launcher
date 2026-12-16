@@ -109,6 +109,14 @@ public static class Paths
 
     public static string Normalize(string rel) => rel.Replace('\\', '/');
 
+    /// <summary>Umgebungsvariablen (%VAR%) und ~ (Benutzerordner) auflösen.</summary>
+    public static string Expand(string path)
+    {
+        var p = Environment.ExpandEnvironmentVariables(path);
+        if (p == "~" || p.StartsWith("~/")) p = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), p.TrimStart('~', '/'));
+        return Path.GetFullPath(p);
+    }
+
     /// <summary>Löscht einen Ordner, auch mit schreibgeschützten Dateien. Fehler werden ignoriert, wenn quiet.</summary>
     public static void DeleteDir(string dir, bool quiet = false)
     {

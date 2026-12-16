@@ -1,0 +1,161 @@
+<UserControl x:Class="Elios.App.ProcessView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Elios.App">
+    <UserControl.Styles>
+        <Style Selector="Rectangle.link"><Setter Property="Fill" Value="{StaticResource LineStrong}"/></Style>
+        <Style Selector="Rectangle.link.lit"><Setter Property="Fill" Value="{StaticResource Paper}"/></Style>
+        <Style Selector="Ellipse.step"><Setter Property="StrokeThickness" Value="1"/><Setter Property="Fill" Value="#0C0C0C"/><Setter Property="Stroke" Value="{StaticResource LineStrong}"/></Style>
+        <Style Selector="Ellipse.step.done"><Setter Property="Stroke" Value="{StaticResource Paper}"/></Style>
+        <Style Selector="Ellipse.step.active"><Setter Property="Fill" Value="{StaticResource Paper}"/><Setter Property="Stroke" Value="{StaticResource Paper}"/></Style>
+        <Style Selector="TextBlock.num"><Setter Property="Foreground" Value="{StaticResource Muted}"/></Style>
+        <Style Selector="TextBlock.num.done"><Setter Property="Foreground" Value="{StaticResource Paper}"/></Style>
+        <Style Selector="TextBlock.num.active"><Setter Property="Foreground" Value="#0A0A0A"/></Style>
+        <Style Selector="TextBlock.meta.lit"><Setter Property="Foreground" Value="{StaticResource Paper}"/></Style>
+    </UserControl.Styles>
+    <Grid Background="#E0050505">
+        <ContentControl Classes="plate" Width="700" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Border CornerRadius="2" BorderThickness="1" BorderBrush="#3C3C3C" Padding="36,30">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Color="#141414" Offset="0"/>
+                    <GradientStop Color="#0C0C0C" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.Effect><DropShadowEffect Color="Black" BlurRadius="50" OffsetX="0" OffsetY="0" Opacity="0.85"/></Border.Effect>
+            <StackPanel>
+                <!-- Kopf -->
+                <DockPanel>
+                    <local:SigilRing Classes="spin" DockPanel.Dock="Left" Width="50" Height="50" Margin="0,0,18,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Title}" FontFamily="{StaticResource Serif}" FontSize="26" Foreground="{StaticResource Paper}"/>
+                        <TextBlock Text="{Binding Subtitle}" Classes="meta" FontSize="16"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Stufen -->
+                <ItemsControl ItemsSource="{Binding Steps}" Margin="-10,28,-10,24">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="30"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Classes="link" Classes.lit="{Binding LeftLit}" Height="1" VerticalAlignment="Center" IsVisible="{Binding HasLeft}"/>
+                                <Rectangle Grid.Column="1" Classes="link" Classes.lit="{Binding RightLit}" Height="1" VerticalAlignment="Center" IsVisible="{Binding HasRight}"/>
+                                <Grid Grid.ColumnSpan="2" Width="30" Height="30">
+                                    <Ellipse Classes="step" Classes.done="{Binding IsDone}" Classes.active="{Binding IsActive}"/>
+                                    <TextBlock Text="{Binding Numeral}" FontFamily="{StaticResource Serif}" FontSize="11.5" HorizontalAlignment="Center" VerticalAlignment="Center" Classes="num" Classes.done="{Binding IsDone}" Classes.active="{Binding IsActive}"/>
+                                </Grid>
+                                <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Name}" HorizontalAlignment="Center" Margin="0,8,0,0" FontSize="14.5" Classes="meta" Classes.lit="{Binding !IsPending}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Rectangle Height="1" Fill="{StaticResource FadeLine}" Margin="0,0,0,22"/>
+
+                <!-- Vorbereiten -->
+                <StackPanel IsVisible="{Binding IsPrepare}">
+                    <TextBlock Text="{Binding Intro}" Classes="prose"/>
+                    <ContentControl Classes="section" Content="WAS MITKOMMT" Margin="0,22,0,12" IsVisible="{Binding ShowExtras}"/>
+                    <ItemsControl ItemsSource="{Binding Game.Extras}" IsVisible="{Binding ShowExtras}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding IsSelected}" IsEnabled="{Binding CanSelect}" Margin="0,0,0,10"
+                                          AutomationProperties.AutomationId="{Binding Extra.Id}" AutomationProperties.Name="{Binding Title}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" Foreground="{StaticResource Paper}" FontSize="16"/>
+                                        <TextBlock Text="{Binding Meta}" Classes="tech" FontSize="12.5"/>
+                                    </StackPanel>
+                                </CheckBox>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <CheckBox IsChecked="{Binding CreateShortcut}" Margin="0,8,0,0" AutomationProperties.AutomationId="Shortcut"
+                              IsVisible="{Binding ShowShortcut}">
+                        <TextBlock Text="Verknüpfung auf dem Desktop anlegen" Foreground="{StaticResource Paper}" FontSize="16"/>
+                    </CheckBox>
+                    <Border Margin="0,20,0,0" Padding="18,12" CornerRadius="2" Background="#50000000" BorderBrush="{StaticResource Line}" BorderThickness="1">
+                        <ItemsControl ItemsSource="{Binding Summary}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,3">
+                                        <TextBlock DockPanel.Dock="Left" Text="{Binding Key}" Width="120" Classes="meta" FontSize="15"/>
+                                        <TextBlock Text="{Binding Value}" FontFamily="{StaticResource Type}" FontSize="13.5" Foreground="{StaticResource Paper}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
+                </StackPanel>
+
+                <!-- Laufen -->
+                <Grid IsVisible="{Binding IsRunning}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <local:ProgressSeal Width="170" Height="170" Value="{Binding Percent}"/>
+                    <StackPanel Grid.Column="1" Margin="28,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding PhaseText}" FontFamily="{StaticResource Serif}" FontSize="24" Foreground="{StaticResource Paper}"/>
+                        <TextBlock Text="{Binding ItemText}" FontSize="17" Foreground="{StaticResource Paper}" TextWrapping="Wrap" Margin="0,2,0,6"/>
+                        <TextBlock Text="{Binding StatsText}" Classes="tech" FontSize="13" Foreground="{StaticResource Fg}"/>
+                        <ItemsControl ItemsSource="{Binding LogLines}" Margin="0,12,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{Binding}" Classes="tech" FontSize="11.5" Margin="0,1"/></DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Vollendet -->
+                <StackPanel IsVisible="{Binding IsDone}" HorizontalAlignment="Center">
+                    <TextBlock Text="❦" FontFamily="{StaticResource Sym}" FontSize="30" Foreground="{StaticResource Paper}" HorizontalAlignment="Center">
+                    </TextBlock>
+                    <TextBlock Text="Vollendet." FontFamily="{StaticResource Serif}" FontSize="30" Foreground="{StaticResource Paper}" HorizontalAlignment="Center" Margin="0,6,0,8"/>
+                    <TextBlock Text="{Binding DoneText}" Classes="prose" TextAlignment="Center" MaxWidth="520"/>
+                </StackPanel>
+
+                <!-- Unterbrochen -->
+                <Border IsVisible="{Binding IsFailed}" Padding="20,16" CornerRadius="2" Background="#1C8E3A36" BorderBrush="#6E3532" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Unterbrochen" FontFamily="{StaticResource Serif}" FontSize="20" Foreground="{StaticResource DangerLight}"/>
+                        <TextBlock Text="{Binding ErrorText}" Classes="prose" Foreground="{StaticResource Paper}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Knöpfe -->
+                <Grid Margin="0,28,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" IsVisible="{Binding IsPrepare}">
+                        <Button Classes="ghost" Content="{Binding LaterText}" Command="{Binding CancelCommand}" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <Button Classes="primary" Content="{Binding StartText}" Command="{Binding StartCommand}" AutomationProperties.AutomationId="Start"
+                                IsVisible="{Binding !IsRemoval}"/>
+                        <Button Classes="danger" Content="{Binding StartText}" Command="{Binding StartCommand}" AutomationProperties.AutomationId="Start" Padding="26,12"
+                                IsVisible="{Binding IsRemoval}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" IsVisible="{Binding IsRunning}">
+                        <Button Classes="ghost" Content="IM HINTERGRUND" Command="{Binding HideCommand}" Margin="0,0,14,0" AutomationProperties.AutomationId="Hide"/>
+                        <Button Classes="danger" Content="ABBRECHEN" Command="{Binding CancelCommand}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" IsVisible="{Binding IsDone}">
+                        <Button Classes="ghost" Content="SCHLIESSEN" Command="{Binding CloseCommand}" Margin="0,0,14,0" VerticalAlignment="Center" AutomationProperties.AutomationId="Close"/>
+                        <Button Classes="primary" Content="SPIELEN" Command="{Binding PlayCommand}" IsVisible="{Binding CanPlayAfter}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" IsVisible="{Binding IsFailed}">
+                        <Button Classes="ghost" Content="SCHLIESSEN" Command="{Binding CloseCommand}" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <Button Classes="primary" Content="ERNEUT VERSUCHEN" Command="{Binding RetryCommand}"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+        </ContentControl>
+    </Grid>
+</UserControl>

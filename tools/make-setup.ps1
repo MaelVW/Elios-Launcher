@@ -10,7 +10,7 @@ $ver = (Select-Xml -Path (Join-Path $root 'Directory.Build.props') -XPath '//Ver
 Add-Type -AssemblyName System.Drawing
 $bilder = Join-Path $root 'dist\setup-bilder'
 New-Item -ItemType Directory -Force $bilder | Out-Null
-$engel = [System.Drawing.Image]::FromFile((Join-Path $root 'src\Elios.App\Assets\engel.png'))
+$engel = [System.Drawing.Image]::FromFile((Join-Path $root 'src\Elios.Desktop\Assets\engel.png'))
 function New-Bild($w, $h, $size, $top, $file, [switch]$Titel) {
     $bmp = New-Object System.Drawing.Bitmap $w, $h, ([System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
     $g = [System.Drawing.Graphics]::FromImage($bmp)

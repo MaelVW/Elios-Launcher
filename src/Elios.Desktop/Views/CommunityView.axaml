@@ -1,0 +1,260 @@
+<UserControl x:Class="Elios.App.CommunityView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Elios.App">
+    <DockPanel Margin="40,28,40,20">
+        <!-- Kopf mit Reitern -->
+        <DockPanel DockPanel.Dock="Top">
+            <Button DockPanel.Dock="Right" Classes="ghost small" Content="AKTUALISIEREN" Command="{Binding RefreshCommand}" VerticalAlignment="Center"/>
+            <TextBlock Text="GEMEINSCHAFT" Classes="h1" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" Margin="30,0,0,0" Height="44" VerticalAlignment="Center">
+                <RadioButton Classes="nav" Content="DISKUSSIONEN" IsChecked="{Binding IsTalk}"/>
+                <RadioButton Classes="nav" Content="WERKE" IsChecked="{Binding IsWorks}"/>
+                <RadioButton Classes="nav" Content="GEFÄHRTEN" IsChecked="{Binding IsFriends}"/>
+                <RadioButton Classes="nav" Content="NEUIGKEITEN" IsChecked="{Binding IsNews}"/>
+            </StackPanel>
+        </DockPanel>
+        <Rectangle DockPanel.Dock="Top" Height="1" Fill="{StaticResource Line}" Margin="0,10,0,16"/>
+        <Border DockPanel.Dock="Top" Padding="14,9" Margin="0,0,0,14" CornerRadius="2" BorderThickness="1" BorderBrush="{StaticResource LineStrong}" Background="#14ECE9E2"
+                IsVisible="{Binding HasMessage}">
+            <TextBlock Text="{Binding Message}" Classes="prose" FontSize="15.5" Foreground="{StaticResource Paper}"/>
+        </Border>
+        <Border DockPanel.Dock="Top" Classes="card" Padding="20,16" Margin="0,0,0,16" IsVisible="{Binding NeedsAccount}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Classes="primary small" Content="ANMELDEN" VerticalAlignment="Center"
+                        Command="{Binding DataContext.ShowAccountCommand, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                <TextBlock Classes="prose" FontSize="16" Margin="0,0,16,0"
+                           Text="Du nutzt Elios als Gast. Diskussionen, Werke und Gefährten gibt es mit einem kostenlosen Konto; die Neuigkeiten kannst du auch so lesen."/>
+            </DockPanel>
+        </Border>
+        <ListBox DockPanel.Dock="Top" Classes="chips" ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" Margin="0,0,0,8"
+                 IsVisible="{Binding !IsNews}"/>
+
+        <Grid>
+            <!-- ============ Diskussionen ============ -->
+            <Grid IsVisible="{Binding IsTalk}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="400"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <DockPanel Margin="0,0,24,0">
+                    <Button DockPanel.Dock="Top" Classes="primary small" Content="NEUES THEMA" Command="{Binding NewThreadCommand}" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+                    <TextBlock DockPanel.Dock="Top" Classes="meta" Text="Noch keine Themen. Beginne das erste." Margin="2,6,0,0"
+                               IsVisible="{Binding Threads.Count, Converter={x:Static local:ZeroConverter.Instance}}"/>
+                    <ListBox ItemsSource="{Binding Threads}" SelectedItem="{Binding SelectedThread}" Classes="games"
+                             Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Margin="-10,0,0,0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding T.Title}" FontFamily="{StaticResource Serif}" FontSize="15.5" Foreground="{StaticResource Paper}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Meta}" Classes="tech" FontSize="11.5" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+                <Rectangle Width="1" HorizontalAlignment="Right" Fill="{StaticResource Line}" Margin="0,0,12,0"/>
+
+                <!-- Neues Thema -->
+                <Border Grid.Column="1" Classes="card" Padding="26,22" VerticalAlignment="Top" IsVisible="{Binding ShowNewThread}">
+                    <StackPanel>
+                        <ContentControl Classes="section" Content="NEUES THEMA"/>
+                        <TextBlock Text="SPIEL" Classes="label"/>
+                        <ListBox Classes="chips" ItemsSource="{Binding GameChoices}" SelectedItem="{Binding NewGame}" Margin="0,2,0,8"/>
+                        <TextBlock Text="TITEL" Classes="label"/>
+                        <TextBox Text="{Binding NewTitle, UpdateSourceTrigger=PropertyChanged}" MaxLength="120" Margin="0,0,0,12"/>
+                        <TextBlock Text="TEXT" Classes="label"/>
+                        <TextBox Text="{Binding NewBody, UpdateSourceTrigger=PropertyChanged}" MaxLength="5000" AcceptsReturn="True" TextWrapping="Wrap" Height="160"
+                                 VerticalContentAlignment="Top" FontFamily="{StaticResource Body}" FontSize="16"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                            <Button Classes="ghost" Content="ABBRECHEN" Command="{Binding CancelNewThreadCommand}" Margin="0,0,12,0"/>
+                            <Button Classes="primary small" Content="VERÖFFENTLICHEN" Command="{Binding CreateThreadCommand}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Gewähltes Thema -->
+                <DockPanel Grid.Column="1" IsVisible="{Binding HasThread}">
+                    <Border DockPanel.Dock="Bottom" Classes="card" Padding="16,12" Margin="0,12,0,0">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Classes="primary small" Content="ANTWORTEN" Command="{Binding ReplyCommand}" VerticalAlignment="Bottom" Margin="12,0,0,0"/>
+                            <TextBox Text="{Binding ReplyText, UpdateSourceTrigger=PropertyChanged}" MaxLength="5000" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="44" MaxHeight="140" FontFamily="{StaticResource Body}" FontSize="16"/>
+                        </DockPanel>
+                    </Border>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Classes="danger" Padding="10,5" FontSize="10.5" Content="LÖSCHEN" Command="{Binding DeleteThreadCommand}"
+                                        IsVisible="{Binding SelectedThread.T.Mine}" VerticalAlignment="Top"/>
+                                <TextBlock Text="{Binding SelectedThread.T.Title}" FontFamily="{StaticResource Serif}" FontSize="24" Foreground="{StaticResource Paper}" TextWrapping="Wrap"/>
+                            </DockPanel>
+                            <TextBlock Text="{Binding SelectedThread.Meta}" Classes="tech" Margin="0,4,0,12"/>
+                            <TextBlock Text="{Binding SelectedThread.T.Body}" Classes="prose"/>
+                            <Rectangle Height="1" Fill="{StaticResource Line}" Margin="0,18,0,14"/>
+                            <ItemsControl ItemsSource="{Binding Posts}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Classes="card" Padding="16,12" Margin="0,0,0,10">
+                                            <DockPanel>
+                                                <Button DockPanel.Dock="Right" Classes="ghost small" Content="LÖSCHEN" VerticalAlignment="Top"
+                                                        Command="{Binding DataContext.DeletePostCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                                        IsVisible="{Binding P.Mine}"/>
+                                                <Grid DockPanel.Dock="Left" Width="34" Height="34" Margin="0,2,14,0" VerticalAlignment="Top">
+                                                    <Ellipse Fill="#161616" Stroke="{StaticResource LineStrong}" StrokeThickness="1"/>
+                                                    <Border Margin="1" CornerRadius="999" ClipToBounds="True"><local:WebImage Url="{Binding P.AuthorAvatar}" DecodeWidth="96" Stretch="UniformToFill"/></Border>
+                                                </Grid>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Meta}" Classes="tech" FontSize="12"/>
+                                                    <TextBlock Text="{Binding P.Body}" Classes="prose" FontSize="16.5" Margin="0,4,0,0"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+                <TextBlock Grid.Column="1" Classes="meta" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Text="Wähle links ein Thema oder beginne ein neues." IsVisible="{Binding ShowThreadHint}"/>
+            </Grid>
+
+            <!-- ============ Werke ============ -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding IsWorks}">
+                <StackPanel>
+                    <Border Classes="card" Padding="22,18" Margin="0,0,0,20">
+                        <StackPanel>
+                            <ContentControl Classes="section" Content="EIN WERK TEILEN"/>
+                            <TextBlock Classes="meta" Text="Bildschirmfotos, Zeichnungen, eigene Lackierungen: alle angemeldeten Spieler sehen es." Margin="0,-6,0,12"/>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Classes="primary small" Content="TEILEN" Command="{Binding ShareWorkCommand}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                <Button DockPanel.Dock="Right" Classes="ghost" Content="BILD WÄHLEN" Command="{Binding PickImageCommand}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                <TextBox Text="{Binding ShareTitle, UpdateSourceTrigger=PropertyChanged}" MaxLength="80" ToolTip.Tip="Titel des Werks"/>
+                            </DockPanel>
+                            <TextBlock Text="{Binding ShareFileName}" Classes="tech" Margin="2,8,0,8"/>
+                            <ListBox Classes="chips" ItemsSource="{Binding GameChoices}" SelectedItem="{Binding ShareGame}"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Classes="meta" Text="Noch keine Werke geteilt."
+                               IsVisible="{Binding Works.Count, Converter={x:Static local:ZeroConverter.Instance}}"/>
+                    <ItemsControl ItemsSource="{Binding Works}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Classes="card" Padding="0" Width="320" Margin="0,0,18,18">
+                                    <StackPanel>
+                                        <Button Command="{Binding DataContext.OpenWorkCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Cursor="Hand" ToolTip.Tip="In voller Grösse öffnen">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Height="180" CornerRadius="2,2,0,0" Background="{StaticResource Hatch}">
+                                                        <Border CornerRadius="2,2,0,0" ClipToBounds="True">
+                                                            <local:WebImage Url="{Binding W.ImageUrl}" DecodeWidth="640" Stretch="UniformToFill"/>
+                                                        </Border>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <DockPanel Margin="16,12,16,14">
+                                            <Button DockPanel.Dock="Right" Classes="ghost small" Content="LÖSCHEN" VerticalAlignment="Top"
+                                                    Command="{Binding DataContext.DeleteWorkCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                                    IsVisible="{Binding W.Mine}"/>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding W.Title}" FontFamily="{StaticResource Serif}" FontSize="16" Foreground="{StaticResource Paper}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Meta}" Classes="tech" FontSize="11.5" Margin="0,3,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ============ Gefährten ============ -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding IsFriends}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="400"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,28,0">
+                        <ContentControl Classes="section" Content="DEINE GEFÄHRTEN"/>
+                        <TextBlock Classes="meta" Text="Noch keine Gefährten. Suche rechts nach dem Anzeigenamen eines Spielers."
+                                   IsVisible="{Binding Friends.Count, Converter={x:Static local:ZeroConverter.Instance}}"/>
+                        <ItemsControl ItemsSource="{Binding Friends}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Classes="card" Padding="14,12" Margin="0,0,0,10">
+                                        <DockPanel>
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Classes="primary small" Content="ANNEHMEN" Margin="0,0,8,0"
+                                                        Command="{Binding DataContext.AcceptCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"
+                                                        IsVisible="{Binding CanAccept}"/>
+                                                <Button Classes="ghost small" Content="ENTFERNEN"
+                                                        Command="{Binding DataContext.RemoveFriendCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                                            </StackPanel>
+                                            <Grid DockPanel.Dock="Left" Width="42" Height="42" Margin="0,0,14,0">
+                                                <Ellipse Fill="#161616" Stroke="{StaticResource Paper}" StrokeThickness="1"/>
+                                                <Border Margin="1" CornerRadius="999" ClipToBounds="True"><local:WebImage Url="{Binding F.AvatarUrl}" DecodeWidth="96" Stretch="UniformToFill"/></Border>
+                                            </Grid>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding F.Name}" FontFamily="{StaticResource Serif}" FontSize="16" Foreground="{StaticResource Paper}"/>
+                                                <TextBlock Text="{Binding Status}" Classes="meta" FontSize="14.5"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <ContentControl Classes="section" Content="SPIELER FINDEN"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Classes="ghost" Content="SUCHEN" Command="{Binding SearchCommand}" Margin="10,0,0,0"/>
+                            <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip.Tip="Anzeigename"/>
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding SearchResults}" Margin="0,14,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,0,0,10">
+                                        <Button DockPanel.Dock="Right" Classes="ghost small" Content="ANFRAGEN" VerticalAlignment="Center"
+                                                Command="{Binding DataContext.RequestCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                                        <Grid DockPanel.Dock="Left" Width="32" Height="32" Margin="0,0,12,0">
+                                            <Ellipse Fill="#161616" Stroke="{StaticResource LineStrong}" StrokeThickness="1"/>
+                                            <Border Margin="1" CornerRadius="999" ClipToBounds="True"><local:WebImage Url="{Binding AvatarUrl}" DecodeWidth="96" Stretch="UniformToFill"/></Border>
+                                        </Grid>
+                                        <TextBlock Text="{Binding Name}" FontFamily="{StaticResource Serif}" FontSize="15.5" Foreground="{StaticResource Paper}" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Classes="meta" FontSize="14" Margin="0,10,0,0"
+                                   Text="Gefährten sehen, welches Spiel du gerade spielst, wenn du das in den Einstellungen unter «Privatsphäre» einschaltest. Andere Spieler sehen nur deinen Namen und dein Profilbild."/>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- ============ Neuigkeiten ============ -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding IsNews}">
+                <ItemsControl ItemsSource="{Binding News}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Classes="card" Margin="0,0,0,12" Padding="22,16">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Date}" Classes="tech"/>
+                                        <TextBlock FontFamily="{StaticResource Serif}" FontSize="17" Foreground="{StaticResource Paper}">
+                                            <Run Text="{Binding Game, Mode=OneWay}"/><Run Text="  ·  Version " Foreground="{StaticResource Muted}"/><Run Text="{Binding Version, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding Text}" Classes="prose" FontSize="16" Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -1,5 +1,5 @@
-# Baut Elios bei jedem Push auf main und bei jedem Tag v*.
-# Bei Tags entsteht zusätzlich ein GitHub Release mit dem zip.
+# Baut Elios bei jedem Push auf main und bei jedem Tag v*: Windows (Setup und zip) und Mac (App als zip).
+# Bei Tags entsteht zusätzlich ein GitHub Release mit beiden Downloads zur Auswahl.
 # Signieren mit SignPath kommt dazu, sobald der Antrag angenommen ist (siehe docs/signierung.md).
 name: Build
 
@@ -45,12 +45,40 @@ jobs:
             dist/EliosSetup-*.exe
           if-no-files-found: error
 
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Mac-App bauen (Apple Silicon und Intel)
+        run: bash tools/make-mac.sh
+
+      - name: Paket hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Elios-macos
+          path: dist/Elios-*-macos-*.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, mac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: pakete
+          merge-multiple: true
+
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $zip = (Get-Item dist/Elios-*-win-x64.zip).FullName
-          $setup = (Get-Item dist/EliosSetup-*.exe).FullName
-          gh release create "${{ github.ref_name }}" $setup $zip --title "Elios Launcher ${{ github.ref_name }}" --notes-file docs/release-notes.md
+          gh release create "${{ github.ref_name }}" pakete/EliosSetup-*.exe pakete/Elios-*-win-x64.zip pakete/Elios-*-macos-arm64.zip pakete/Elios-*-macos-x64.zip \
+            --title "Elios Launcher ${{ github.ref_name }}" --notes-file docs/release-notes.md

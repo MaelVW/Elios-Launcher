@@ -2,7 +2,20 @@
 
 <img src="docs/bilder/icon.png" width="120" align="right" alt="Elios-Icon: Seraph mit sechs Flügeln, Augenringen und einem Auge in der Mitte">
 
-Ein Spiele-Launcher für die Spiele von Xiruprojekts. Spieler installieren **einmal Elios**, danach holt, prüft, installiert, aktualisiert und startet Elios die Spiele selbst: im Fenster oder über die Kommandozeile `elios`. Erstes Spiel: **Lost in Space**.
+Ein Spiele-Launcher für die Spiele von Xiruprojekts. Spieler installieren **einmal Elios**, danach holt, prüft, installiert, aktualisiert und startet Elios die Spiele selbst: im Fenster oder über die Kommandozeile `elios`. Erstes Spiel: **Lost in Space**. Elios läuft auf **Windows** und **macOS** (Oberfläche mit [Avalonia](https://avaloniaui.net/)).
+
+## Herunterladen
+
+Auf der [Release-Seite](https://github.com/MaelVW/Elios-Launcher/releases/latest) die Datei für dein System wählen:
+
+| System | Datei | |
+|---|---|---|
+| Windows 10/11 | `EliosSetup-<version>.exe` | Setup, empfohlen |
+| Windows 10/11 | `Elios-<version>-win-x64.zip` | ohne Installation |
+| macOS 12+ mit Apple-Chip (M1 und neuer) | `Elios-<version>-macos-arm64.zip` | |
+| macOS 12+ mit Intel-Chip | `Elios-<version>-macos-x64.zip` | |
+
+**Mac:** zip öffnen und «Elios Launcher» in den Ordner Programme ziehen. Die App ist noch nicht von Apple beglaubigt. Darum beim **ersten Start** mit der rechten Maustaste (oder Ctrl-Klick) auf die App → «Öffnen» → nochmals «Öffnen». Zeigt macOS nur «beschädigt» oder lässt sich nicht öffnen: Systemeinstellungen → Datenschutz & Sicherheit → «Dennoch öffnen», oder im Terminal einmal `xattr -dr com.apple.quarantine "/Applications/Elios Launcher.app"`. Die Kommandozeile liegt in der App: `"/Applications/Elios Launcher.app/Contents/MacOS/elios"`. Auf dem Mac zeigt der Shop nur Spiele, die eine Mac-Fassung haben (siehe [Katalog](#katalog)).
 
 ![Bibliothek](docs/bilder/bibliothek.png)
 
@@ -52,7 +65,7 @@ Voraussetzung: .NET SDK 10 oder neuer (Elios zielt auf .NET 10, C# 14; das SDK 1
 dotnet build Elios.slnx
 ```
 
-- Fenster: `src\Elios.App\bin\Debug\net10.0-windows\EliosLauncher.exe`
+- Fenster: `src\Elios.Desktop\bin\Debug\net10.0\EliosLauncher.exe` (auf dem Mac `dotnet run --project src/Elios.Desktop`)
 - Kommandozeile: `src\Elios.Cli\bin\Debug\net10.0\elios.exe`
 
 **Setup für Spieler** (Inno Setup 6, ohne Adminrechte):
@@ -151,6 +164,20 @@ Der öffentliche Katalog liegt in diesem Repo: [katalog/katalog.json](katalog/ka
 - Statt `url` geht auch `parts: [{ "url": …, "size": … }, …]`; `sha256` und `size` gelten dann für die zusammengesetzte Datei.
 - Extras dürfen keine Dateien des Hauptpakets überschreiben.
 
+**Mac-Fassung:** Die Felder oben gelten für Windows. Ein Block `macos` macht ein Spiel auch auf dem Mac verfügbar; darin stehen nur die Felder, die sich unterscheiden (`version`, `exe`, `arguments`, `package`, `extras`, `installPath`, `setupArguments`, `uninstaller`). `"windows": false` blendet ein Spiel unter Windows aus (nur Mac).
+
+```jsonc
+"macos": {
+  "exe": "KI-Nexus.app",              // eine .app startet Elios mit «open», sonst die Datei direkt
+  "package": { "type": "zip", "url": "…-macos.zip", "size": 1234, "sha256": "…" },
+  "extras": []                        // ohne Angabe: keine Zusätze auf dem Mac
+}
+```
+
+- `type: "zip"` behält die Unix-Rechte aus dem zip (ausführbare Dateien bleiben ausführbar).
+- `type: "script"` mit einer `.sh`-Adresse führt Elios auf dem Mac mit `bash` aus; Windows-Setups (`type: "setup"`) gibt es auf dem Mac nicht.
+- `installPath` darf `~/…` enthalten (Benutzerordner).
+
 ## Ein Spiel hinzufügen
 
 1. **Build ohne Extras packen** (Beispiel Lost in Space, Modelle und Engine kommen als Extras):
@@ -206,7 +233,8 @@ Sobald die Signierung aktiv ist, gilt:
 
 ## Noch offen
 
-- **Signierung** über SignPath (Antrag offen, siehe oben).
+- **Signierung** über SignPath (Antrag offen, siehe oben). Auf dem Mac: Beglaubigung (Notarisierung) über ein Apple-Entwicklerkonto (99 USD im Jahr), dann entfällt der Rechtsklick beim ersten Start.
+- **Mac-Fassungen der Spiele**: Im Katalog hat noch kein Spiel einen `macos`-Block.
 - **Selbst-Update von Elios**: später gleich wie bei Spielen (Katalog-Eintrag `launcher`, neue Version laden, prüfen, beim nächsten Start austauschen).
 - **Katalog signieren** (z.B. Ed25519-Schlüssel fest in Elios): Dann könnte auch ein gehackter Webspace keine fremden Pakete unterschieben. Heute schützt HTTPS den Katalog, SHA-256 die Pakete.
 - Delta-Updates (nur geänderte Dateien laden), Programm-Icon, Spielzeit-Statistik.

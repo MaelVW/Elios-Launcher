@@ -57,10 +57,31 @@ public sealed class GameEntry
     public string? Uninstaller { get; set; }
     /// <summary>Mods: Ordner im Spiel und Anleitung. Fehlt = keine Mod-Unterstützung.</summary>
     public ModdingInfo? Modding { get; set; }
+    /// <summary>Für Windows verfügbar (die Felder oben gelten für Windows). false = nur Mac.</summary>
+    public bool Windows { get; set; } = true;
+    /// <summary>Mac-Fassung: eigenes Paket, eigene Startdatei (z.B. "Spiel.app"). Fehlt = nicht für den Mac.</summary>
+    public PlatformVariant? Macos { get; set; }
+
+    /// <summary>Die Mac-Fassung als eigener Eintrag (Felder der Mac-Fassung ersetzen die Windows-Felder).</summary>
+    public GameEntry ForMac() => new()
+    {
+        Id = Id, Title = Title, Developer = Developer, Description = Description, Tags = Tags, Banner = Banner, Icon = Icon,
+        Version = Macos?.Version ?? Version, Released = Released, Notes = Notes, Modding = Modding,
+        Exe = Macos?.Exe ?? Exe, Arguments = Macos?.Arguments ?? Arguments, Package = Macos?.Package ?? Package,
+        Extras = Macos?.Extras ?? [], InstallPath = Macos?.InstallPath, SetupArguments = Macos?.SetupArguments, Uninstaller = Macos?.Uninstaller,
+    };
 
     public ExtraEntry? FindExtra(string query) => Lookup.Find(Extras, query, x => x.Id, x => x.Title);
 
     internal void Validate()
+    {
+        if (string.IsNullOrWhiteSpace(Id) || !Paths.IsValidId(Id)) throw new EliosException($"Katalog: ungültige Spiel-ID '{Id}'.");
+        if (Windows) ValidateCore();
+        if (Macos != null) ForMac().ValidateCore();
+        if (!Windows && Macos == null) throw new EliosException($"Katalog: {Id} ist für kein System verfügbar.");
+    }
+
+    internal void ValidateCore()
     {
         string who = string.IsNullOrEmpty(Id) ? Title : Id;
         if (!Paths.IsValidId(Id)) throw new EliosException($"Katalog: ungültige Spiel-ID '{Id}' (erlaubt: a-z, 0-9, Bindestrich).");
@@ -132,6 +153,18 @@ public sealed class PackageInfo
         if (!Regex.IsMatch(Sha256, "^[0-9a-fA-F]{64}$")) throw new EliosException($"Katalog: {who}: sha256 fehlt oder ist ungültig.");
         if (IsFile && !Paths.IsSafeRelative(Target)) throw new EliosException($"Katalog: {who}: ungültiges Ziel '{Target}'.");
     }
+}
+
+public sealed class PlatformVariant
+{
+    public string? Version { get; set; }
+    public string? Exe { get; set; }
+    public string? Arguments { get; set; }
+    public PackageInfo? Package { get; set; }
+    public List<ExtraEntry>? Extras { get; set; }
+    public string? InstallPath { get; set; }
+    public string? SetupArguments { get; set; }
+    public string? Uninstaller { get; set; }
 }
 
 public sealed class ModdingInfo

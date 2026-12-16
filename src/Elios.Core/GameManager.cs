@@ -61,6 +61,10 @@ public sealed class GameManager(Settings settings)
     {
         var cat = Json.Parse<Catalog>(text, "Der Katalog");
         cat.Validate();
+        // Nur Spiele für dieses System; auf dem Mac gilt die Mac-Fassung.
+        cat.Games = OperatingSystem.IsWindows()
+            ? cat.Games.Where(g => g.Windows).ToList()
+            : cat.Games.Where(g => g.Macos != null).Select(g => g.ForMac()).ToList();
         cat.Source = uri.AbsoluteUri;
         return cat;
     }
@@ -372,13 +376,22 @@ public sealed class GameManager(Settings settings)
         ReloadState();
         var inst = Installed(id) ?? throw new EliosException($"'{id}' ist nicht installiert.");
         var exe = Paths.Inside(inst.Path, inst.Exe);
-        if (!File.Exists(exe)) throw new EliosException($"Startdatei fehlt: {exe}. Bitte neu installieren.");
-        var psi = new ProcessStartInfo(exe)
+        bool app = exe.EndsWith(".app", StringComparison.OrdinalIgnoreCase);
+        if (!(app ? Directory.Exists(exe) : File.Exists(exe))) throw new EliosException($"Startdatei fehlt: {exe}. Bitte neu installieren.");
+        ProcessStartInfo psi;
+        if (OperatingSystem.IsWindows())
+            psi = new ProcessStartInfo(exe) { WorkingDirectory = Path.GetDirectoryName(exe)!, UseShellExecute = true, Arguments = inst.Arguments ?? "" };
+        else if (app)
         {
-            WorkingDirectory = Path.GetDirectoryName(exe)!,
-            UseShellExecute = true,
-            Arguments = inst.Arguments ?? "",
-        };
+            // Mac-App: ausführbare Dateien sicherstellen, dann über "open" starten (wartet, bis die App beendet ist)
+            foreach (var f in Directory.EnumerateFiles(Path.Combine(exe, "Contents", "MacOS"))) MakeExecutable(f);
+            psi = new ProcessStartInfo("open", $"-W -a \"{exe}\"" + (string.IsNullOrWhiteSpace(inst.Arguments) ? "" : $" --args {inst.Arguments}")) { UseShellExecute = false };
+        }
+        else
+        {
+            MakeExecutable(exe);
+            psi = new ProcessStartInfo(exe) { WorkingDirectory = Path.GetDirectoryName(exe)!, UseShellExecute = false, Arguments = inst.Arguments ?? "" };
+        }
         return Process.Start(psi) ?? throw new EliosException($"{inst.Title} konnte nicht gestartet werden.");
     }
 
@@ -414,7 +427,14 @@ public sealed class GameManager(Settings settings)
 
     // ---------------------------------------------------------------- Spiele mit eigenem Installer
 
-    public static string ExternalDir(GameEntry g) => Path.GetFullPath(Environment.ExpandEnvironmentVariables(g.InstallPath!));
+    public static string ExternalDir(GameEntry g) => Paths.Expand(g.InstallPath!);
+
+    static void MakeExecutable(string file)
+    {
+        if (OperatingSystem.IsWindows() || !File.Exists(file)) return;
+        var m = File.GetUnixFileMode(file);
+        File.SetUnixFileMode(file, m | UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute);
+    }
 
     /// <summary>Lädt den Installer des Spiels, prüft ihn und führt ihn aus. Ist das Spiel schon da (und force false), wird es nur übernommen.</summary>
     async Task InstallExternalAsync(GameEntry g, bool force, IReporter r, CancellationToken ct)
@@ -425,11 +445,15 @@ public sealed class GameManager(Settings settings)
         {
             var tmp = Path.Combine(Settings.DataDir, "downloads");
             Directory.CreateDirectory(tmp);
-            var file = Path.Combine(tmp, $"{g.Id}-{g.Version}{(g.Package.IsScript ? ".ps1" : ".exe")}");
+            bool shell = g.Package.IsScript && !(g.Package.Url ?? "").EndsWith(".ps1", StringComparison.OrdinalIgnoreCase);
+            if (!g.Package.IsScript && !OperatingSystem.IsWindows()) throw new EliosException($"Der Installer von {g.Title} läuft nur unter Windows.");
+            var file = Path.Combine(tmp, $"{g.Id}-{g.Version}{(!g.Package.IsScript ? ".exe" : shell ? ".sh" : ".ps1")}");
             await new Downloader(Settings.MaxDownloadKBps).FetchAsync(RequireCatalog().Source, g.Package, file, g.Title, r, ct);
             r.Log($"starte den Installer von {g.Title}");
             r.Transfer(new TransferStatus(g.Title, "Installieren", 0, 1));
-            var psi = g.Package.IsScript
+            var psi = shell
+                ? new ProcessStartInfo("/bin/bash", $"\"{file}\" {g.SetupArguments}") { UseShellExecute = false }
+                : g.Package.IsScript
                 ? new ProcessStartInfo("powershell.exe", $"-NoProfile -ExecutionPolicy Bypass -File \"{file}\" {g.SetupArguments}") { UseShellExecute = true }
                 : new ProcessStartInfo(file, g.SetupArguments ?? "") { UseShellExecute = true };
             using (var p = Process.Start(psi) ?? throw new EliosException($"Der Installer von {g.Title} liess sich nicht starten."))

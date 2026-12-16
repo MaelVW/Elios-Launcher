@@ -5,7 +5,7 @@ namespace Elios.Core;
 /// <summary>Nutzungsbedingungen, Datenschutz und Links. Neue Fassung = neues Datum in <see cref="Version"/>.</summary>
 public static class Legal
 {
-    public const string Version = "2026-12-15-1";
+    public const string Version = "2026-12-16-1";
     public const string Copyright = "© 2026 Xiruprojekts";
     public const string RepoUrl = "https://github.com/MaelVW/Elios-Launcher";
     public const string ContactUrl = RepoUrl + "/issues";

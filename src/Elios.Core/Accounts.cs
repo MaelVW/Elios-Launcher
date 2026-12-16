@@ -304,12 +304,17 @@ public sealed record AccountSession(string AccessToken, string RefreshToken, Dat
     public void Save()
     {
         var plain = JsonSerializer.SerializeToUtf8Bytes(this);
-        File.WriteAllBytes(FilePath, Dpapi.Protect(plain));
+        if (OperatingSystem.IsWindows()) File.WriteAllBytes(FilePath, Dpapi.Protect(plain));
+        else
+        {
+            File.WriteAllBytes(FilePath, plain);
+            File.SetUnixFileMode(FilePath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+        }
     }
 
     public static AccountSession? Load()
     {
-        try { return File.Exists(FilePath) ? JsonSerializer.Deserialize<AccountSession>(Dpapi.Unprotect(File.ReadAllBytes(FilePath))) : null; }
+        try { return File.Exists(FilePath) ? JsonSerializer.Deserialize<AccountSession>(OperatingSystem.IsWindows() ? Dpapi.Unprotect(File.ReadAllBytes(FilePath)) : File.ReadAllBytes(FilePath)) : null; }
         catch { return null; }
     }
 

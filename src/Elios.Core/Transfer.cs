@@ -252,6 +252,8 @@ public static class Archive
                 }
             }
             File.SetLastWriteTime(target, e.LastWriteTime.DateTime);
+            if (!OperatingSystem.IsWindows() && (e.ExternalAttributes >> 16) is var mode and > 0)
+                File.SetUnixFileMode(target, (UnixFileMode)(mode & 0x1FF));
             files.Add(rel);
         }
         r.Transfer(new TransferStatus(label, "Entpacken", total, total));

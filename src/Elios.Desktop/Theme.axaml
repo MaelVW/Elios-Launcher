@@ -1,0 +1,384 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Elios.App">
+    <!--
+        Elios: Schwarz-Weiss wie ein Kupferstich. Tinte und Papier, feine Linien,
+        Antiqua für Titel, Garamond für Text, Schreibmaschine für technische Angaben.
+        Keine Farbe ausser einem gedämpften Rot für Zerstörerisches.
+        Schriften mit Ersatz für den Mac (Palatino, Hoefler Text, Courier).
+    -->
+    <Styles.Resources>
+        <SolidColorBrush x:Key="Ink0" Color="#0A0A0A"/>
+        <SolidColorBrush x:Key="Ink1" Color="#101010"/>
+        <SolidColorBrush x:Key="Ink1T" Color="#E8101010"/>
+        <SolidColorBrush x:Key="Ink2" Color="#181818"/>
+        <SolidColorBrush x:Key="Ink3" Color="#242424"/>
+        <SolidColorBrush x:Key="Line" Color="#262626"/>
+        <SolidColorBrush x:Key="LineStrong" Color="#4E4E4E"/>
+        <SolidColorBrush x:Key="Paper" Color="#ECE9E2"/>
+        <SolidColorBrush x:Key="Fg" Color="#C6C3BC"/>
+        <SolidColorBrush x:Key="Muted" Color="#86837D"/>
+        <SolidColorBrush x:Key="Danger" Color="#8E3A36"/>
+        <SolidColorBrush x:Key="DangerLight" Color="#D47E77"/>
+        <LinearGradientBrush x:Key="FadeLine" StartPoint="0%,0%" EndPoint="100%,0%">
+            <GradientStop Color="#00ECE9E2" Offset="0"/>
+            <GradientStop Color="#55ECE9E2" Offset="0.5"/>
+            <GradientStop Color="#00ECE9E2" Offset="1"/>
+        </LinearGradientBrush>
+        <!-- Schraffur wie in einem Holzschnitt -->
+        <DrawingBrush x:Key="Hatch" TileMode="Tile" DestinationRect="0,0,7,7">
+            <DrawingBrush.Drawing>
+                <GeometryDrawing Geometry="M0,7 L7,0">
+                    <GeometryDrawing.Pen><Pen Brush="#1FECE9E2" Thickness="1"/></GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingBrush.Drawing>
+        </DrawingBrush>
+
+        <FontFamily x:Key="Serif">Book Antiqua, Palatino Linotype, Palatino, Georgia</FontFamily>
+        <FontFamily x:Key="Body">Garamond, Hoefler Text, Georgia</FontFamily>
+        <FontFamily x:Key="Type">Courier New, Courier</FontFamily>
+        <FontFamily x:Key="Sym">Segoe UI Symbol, Apple Symbols</FontFamily>
+
+        <local:TrackConverter x:Key="Track"/>
+
+        <!-- Fluent-Farben auf Schwarz-Weiss -->
+        <SolidColorBrush x:Key="SystemAccentColor" Color="#ECE9E2"/>
+        <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#888888"/>
+    </Styles.Resources>
+
+    <Style Selector="Window">
+        <Setter Property="Background" Value="{StaticResource Ink0}"/>
+        <Setter Property="Foreground" Value="{StaticResource Fg}"/>
+        <Setter Property="FontFamily" Value="{StaticResource Body}"/>
+    </Style>
+
+    <!-- Texte -->
+    <Style Selector="TextBlock.h1">
+        <Setter Property="FontFamily" Value="{StaticResource Serif}"/>
+        <Setter Property="FontSize" Value="30"/>
+        <Setter Property="Foreground" Value="{StaticResource Paper}"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+        <Setter Property="FontFamily" Value="{StaticResource Serif}"/>
+        <Setter Property="FontSize" Value="10.5"/>
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        <Setter Property="Margin" Value="0,0,0,3"/>
+    </Style>
+    <Style Selector="TextBlock.value">
+        <Setter Property="FontFamily" Value="{StaticResource Type}"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="Foreground" Value="{StaticResource Paper}"/>
+    </Style>
+    <Style Selector="TextBlock.prose">
+        <Setter Property="FontFamily" Value="{StaticResource Body}"/>
+        <Setter Property="FontSize" Value="17.5"/>
+        <Setter Property="LineHeight" Value="26"/>
+        <Setter Property="Foreground" Value="{StaticResource Fg}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.meta">
+        <Setter Property="FontFamily" Value="{StaticResource Body}"/>
+        <Setter Property="FontStyle" Value="Italic"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.tech">
+        <Setter Property="FontFamily" Value="{StaticResource Type}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <!-- Abschnittstitel: Blattzeichen, gesperrte Versalien, feine Linie -->
+    <Style Selector="ContentControl.section">
+        <Setter Property="Margin" Value="0,0,0,14"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Text="❧" FontFamily="{StaticResource Sym}" FontSize="13" Foreground="{StaticResource Paper}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock DockPanel.Dock="Left" Text="{TemplateBinding Content, Converter={StaticResource Track}}"
+                               FontFamily="{StaticResource Serif}" FontSize="12" Foreground="{StaticResource Paper}" VerticalAlignment="Center"/>
+                    <Rectangle Height="1" Margin="14,1,0,0" VerticalAlignment="Center" Fill="{StaticResource Line}"/>
+                </DockPanel>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- Karten und Tafeln -->
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{StaticResource Ink1T}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="Padding" Value="20"/>
+    </Style>
+
+    <!-- Meldung: hell, bei Fehlern rötlich -->
+    <Style Selector="Border.msg">
+        <Setter Property="BorderBrush" Value="{StaticResource LineStrong}"/>
+        <Setter Property="Background" Value="#14ECE9E2"/>
+    </Style>
+    <Style Selector="Border.msg.error">
+        <Setter Property="BorderBrush" Value="#6E3532"/>
+        <Setter Property="Background" Value="#1C8E3A36"/>
+    </Style>
+
+    <!-- Tafel mit Eckmarken wie auf einer Druckplatte -->
+    <Style Selector="ContentControl.plate">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid>
+                    <ContentPresenter Content="{TemplateBinding Content}"/>
+                    <Path Data="M0,10 L0,0 L10,0" Stroke="{StaticResource Paper}" StrokeThickness="1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-6,-6,0,0"/>
+                    <Path Data="M0,0 L10,0 L10,10" Stroke="{StaticResource Paper}" StrokeThickness="1" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-6,-6,0"/>
+                    <Path Data="M0,0 L0,10 L10,10" Stroke="{StaticResource Paper}" StrokeThickness="1" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-6,0,0,-6"/>
+                    <Path Data="M10,0 L10,10 L0,10" Stroke="{StaticResource Paper}" StrokeThickness="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-6,-6"/>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- Hauptknopf: Papier auf Tinte, doppelte Linie wie ein Stempel -->
+    <Style Selector="Button.primary">
+        <Setter Property="Foreground" Value="#0A0A0A"/>
+        <Setter Property="Background" Value="{StaticResource Paper}"/>
+        <Setter Property="FontFamily" Value="{StaticResource Serif}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="30,13"/>
+        <Setter Property="MinWidth" Value="200"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Name="root">
+                    <Border Name="body" CornerRadius="2" Background="{TemplateBinding Background}"/>
+                    <Border Name="rule" CornerRadius="1" Margin="3" BorderThickness="1" BorderBrush="#590A0A0A"/>
+                    <TextBlock Text="{TemplateBinding Content, Converter={StaticResource Track}}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ Border#body"><Setter Property="Background" Value="#FFFFFF"/></Style>
+    <Style Selector="Button.primary:pointerover /template/ Border#rule"><Setter Property="BorderBrush" Value="#0A0A0A"/></Style>
+    <Style Selector="Button.primary:pressed /template/ Border#body"><Setter Property="Background" Value="#D8D5CE"/></Style>
+    <Style Selector="Button.primary:pressed /template/ Grid#root"><Setter Property="RenderTransform" Value="translate(0px, 1px)"/></Style>
+    <Style Selector="Button.primary:disabled /template/ Grid#root"><Setter Property="Opacity" Value="0.35"/></Style>
+    <Style Selector="Button.primary.small">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Padding" Value="16,8"/>
+        <Setter Property="MinWidth" Value="0"/>
+    </Style>
+
+    <!-- Rahmenknopf: eine feine Linie, beim Darüberfahren hell -->
+    <Style Selector="Button.ghost, Button.danger">
+        <Setter Property="Foreground" Value="{StaticResource Paper}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LineStrong}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="FontFamily" Value="{StaticResource Serif}"/>
+        <Setter Property="FontSize" Value="11.5"/>
+        <Setter Property="Padding" Value="18,10"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="b" CornerRadius="2" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}"
+                        Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                    <TextBlock Text="{TemplateBinding Content, Converter={StaticResource Track}}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.ghost:pointerover /template/ Border#b">
+        <Setter Property="Background" Value="#14ECE9E2"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Paper}"/>
+    </Style>
+    <Style Selector="Button.ghost:pressed /template/ Border#b"><Setter Property="Background" Value="#26ECE9E2"/></Style>
+    <Style Selector="Button.ghost:disabled /template/ Border#b, Button.danger:disabled /template/ Border#b"><Setter Property="Opacity" Value="0.35"/></Style>
+    <Style Selector="Button.ghost.small, Button.danger.small">
+        <Setter Property="FontSize" Value="10.5"/>
+        <Setter Property="Padding" Value="12,6"/>
+    </Style>
+    <Style Selector="Button.danger">
+        <Setter Property="Foreground" Value="{StaticResource DangerLight}"/>
+        <Setter Property="BorderBrush" Value="#6E3532"/>
+    </Style>
+    <Style Selector="Button.danger:pointerover /template/ Border#b">
+        <Setter Property="Background" Value="#228E3A36"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DangerLight}"/>
+    </Style>
+
+    <!-- Textlink in der Fusszeile -->
+    <Style Selector="Button.link">
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        <Setter Property="FontFamily" Value="{StaticResource Type}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <TextBlock Name="t" Text="{TemplateBinding Content}" Background="Transparent" VerticalAlignment="Center"/>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.link:pointerover"><Setter Property="Foreground" Value="{StaticResource Paper}"/></Style>
+    <Style Selector="Button.link:pointerover /template/ TextBlock#t"><Setter Property="TextDecorations" Value="Underline"/></Style>
+
+    <!-- Reiter oben: gesperrte Versalien, aktive mit feiner Linie darunter -->
+    <Style Selector="RadioButton.nav">
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        <Setter Property="FontFamily" Value="{StaticResource Serif}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Background="Transparent" Margin="15,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{TemplateBinding Content, Converter={StaticResource Track}}" HorizontalAlignment="Center"/>
+                        <Rectangle Name="rule" Height="1" Fill="{StaticResource Paper}" Margin="0,7,0,0" Opacity="0"/>
+                    </StackPanel>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="RadioButton.nav:pointerover"><Setter Property="Foreground" Value="{StaticResource Fg}"/></Style>
+    <Style Selector="RadioButton.nav:checked"><Setter Property="Foreground" Value="{StaticResource Paper}"/></Style>
+    <Style Selector="RadioButton.nav:checked /template/ Rectangle#rule"><Setter Property="Opacity" Value="1"/></Style>
+
+    <!-- Liste der Sammlung -->
+    <Style Selector="ListBox.games, ListBox.chips">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+    <Style Selector="ListBox.games > ListBoxItem">
+        <Setter Property="AutomationProperties.Name" Value="{Binding Title}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Margin="10,1">
+                    <Border Name="b" Padding="12,9" CornerRadius="2" Background="Transparent">
+                        <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    </Border>
+                    <Rectangle Name="mark" Width="2" HorizontalAlignment="Left" Fill="{StaticResource Paper}" Opacity="0"/>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="ListBox.games > ListBoxItem:pointerover /template/ Border#b"><Setter Property="Background" Value="#0DECE9E2"/></Style>
+    <Style Selector="ListBox.games > ListBoxItem:selected /template/ Border#b"><Setter Property="Background" Value="#17ECE9E2"/></Style>
+    <Style Selector="ListBox.games > ListBoxItem:selected /template/ Rectangle#mark"><Setter Property="Opacity" Value="1"/></Style>
+
+    <!-- Auswahl-Chips (z.B. Spiele-Filter) -->
+    <Style Selector="ListBox.chips">
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="ListBox.chips > ListBoxItem">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{StaticResource Fg}"/>
+        <Setter Property="AutomationProperties.Name" Value="{Binding Title}"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="b" Margin="0,0,8,8" Padding="12,6" CornerRadius="2" BorderThickness="1" BorderBrush="{StaticResource LineStrong}" Background="Transparent">
+                    <TextBlock Text="{Binding Title, Converter={StaticResource Track}}" FontFamily="{StaticResource Serif}" FontSize="11"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="ListBox.chips > ListBoxItem:pointerover /template/ Border#b"><Setter Property="BorderBrush" Value="{StaticResource Paper}"/></Style>
+    <Style Selector="ListBox.chips > ListBoxItem:selected"><Setter Property="Foreground" Value="#0A0A0A"/></Style>
+    <Style Selector="ListBox.chips > ListBoxItem:selected /template/ Border#b">
+        <Setter Property="Background" Value="{StaticResource Paper}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Paper}"/>
+    </Style>
+
+    <!-- Eingaben (auch Passwortfelder) -->
+    <Style Selector="TextBox">
+        <Setter Property="Background" Value="#C00A0A0A"/>
+        <Setter Property="Foreground" Value="{StaticResource Paper}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LineStrong}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="CaretBrush" Value="{StaticResource Paper}"/>
+        <Setter Property="SelectionBrush" Value="#888888"/>
+        <Setter Property="FontFamily" Value="{StaticResource Type}"/>
+        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="#C00A0A0A"/>
+        <Setter Property="BorderBrush" Value="{StaticResource LineStrong}"/>
+    </Style>
+    <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="#C00A0A0A"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Paper}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="TextBox:pointerover, TextBox:focus"><Setter Property="Foreground" Value="{StaticResource Paper}"/></Style>
+    <Style Selector="TextBox /template/ TextBlock#PART_Watermark, TextBox /template/ TextBlock#PART_FloatingWatermark">
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+    </Style>
+
+    <Style Selector="CheckBox">
+        <Setter Property="Foreground" Value="{StaticResource Fg}"/>
+        <Setter Property="FontFamily" Value="{StaticResource Body}"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DockPanel Background="Transparent">
+                    <Border Name="box" DockPanel.Dock="Left" Width="17" Height="17" CornerRadius="1" BorderThickness="1"
+                            BorderBrush="#7A7A7A" Background="Transparent" VerticalAlignment="Top" Margin="0,2,0,0">
+                        <Path Name="mark" Data="M3,8 L6.5,11.5 L13,4" Stroke="#0A0A0A" StrokeThickness="2" IsVisible="False"/>
+                    </Border>
+                    <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Margin="12,0,0,0" VerticalAlignment="Top"/>
+                </DockPanel>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="CheckBox:checked /template/ Path#mark"><Setter Property="IsVisible" Value="True"/></Style>
+    <Style Selector="CheckBox:checked /template/ Border#box">
+        <Setter Property="Background" Value="{StaticResource Paper}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Paper}"/>
+    </Style>
+    <Style Selector="CheckBox:pointerover /template/ Border#box"><Setter Property="BorderBrush" Value="{StaticResource Paper}"/></Style>
+    <Style Selector="CheckBox:disabled"><Setter Property="Opacity" Value="0.45"/></Style>
+
+    <Style Selector="ProgressBar">
+        <Setter Property="Height" Value="3"/>
+        <Setter Property="MinHeight" Value="3"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid>
+                    <Border Background="{StaticResource Ink3}"/>
+                    <Border Name="PART_Indicator" HorizontalAlignment="Left" Background="{StaticResource Paper}"/>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- Schmale Bildlaufleisten -->
+    <Style Selector="ScrollBar /template/ Thumb">
+        <Setter Property="Background" Value="#363636"/>
+    </Style>
+
+    <!-- Drehen nur, wo etwas arbeitet -->
+    <Style Selector="local|SigilRing.spin">
+        <Style.Animations>
+            <Animation Duration="0:0:16" IterationCount="Infinite">
+                <KeyFrame Cue="0%"><Setter Property="RotateTransform.Angle" Value="0"/></KeyFrame>
+                <KeyFrame Cue="100%"><Setter Property="RotateTransform.Angle" Value="360"/></KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+</Styles>
