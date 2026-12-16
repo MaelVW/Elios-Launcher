@@ -4,6 +4,12 @@
 - Windows: `EliosSetup-<version>.exe` (Setup, empfohlen) oder `Elios-<version>-win-x64.zip` (ohne Installation).
 - Mac mit Apple-Chip (M1 und neuer): `Elios-<version>-macos-arm64.zip`, Mac mit Intel-Chip: `Elios-<version>-macos-x64.zip`. «Elios Launcher» in Programme ziehen und beim ersten Start mit Rechtsklick → «Öffnen» starten (noch nicht von Apple beglaubigt).
 
+**Neu in 0.2.0:**
+- Elios läuft jetzt auch auf dem Mac (Apple-Chip und Intel). Die Oberfläche ist neu mit Avalonia gebaut, im gleichen Schwarz-Weiss-Design.
+- Der Shop zeigt nur Spiele, die es für dein System gibt.
+- Beta-Test: Anmeldung mit Formular in der Bibliothek (mit Konto).
+- Datenschutz ergänzt (Mac, Beta-Angaben); Elios fragt deshalb einmal neu nach deiner Zustimmung.
+
 **Deinstallieren:** Windows-Einstellungen → Apps → «Elios Launcher». Einstellungen, Konto und Spiele in `%LOCALAPPDATA%\Elios` bleiben und lassen sich von Hand löschen. Mac: App in den Papierkorb; Daten liegen in `~/Library/Application Support/Elios`.
 
 ## Code signing policy

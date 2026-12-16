@@ -84,7 +84,7 @@ Nur den Programmordner bauen (eigenständig, Spieler brauchen kein .NET):
 .\tools\publish.ps1
 ```
 
-Ergibt `dist\Elios\` (Fenster `EliosLauncher.exe` und `elios.exe` im selben Ordner) und `dist\Elios-0.1.0-win-x64.zip`.
+Ergibt `dist\Elios\` (Fenster `EliosLauncher.exe` und `elios.exe` im selben Ordner) und `dist\Elios-0.2.0-win-x64.zip`.
 
 Desktop-Verknüpfung «Elios Launcher» (mit Engel-Icon) zu diesem Build (baut ihn, falls er fehlt; `-Katalog` stellt gleich einen Katalog ein):
 

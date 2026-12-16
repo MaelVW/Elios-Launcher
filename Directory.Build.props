@@ -4,7 +4,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- C# 14 fest: baut mit dem .NET-10-SDK und dem .NET-11-SDK gleich -->
     <LangVersion>14</LangVersion>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Product>Elios Launcher</Product>
     <Company>Xiruprojekts</Company>
     <Copyright>(c) 2026 Xiruprojekts</Copyright>

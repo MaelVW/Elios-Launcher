@@ -4,7 +4,7 @@
 ; optional Desktop-Verknüpfung und "elios" in der Kommandozeile (PATH des Benutzers).
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.2.0"
 #endif
 #define AppName "Elios Launcher"
 #define AppExe "EliosLauncher.exe"
