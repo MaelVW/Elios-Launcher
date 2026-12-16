@@ -147,22 +147,25 @@
         "App",
         "Lokale KI"
       ],
-      "version": "1.22.0",
+      "version": "1.23.0",
       "exe": "Start-KI-Nexus.bat",
       "installPath": "%USERPROFILE%\\KI-Nexus",
-      "setupArguments": "-Tag v1.22.0 -NoStart -NoPopup",
+      "setupArguments": "-Tag v1.23.0 -NoStart -NoPopup",
       "package": {
         "type": "script",
-        "url": "https://raw.githubusercontent.com/MaelVW/KI-Nexus/v1.22.0/scripts/install.ps1",
+        "url": "https://raw.githubusercontent.com/MaelVW/KI-Nexus/v1.23.0/scripts/install.ps1",
         "size": 16519,
         "sha256": "b4876ae6b837fde4711c36daa15bea5d71cdf33c57c221be225981fd07852595"
       },
       "modding": {
         "folder": "mods",
+        "docs": "https://github.com/MaelVW/KI-Nexus/blob/main/docs/modding.md",
         "kinds": [
           "tab"
         ]
-      }
+      },
+      "released": "2026-12-16",
+      "notes": "Erweiterungen: zusätzliche Reiter über Elios (Modding), Arena im Battlebots-Look."
     }
   ]
 }
